@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI KICK 3 โดย Hamster Hub สำรวจเส้นทางทำเว็บ เว็บแอป และเกม ตั้งแต่ไอเดียถึงชิ้นงานที่นำเสนอได้">
+<meta name="theme-color" content="#181915">
+<title>AI KICK 3 | Hamster Hub</title>
+<style>
+:root{color-scheme:dark;--ink:#181915;--paper:#eeebdf;--lime:#dfff48;--muted:#5c5d51;--stroke:#cbc8bc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}button,a{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #617300;outline-offset:5px}img{max-width:100%}
+.shell{width:min(100% - 40px,1136px);margin:auto}.skip{position:absolute;left:10px;transform:translateY(-150%);padding:10px;background:var(--lime);z-index:4}.skip:focus{transform:none}.dark{background:var(--ink);color:var(--paper)}header .shell{display:flex;justify-content:space-between;align-items:center;min-height:65px;gap:15px;border-bottom:1px solid #eeebdf32}header a{text-decoration:none}header strong{font-weight:850}.nav{color:#e3e4d1;font-size:.9rem}
+.hero{position:relative;overflow:hidden}.hero .shell{position:relative;isolation:isolate;min-height:510px;display:grid;align-content:center;padding:52px 0 65px}.hero .shell::before{content:"";position:absolute;z-index:-1;inset:8% -8% -15% 42%;background:radial-gradient(ellipse,#b7c74624,transparent 68%);pointer-events:none}.hero h1{margin:0;font-size:clamp(4rem,15vw,12.3rem);font-weight:950;line-height:.94;letter-spacing:-.095em;color:var(--lime);text-wrap:nowrap}.hero h1 span{color:var(--paper)}.hero h2{margin:22px 0 2px;font-size:clamp(1.35rem,4vw,2.85rem);line-height:1.25}.hero p{max-width:50ch;margin:12px 0 22px;color:#e4e3d4}.hero a.action{color:#14170b;background:var(--lime);width:max-content;padding:10px 16px;text-decoration:none;font-weight:800;display:inline-flex;gap:20px;align-items:center}.hero a.action:hover{background:white}
+.route-section{padding:70px 0 90px;scroll-margin-top:14px}.route-section h2{font-size:clamp(1.85rem,5vw,3.5rem);line-height:1.18;margin:0 0 8px}.intro,.selected{color:var(--muted)}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 12px}.filters button{background:transparent;color:var(--ink);border:1px solid #77796b;border-radius:100px;padding:7px 16px;min-height:44px}.filters button[aria-pressed=true]{background:var(--ink);color:var(--lime);border-color:var(--ink)}.selected{min-height:28px;margin:0 0 18px}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.route{background:#faf8f0;border:1px solid var(--stroke);min-width:0;align-self:start}.route[hidden]{display:none}.route summary{display:grid;grid-template-columns:1fr 33px;align-items:center;gap:8px;min-height:125px;list-style:none;padding:20px;cursor:pointer}.route summary::-webkit-details-marker{display:none}.route summary::after{content:"+";line-height:33px;text-align:center;font-size:1.3rem;background:#e7e9d4;color:#293209;border-radius:50%}.route[open] summary::after{content:"−"}.route summary:hover{background:#f0efd9}.route summary strong{display:block;line-height:1.22;font-size:clamp(1.05rem,2.35vw,1.52rem);overflow-wrap:anywhere}.route summary span span{display:block;font-size:.82rem;margin-bottom:5px;color:var(--muted);font-weight:650}.path{margin:0;padding:0 22px 20px 43px}.path li{border-top:1px solid var(--stroke);padding:9px 0}.path p{margin:2px 0;font-size:.89rem;color:var(--muted)}footer{min-height:90px;padding:20px 0;color:#dfdfce}
+@media(max-width:640px){.shell{width:calc(100% - 30px)}.hero .shell{min-height:432px}.hero h1{font-size:clamp(3.45rem,16.2vw,6.5rem)}.route-section{padding:48px 0}.routes{grid-template-columns:1fr}.route summary{min-height:92px;padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#routes">ข้ามไปดูเส้นทาง</a>
+<header class="dark"><div class="shell"><strong>Hamster Hub</strong><a class="nav" href="#routes">เส้นทางในค่าย ↘</a></div></header>
+<main>
+<section class="hero dark" aria-labelledby="title">
+<div class="shell">
+<h1 id="title">AI KICK <span>3</span></h1>
+<h2>ใช้ AI ลงมือทำเว็บและเกมของตัวเอง</h2>
+<p>เริ่มจากไอเดีย เลือกเส้นทางที่อยากลอง แล้วลงมือทำต้นแบบหรือผลงานที่นำเสนอได้</p>
+<a class="action" href="#routes">ดูเส้นทางในค่าย <span aria-hidden="true">↓</span></a>
+</div>
+</section>
+<section id="routes" class="route-section shell" aria-labelledby="route-heading">
+<h2 id="route-heading">อยากสร้างอะไร?</h2>
+<p class="intro">เลือกสายที่สนใจ แล้วกดดูสิ่งที่จะได้ลงมือทำในแต่ละ Checkpoint</p>
+<div class="filters" aria-label="กรองเส้นทาง">
+<button type="button" data-kind="all" aria-pressed="true">ทั้งหมด</button>
+<button type="button" data-kind="web" aria-pressed="false">เว็บและเว็บแอป</button>
+<button type="button" data-kind="game" aria-pressed="false">เกม</button>
+</div>
+<p class="selected" aria-live="polite">7 เส้นทาง</p>
+<div class="routes">
+<details class="route" data-route="web"><summary><span><span>ออกแบบเว็บ</span><strong>Ragnarok ฝั่งเทพเจ้า (UX/UI)</strong></span></summary><ol class="path">
+<li><strong>Idea</strong><p>คิดไอเดีย จัดลำดับ Must–Nice–Cut และกำหนด UI Style</p></li>
+<li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>
+<li><strong>Design Web</strong><p>วาง Layout, Theme, Design และ Flow</p></li>
+<li><strong>Build</strong><p>ทำ Animation, Interaction และ Responsive</p></li>
+<li><strong>Test &amp; Polish</strong><p>Deploy และทดสอบเว็บ</p></li>
+</ol></details>
+<details class="route" data-route="web"><summary><span><span>สร้างเว็บแอป</span><strong>Ragnarok ฝั่งมนุษย์ (Project to the World)</strong></span></summary><ol class="path">
+<li><strong>Idea</strong><p>ตั้งโจทย์ เลือก UI Style แยก Good UI กับ AI Slop และวาง Flow ของเว็บแอป</p></li>
+<li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>
+<li><strong>Pre-Dev</strong><p>เขียน Prompt กำหนด Scope และ MVP ใช้ Plan mode เตรียม Skill.md วาง Blocking Design และโครง Backend</p></li>
+<li><strong>Dev</strong><p>ใช้ Git และ GitHub ทำ Auth กับ Database, Deploy และ Pitch</p></li>
+<li><strong>Test &amp; Polish</strong><p>ประเมินข้อดีข้อเสีย ตรวจงานด้วย MCP และทดสอบ</p></li>
+</ol></details>
+<details class="route" data-route="web"><summary><span><span>เล่าและนำเสนอผลงาน</span><strong>Website: Production Route</strong></span></summary><ol class="path">
+<li><strong>Pitching</strong><p>วิเคราะห์การพิตช์ เตรียม Intro, Gameplay และ Business แล้วนำเสนอ</p></li>
+<li><strong>Design Web</strong><p>กำหนด Layout, Theme และ Design</p></li>
+<li><strong>Story Telling</strong><p>เล่าเรื่องผลิตภัณฑ์ นำเสนอ เผยแพร่ และจัดข้อมูลติดต่อ</p></li>
+<li><strong>Polish Work</strong><p>ปรับ Animation, Interaction และ Responsive</p></li>
+</ol></details>
+<details class="route" data-route="game"><summary><span><span>ทำเกม 3D</span><strong>3D Unity Beginner</strong></span></summary><ol class="path">
+<li><strong>Setup</strong><p>ดาวน์โหลด Unity และ Antigravity แล้วตั้งค่า MCP Unity</p></li>
+<li><strong>Design</strong><p>วางไอเดีย Storyboard การพิตช์ และรายการระบบ</p></li>
+<li><strong>Working</strong><p>ทำระบบ MVP และขึ้นโครงแผนที่</p></li>
+<li><strong>Polish</strong><p>เก็บรายละเอียดแผนที่ จัดแสง และใส่เสียง</p></li>
+<li><strong>Demo &amp; Presentation</strong><p>รวมงาน Build เกม และนำเสนอ</p></li>
+</ol></details>
+<details class="route" data-route="game"><summary><span><span>ทำเกม 2D</span><strong>Medieval 2D Unity</strong></span></summary><ol class="path">
+<li><strong>Rank E · Setup</strong><p>เตรียมเครื่องมือและตั้งค่า MCP Unity</p></li>
+<li><strong>Rank D · Idea</strong><p>รวบรวม Reference ทำ Storyboard และวางภาพสุดท้าย</p></li>
+<li><strong>Rank C · Prototype</strong><p>ทำระบบ MVP และเช็กความคืบหน้า</p></li>
+<li><strong>Rank B · Polish</strong><p>เก็บแสงและเสียง</p></li>
+<li><strong>Rank A · Demo</strong><p>รวมงานและนำเสนอ</p></li>
+<li><strong>Rank S · Publish</strong><p>Build เกม ตั้งค่า itch.io และเผยแพร่</p></li>
+</ol></details>
+<details class="route" data-route="game"><summary><span><span>ทำต้นแบบใน Roblox</span><strong>Roblox Class</strong></span></summary><ol class="path">
+<li><strong>Setup</strong><p>ทำความรู้จัก Agent และเตรียม MCP Server</p></li>
+<li><strong>Concept</strong><p>หาเกมอ้างอิง คิดไอเดีย ทำ Storyboard และนำเสนอคอนเซปต์</p></li>
+<li><strong>Prototype</strong><p>ทำต้นแบบ ทดสอบ เผยแพร่ และนำเสนอ</p></li>
+</ol></details>
+<details class="route" data-route="game"><summary><span><span>ออกแบบระบบและประสบการณ์เล่น</span><strong>Game Design</strong></span></summary><ol class="path">
+<li><strong>Game Design</strong><p>หาแรงบันดาลใจ ตั้งไอเดียและเป้าหมาย แล้วนำเสนอ</p></li>
+<li><strong>Prototype</strong><p>ออกแบบ Core Mechanic และ Game Loop แล้ว Playtest</p></li>
+<li><strong>Polish &amp; Publish</strong><p>เก็บ Level Design, UI และ Game Feel ก่อน Showcase หรือ Publish</p></li>
+</ol></details>
+</div>
+</section>
+</main>
+<footer class="dark"><div class="shell">AI KICK 3 · Hamster Hub</div></footer>
+<script>
+const filters = Array.from(document.querySelectorAll('[data-kind]'));
+const routes = Array.from(document.querySelectorAll('[data-route]'));
+const count = document.querySelector('.selected');
+for (const button of filters) {
+  button.addEventListener('click', () => {
+    const kind = button.dataset.kind;
+    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+    for (const route of routes) route.hidden = kind !== 'all' && route.dataset.route !== kind;
+    count.textContent = routes.filter(route => !route.hidden).length + ' เส้นทาง';
+  });
+}
+</script>
+</body>
+</html>
