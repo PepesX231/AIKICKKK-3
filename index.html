@@ -15,6 +15,22 @@
 .routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.route{background:#faf8f0;border:1px solid var(--stroke);min-width:0;align-self:start}.route[hidden]{display:none}.route summary{display:grid;grid-template-columns:1fr 33px;align-items:center;gap:8px;min-height:125px;list-style:none;padding:20px;cursor:pointer}.route summary::-webkit-details-marker{display:none}.route summary::after{content:"+";line-height:33px;text-align:center;font-size:1.3rem;background:#e7e9d4;color:#293209;border-radius:50%}.route[open] summary::after{content:"−"}.route summary:hover{background:#f0efd9}.route summary strong{display:block;line-height:1.22;font-size:clamp(1.05rem,2.35vw,1.52rem);overflow-wrap:anywhere}.route summary span span{display:block;font-size:.82rem;margin-bottom:5px;color:var(--muted);font-weight:650}.path{margin:0;padding:0 22px 20px 43px}.path li{border-top:1px solid var(--stroke);padding:9px 0}.path p{margin:2px 0;font-size:.89rem;color:var(--muted)}footer{min-height:90px;padding:20px 0;color:#dfdfce}
 @media(max-width:640px){.shell{width:calc(100% - 30px)}.hero .shell{min-height:432px}.hero h1{font-size:clamp(3.45rem,16.2vw,6.5rem)}.route-section{padding:48px 0}.routes{grid-template-columns:1fr}.route summary{min-height:92px;padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Direction finder and route outcomes */
+.hero .shell{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:clamp(24px,6vw,80px);align-items:center;min-height:560px}
+.hero h1{font-size:clamp(4rem,9.7vw,8.8rem);letter-spacing:-.085em}
+.hero h2{max-width:18ch}
+.hero p{max-width:44ch}
+.build-board{position:relative;isolation:isolate;margin:0;padding:23px;background:#20241b;color:var(--paper);border:1px solid #899448;transform:rotate(2deg);box-shadow:10px 12px 0 #11120e}
+.build-board::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#aec04f17 1px,transparent 1px),linear-gradient(90deg,#aec04f17 1px,transparent 1px);background-size:19px 19px;mask-image:linear-gradient(#000,transparent)}
+.build-board h3{margin:0 0 19px;color:#e8f4b2;font-size:1.05rem}.build-board ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.build-board a{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:12px;background:#303725;color:#f2f0e4;text-decoration:none;border:1px solid #87974c55}
+.build-board a:hover{border-color:var(--lime);background:#3a4527}.build-board .icon{display:grid;place-items:center;width:32px;height:32px;background:var(--lime);color:#191a10;font-family:monospace;font-weight:900}.build-board .arrow{color:var(--lime)}
+.route summary .outcome{margin:9px 0 0;color:#414636;font-size:.91rem;font-weight:500;line-height:1.47}
+.route summary{min-height:148px}.filters button:hover{background:#e1e2d2}.filters button[aria-pressed=true]:hover{background:#24291c}
+.route-section .intro{max-width:60ch}
+@media(max-width:820px){.hero .shell{grid-template-columns:minmax(0,1fr) minmax(230px,.68fr);gap:22px}.hero h1{font-size:clamp(3rem,10vw,6.5rem)}}
+@media(max-width:640px){.hero .shell{display:block;padding:44px 0 44px;min-height:0}.hero h1{font-size:clamp(3rem,16vw,6rem)}.build-board{margin:26px 5px 0;padding:17px;transform:rotate(1deg)}.build-board h3{margin-bottom:10px}.build-board a{padding:8px 10px}.route summary{min-height:112px}}
 </style>
 </head>
 <body>
@@ -23,15 +39,23 @@
 <main>
 <section class="hero dark" aria-labelledby="title">
 <div class="shell">
-<h1 id="title">AI KICK <span>3</span></h1>
-<h2>ใช้ AI ลงมือทำเว็บและเกมของตัวเอง</h2>
-<p>เริ่มจากไอเดีย เลือกเส้นทางที่อยากลอง แล้วลงมือทำต้นแบบหรือผลงานที่นำเสนอได้</p>
+<div class="hero-copy"><h1 id="title">AI KICK <span>3</span></h1>
+<h2>ใช้ AI เปลี่ยนไอเดียเป็นเว็บหรือเกม</h2>
+<p>เลือกสิ่งที่อยากสร้าง แล้วดูว่าต้องออกแบบ ลงมือทำ และทดสอบอะไรบ้าง ก่อนไปถึงชิ้นงานที่เล่าให้คนอื่นเข้าใจได้</p>
 <a class="action" href="#routes">ดูเส้นทางในค่าย <span aria-hidden="true">↓</span></a>
+</div>
+<aside class="build-board" aria-labelledby="board-title">
+<h3 id="board-title">เลือกชิ้นงานที่อยากทำ</h3>
+<ul>
+<li><a href="#routes" data-jump="web"><span class="icon" aria-hidden="true">&lt;/&gt;</span><strong>เว็บ / เว็บแอป</strong><span class="arrow" aria-hidden="true">↘</span></a></li>
+<li><a href="#routes" data-jump="game"><span class="icon" aria-hidden="true">✦</span><strong>เกม / ต้นแบบเกม</strong><span class="arrow" aria-hidden="true">↘</span></a></li>
+</ul>
+</aside>
 </div>
 </section>
 <section id="routes" class="route-section shell" aria-labelledby="route-heading">
 <h2 id="route-heading">อยากสร้างอะไร?</h2>
-<p class="intro">เลือกสายที่สนใจ แล้วกดดูสิ่งที่จะได้ลงมือทำในแต่ละ Checkpoint</p>
+<p class="intro">ดูเป้าหมายของแต่ละเส้นทาง แล้วกดเปิดเพื่อดูสิ่งที่จะลงมือทำทีละ Checkpoint</p>
 <div class="filters" aria-label="กรองเส้นทาง">
 <button type="button" data-kind="all" aria-pressed="true">ทั้งหมด</button>
 <button type="button" data-kind="web" aria-pressed="false">เว็บและเว็บแอป</button>
@@ -39,34 +63,34 @@
 </div>
 <p class="selected" aria-live="polite">7 เส้นทาง</p>
 <div class="routes">
-<details class="route" data-route="web"><summary><span><span>ออกแบบเว็บ</span><strong>Ragnarok ฝั่งเทพเจ้า (UX/UI)</strong></span></summary><ol class="path">
+<details class="route" data-route="web"><summary><span><span>ออกแบบเว็บ</span><strong>Ragnarok ฝั่งเทพเจ้า (UX/UI)</strong><span class="outcome">เว็บที่วางหน้าจอและเส้นทางการใช้งาน พร้อมทดสอบบนหลายขนาดจอ</span></span></summary><ol class="path">
 <li><strong>Idea</strong><p>คิดไอเดีย จัดลำดับ Must–Nice–Cut และกำหนด UI Style</p></li>
 <li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>
 <li><strong>Design Web</strong><p>วาง Layout, Theme, Design และ Flow</p></li>
 <li><strong>Build</strong><p>ทำ Animation, Interaction และ Responsive</p></li>
 <li><strong>Test &amp; Polish</strong><p>Deploy และทดสอบเว็บ</p></li>
 </ol></details>
-<details class="route" data-route="web"><summary><span><span>สร้างเว็บแอป</span><strong>Ragnarok ฝั่งมนุษย์ (Project to the World)</strong></span></summary><ol class="path">
+<details class="route" data-route="web"><summary><span><span>สร้างเว็บแอป</span><strong>Ragnarok ฝั่งมนุษย์ (Project to the World)</strong><span class="outcome">เว็บแอป MVP ที่มีระบบเข้าสู่ระบบและฐานข้อมูล พร้อมเดโมและพิตช์</span></span></summary><ol class="path">
 <li><strong>Idea</strong><p>ตั้งโจทย์ เลือก UI Style แยก Good UI กับ AI Slop และวาง Flow ของเว็บแอป</p></li>
 <li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>
 <li><strong>Pre-Dev</strong><p>เขียน Prompt กำหนด Scope และ MVP ใช้ Plan mode เตรียม Skill.md วาง Blocking Design และโครง Backend</p></li>
 <li><strong>Dev</strong><p>ใช้ Git และ GitHub ทำ Auth กับ Database, Deploy และ Pitch</p></li>
 <li><strong>Test &amp; Polish</strong><p>ประเมินข้อดีข้อเสีย ตรวจงานด้วย MCP และทดสอบ</p></li>
 </ol></details>
-<details class="route" data-route="web"><summary><span><span>เล่าและนำเสนอผลงาน</span><strong>Website: Production Route</strong></span></summary><ol class="path">
+<details class="route" data-route="web"><summary><span><span>เล่าและนำเสนอผลงาน</span><strong>Website: Production Route</strong><span class="outcome">เว็บนำเสนอผลิตภัณฑ์ที่เล่าแนวคิดและจุดเด่นของผลงาน</span></span></summary><ol class="path">
 <li><strong>Pitching</strong><p>วิเคราะห์การพิตช์ เตรียม Intro, Gameplay และ Business แล้วนำเสนอ</p></li>
 <li><strong>Design Web</strong><p>กำหนด Layout, Theme และ Design</p></li>
 <li><strong>Story Telling</strong><p>เล่าเรื่องผลิตภัณฑ์ นำเสนอ เผยแพร่ และจัดข้อมูลติดต่อ</p></li>
 <li><strong>Polish Work</strong><p>ปรับ Animation, Interaction และ Responsive</p></li>
 </ol></details>
-<details class="route" data-route="game"><summary><span><span>ทำเกม 3D</span><strong>3D Unity Beginner</strong></span></summary><ol class="path">
+<details class="route" data-route="game"><summary><span><span>ทำเกม 3D</span><strong>3D Unity Beginner</strong><span class="outcome">เดโมเกม 3D ที่รวมระบบหลัก แผนที่ แสง และเสียง</span></span></summary><ol class="path">
 <li><strong>Setup</strong><p>ดาวน์โหลด Unity และ Antigravity แล้วตั้งค่า MCP Unity</p></li>
 <li><strong>Design</strong><p>วางไอเดีย Storyboard การพิตช์ และรายการระบบ</p></li>
 <li><strong>Working</strong><p>ทำระบบ MVP และขึ้นโครงแผนที่</p></li>
 <li><strong>Polish</strong><p>เก็บรายละเอียดแผนที่ จัดแสง และใส่เสียง</p></li>
 <li><strong>Demo &amp; Presentation</strong><p>รวมงาน Build เกม และนำเสนอ</p></li>
 </ol></details>
-<details class="route" data-route="game"><summary><span><span>ทำเกม 2D</span><strong>Medieval 2D Unity</strong></span></summary><ol class="path">
+<details class="route" data-route="game"><summary><span><span>ทำเกม 2D</span><strong>Medieval 2D Unity</strong><span class="outcome">เดโมเกม 2D จากระบบหลักไปถึงขั้นเผยแพร่บน itch.io</span></span></summary><ol class="path">
 <li><strong>Rank E · Setup</strong><p>เตรียมเครื่องมือและตั้งค่า MCP Unity</p></li>
 <li><strong>Rank D · Idea</strong><p>รวบรวม Reference ทำ Storyboard และวางภาพสุดท้าย</p></li>
 <li><strong>Rank C · Prototype</strong><p>ทำระบบ MVP และเช็กความคืบหน้า</p></li>
@@ -74,12 +98,12 @@
 <li><strong>Rank A · Demo</strong><p>รวมงานและนำเสนอ</p></li>
 <li><strong>Rank S · Publish</strong><p>Build เกม ตั้งค่า itch.io และเผยแพร่</p></li>
 </ol></details>
-<details class="route" data-route="game"><summary><span><span>ทำต้นแบบใน Roblox</span><strong>Roblox Class</strong></span></summary><ol class="path">
+<details class="route" data-route="game"><summary><span><span>ทำต้นแบบใน Roblox</span><strong>Roblox Class</strong><span class="outcome">ต้นแบบ Roblox ที่ผ่านการทดสอบและนำเสนอได้</span></span></summary><ol class="path">
 <li><strong>Setup</strong><p>ทำความรู้จัก Agent และเตรียม MCP Server</p></li>
 <li><strong>Concept</strong><p>หาเกมอ้างอิง คิดไอเดีย ทำ Storyboard และนำเสนอคอนเซปต์</p></li>
 <li><strong>Prototype</strong><p>ทำต้นแบบ ทดสอบ เผยแพร่ และนำเสนอ</p></li>
 </ol></details>
-<details class="route" data-route="game"><summary><span><span>ออกแบบระบบและประสบการณ์เล่น</span><strong>Game Design</strong></span></summary><ol class="path">
+<details class="route" data-route="game"><summary><span><span>ออกแบบระบบและประสบการณ์เล่น</span><strong>Game Design</strong><span class="outcome">ต้นแบบที่ใช้ทดสอบกลไกหลักและวงจรการเล่น</span></span></summary><ol class="path">
 <li><strong>Game Design</strong><p>หาแรงบันดาลใจ ตั้งไอเดียและเป้าหมาย แล้วนำเสนอ</p></li>
 <li><strong>Prototype</strong><p>ออกแบบ Core Mechanic และ Game Loop แล้ว Playtest</p></li>
 <li><strong>Polish &amp; Publish</strong><p>เก็บ Level Design, UI และ Game Feel ก่อน Showcase หรือ Publish</p></li>
@@ -92,13 +116,14 @@
 const filters = Array.from(document.querySelectorAll('[data-kind]'));
 const routes = Array.from(document.querySelectorAll('[data-route]'));
 const count = document.querySelector('.selected');
-for (const button of filters) {
-  button.addEventListener('click', () => {
-    const kind = button.dataset.kind;
-    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
-    for (const route of routes) route.hidden = kind !== 'all' && route.dataset.route !== kind;
-    count.textContent = routes.filter(route => !route.hidden).length + ' เส้นทาง';
-  });
+function selectKind(kind) {
+  for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.kind === kind));
+  for (const route of routes) route.hidden = kind !== 'all' && route.dataset.route !== kind;
+  count.textContent = routes.filter(route => !route.hidden).length + ' เส้นทาง';
+}
+for (const filter of filters) filter.addEventListener('click', () => selectKind(filter.dataset.kind));
+for (const link of document.querySelectorAll('[data-jump]')) {
+  link.addEventListener('click', () => selectKind(link.dataset.jump));
 }
 </script>
 </body>
