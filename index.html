@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI KICK 3 | Hamster Hub</title>
-<meta name="description" content="ค่ายสร้างเว็บและเกมด้วย AI จาก Hamster Hub เลือกเรียนรู้จาก 7 Routes">
-<meta name="theme-color" content="#000000">
+<title>AI KICKSTARTER 3 | ทำผลงาน Game · Web ให้ช็อคเพื่อนใน 3 วัน | Hamster Hub</title>
+<meta name="description" content="AI KICKSTARTER 3 ใช้ AI ให้แตกต่าง ทำผลงานเกมและเว็บใน 3 วัน 11–13 ธ.ค. 2569 ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub">
+<meta name="theme-color" content="#100d0b">
+<link rel="canonical" href="https://pepesx231.github.io/AIKICKKK-3/">
 <link rel="icon" href="img/hamsterhub-logo.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="th_TH">
 <meta property="og:site_name" content="Hamster Hub">
+<meta property="og:title" content="AI KICKSTARTER 3 | ทำผลงาน Game · Web ให้ช็อคเพื่อนใน 3 วัน">
+<meta property="og:description" content="ใช้ AI ให้แตกต่าง 11–13 ธ.ค. 2569 สายเกมและสายเว็บ ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub">
+<meta property="og:url" content="https://pepesx231.github.io/AIKICKKK-3/">
+<meta property="og:image" content="https://pepesx231.github.io/AIKICKKK-3/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1210,115 +1216,209 @@ footer a{color:#ffdbb9}
 }
 
 
-.hero h1 .kick-title{font-size:clamp(3.45rem,11vw,10rem);line-height:1.08;font-weight:900;letter-spacing:-.06em}
-@supports (background-clip:text){
-  .hero h1 .kick-title{background:var(--white-stock) center/450px auto repeat!important;background-clip:text!important;color:transparent!important}
+/* ================= AI KICKSTARTER 3 layer (on top of the Port Camp template) ================= */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.c{text-align:center}
+
+/* ---- hero ---- */
+.camp-intro .camp-name{display:inline-block;position:relative;isolation:isolate;margin:0 0 clamp(10px,1.4vw,22px);padding:6px 18px 7px;color:#2b1a10;font-size:clamp(12px,1.05vw,17px);font-weight:800;letter-spacing:.22em;transform:rotate(-2deg)}
+.camp-intro .camp-name::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#f4e6cfe8,#e9d6b6e8),var(--white-stock) center/260px;clip-path:var(--torn-edge);filter:drop-shadow(0 3px 2px #0009)}
+.hero h1 .paper-type.kick-title{display:block;width:auto;max-width:100%;font-size:1em;line-height:1.08;letter-spacing:-.02em;color:#faf3e7!important;filter:drop-shadow(0 6px 3px #000c) drop-shadow(0 0 30px #ff952c30)}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ .hero h1 .paper-type.kick-title{background:linear-gradient(#fffaf0f0,#efe0c5f0),var(--white-stock) center/420px auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 }
-.hero h1 .kick-title::after{content:"";top:7%;right:-.16em;height:.13em;width:.53em}
-.hero h1 .o{font-size:clamp(1.06rem,4vw,2.8rem)}
-.camp-tracks .track-compare h3{font-size:clamp(1.7rem,4vw,3rem);line-height:1.3}
-.camp-tracks .compare-heading th{font-size:clamp(1.35rem,2.5vw,2rem);padding-top:48px}
-.camp-tracks .track-compare td{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.8}
-.camp-tracks .track-compare td span{display:block;margin-bottom:10px}
-.camp-tracks{padding-bottom:90px}
-.routes-list{display:grid;gap:12px}
-.kick-route{color:#faf0e6;background:#211711d9;border:1px solid #a4785b85;border-radius:12px;padding:0 16px}
-.kick-route summary{cursor:pointer;padding:13px 0;min-height:44px}
-.kick-route summary span{display:block;font-size:.92em;color:#e9cdb7}
-.kick-route .route-steps{background:none;margin:0 0 12px;padding:0}
-.kick-route .route-steps li{display:block;color:inherit;padding:10px 0;border-bottom:1px solid #ffffff28}
-.kick-route .route-steps li:last-child{border-bottom:0}
+.camp-intro h1{font-size:clamp(38px,4.6vw,92px)}
+@media(min-width:821px){.hero .camp-intro-content{width:min(56%,1000px)}}
+/* "ใน 3 วัน" sits on a real strip of tape stuck across the headline */
+.hero .camp-intro h1 .o,.hero h1 .o{position:relative;isolation:isolate;display:table;margin:-.12em auto 0;padding:.08em .7em .16em;font-size:clamp(28px,3.6vw,64px);color:#1d120b;transform:rotate(-5deg);text-shadow:none}
+.hero h1 .o::before{content:"";position:absolute;z-index:-1;inset:0 -.1em;background:linear-gradient(100deg,#ffad5ee6,#ff8a33f0 55%,#ffb46af0),repeating-linear-gradient(90deg,#fff2 0 2px,transparent 2px 7px),var(--white-stock) center/300px;clip-path:polygon(0 8%,3% 0,97% 4%,100% 0,98% 30%,100% 55%,97% 78%,100% 100%,3% 96%,0 100%,2% 70%,0 44%);box-shadow:none;filter:drop-shadow(0 4px 3px #0008)}
+.hero h1 .o::after{content:"";position:absolute;z-index:-1;inset:8% 4%;background:linear-gradient(180deg,#fff5 0,transparent 30% 70%,#0001);pointer-events:none}
+.camp-intro .hero-lead{margin-top:clamp(14px,1.6vw,26px);color:#ffdcb8;font-size:clamp(15px,1.45vw,24px);font-weight:700;text-wrap:balance}
+.camp-intro .meta{margin-top:8px}
+.hero .scattered-board{transform:translateY(var(--dy,0px))}
+.paper-board--folio .paper-cut img,.paper-board--game .paper-cut img{border:0;background:none;box-shadow:none;filter:drop-shadow(0 10px 8px #000b)}
+.paper-board--folio .paper-cut--main::after{content:none}
+.hero .paper-cut{transition:rotate .5s ease,scale .5s ease}
+.hero .paper-cut:hover{rotate:3deg;scale:1.04}
 
-/* A shared full-page canvas keeps every section on the same material. */
-body{background:#100d0b;isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/aikick-backdrop.webp) center/100% 100% no-repeat;pointer-events:none}
-main{background:transparent}
-main::before,main::after,.hero .hero-paper-texture,.fantasy-art::before,.fantasy-art::after{display:none!important}
-main>section,footer{background:transparent!important;border:0!important;box-shadow:none!important}
-main>section::before,main>section::after{content:none!important}
-.fantasy-art{overflow:visible}
-.new-art{display:block;aspect-ratio:1;background-image:url(img/aikick-paper-art.webp);background-size:300% 200%;background-repeat:no-repeat;mask-image:linear-gradient(to right,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);mask-composite:intersect}
-.art-0{background-position:0 0}.art-1{background-position:50% 0}.art-2{background-position:100% 0}
-.art-3{background-position:0 100%}.art-4{background-position:50% 100%}.art-5{background-position:100% 100%}
-.paper-cut .new-art{width:100%;filter:drop-shadow(0 8px 10px #0006)}
-.paper-cut::after{content:none!important}
-.sample-art{width:100%;max-width:500px;margin:auto}
-.pic2 .new-art{width:100%;max-width:550px;margin:auto}
-.sh-hero .new-art{width:min(100%,560px);margin:auto}
-.sample-large .new-art{width:min(100%,680px);max-width:none}
-.camp-name{font-size:clamp(.95rem,1.5vw,1.25rem);font-weight:800;letter-spacing:.18em;color:#ffc17c;margin-bottom:16px}
-.hero h1{position:relative;width:max-content;max-width:100%;margin-inline:auto;padding-bottom:.55em}
-.hero h1 .kick-title::after{content:none!important}
-.hero h1 .kick-title{font-size:clamp(2.3rem,4.7vw,5rem);letter-spacing:0;line-height:1.38;white-space:nowrap}
-.hero-hook{display:block;font-size:clamp(1rem,2.3vw,2rem);line-height:1.6;font-weight:600;color:#f5e1c8;margin:12px auto;max-width:25ch}
-.hero h1 .o{position:relative;display:table;width:max-content;margin:-.06em 0 0 auto;right:-.15em;font-size:clamp(1.4rem,2.8vw,2.6rem);letter-spacing:0;line-height:1.3;padding:.12em 1em .2em;transform:rotate(-9deg);filter:drop-shadow(1px 4px 2px #0006);color:#392617}
-.hero h1 .o::before{inset:-2px -12px;transform:none;background:linear-gradient(105deg,#e6b96de8,#f4cf90ec 48%,#deb071e8),var(--white-stock) center/280px;clip-path:polygon(1% 0,100% 3%,97% 15%,100% 29%,97% 44%,100% 59%,97% 76%,100% 100%,0 96%,3% 82%,0 66%,3% 50%,0 33%,3% 17%);box-shadow:inset 0 1px #fff7}
-.hero h1 .o::after{content:none}
-.road .stop .tx::before{background:linear-gradient(120deg,#14231be8,#1b1710e6)!important}
-.goal{background:#132a24e0!important;border-radius:4px!important}
-#schedule #dayPanel{background:var(--white-stock) center/650px;color:#302219}
-.paper-board--folio .paper-cut:nth-child(1){--w:45%}.paper-board--game .paper-cut:nth-child(2){--w:28%}
-@media(max-width:820px){.hero h1 .kick-title{font-size:clamp(1.7rem,6.6vw,3.6rem)}.camp-name{margin-bottom:8px}.hero h1 .o{font-size:clamp(1.15rem,4.4vw,1.8rem);right:.25em}.hero.camp-intro{padding-top:72px}.camp-intro-content{z-index:2}.paper-board .paper-cut .new-art{opacity:.92}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* ---- shared new sections ---- */
+main>:is(#vs,#use,#level){position:relative;isolation:isolate;padding:clamp(80px,11vw,160px) 0;color:#f8ede0}
+#vs{--scene:var(--aurora)}
+#use{--scene:var(--atlas)}
+#level{--scene:var(--trail)}
+:is(#vs,#use,#level) .fantasy-art::before{height:min(70%,36vw)}
+:is(#vs,#use,#level) .fantasy-art::after{height:min(60%,34vw);transform:scaleX(-1)}
+#vs .fantasy-art::before{opacity:.55;mask-image:linear-gradient(transparent,#000 20% 55%,transparent)}
+#vs .fantasy-art::after{opacity:.35}
+.fantasy-art .paper-prop:nth-child(1){translate:0 var(--dy,0px)}
+.fantasy-art .paper-prop:nth-child(2){translate:0 var(--dy,0px)}
+.ak-sec .h2{font-size:clamp(34px,5vw,72px);line-height:1.12;color:#fff6ea;text-shadow:0 4px 18px #000a}
+.ak-sec .lead{margin:14px auto 0;max-width:760px;color:#ead7c1;font-size:clamp(16px,1.6vw,22px)}
+.kicker{display:table;margin:0 auto 14px;padding:5px 16px;color:#2f1c10;font-weight:800;letter-spacing:.06em;position:relative;isolation:isolate;transform:rotate(-2deg)}
+.kicker::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--white-stock) center/250px;clip-path:var(--torn-edge)}
+.sub-h{margin:clamp(70px,9vw,120px) auto 0;max-width:820px;font-size:clamp(24px,3vw,44px);line-height:1.2;color:#fff2e0}
 
-/* Scroll scenes overlap vertically on the shared charcoal foundation. */
-body::before{display:none}
-body,main{background:#100d0b!important}
-main>section{position:relative;isolation:isolate;--scene-shift:0px;--edge-shift:0px;--object-shift:90px;--object-turn:-16deg;--glow:.25}
-.scroll-scene{position:absolute;inset:-160px 0;z-index:-1;pointer-events:none;overflow:clip;mask-image:linear-gradient(transparent,#000 150px, #000 calc(100% - 150px),transparent)}
-.scene-far{position:absolute;inset:-100px 0;background:var(--scene-image) center/cover no-repeat;transform:translate3d(0,var(--scene-shift),0);will-change:transform;mask-image:linear-gradient(transparent,#000 15% 85%,transparent)}
-.scene-light{position:absolute;inset:0;background:radial-gradient(ellipse at var(--light-x,15%) 50%,var(--scene-glow),transparent 50%);opacity:var(--glow);mix-blend-mode:screen}
-.scene-opening{--scene-image:url(img/aikick-backdrop.webp);--scene-glow:#c5822544;--paper-ink:#3c2b20}
-.scene-workshop{--scene-image:url(img/scroll-workshop.webp);--scene-glow:#3283db66;--paper-ink:#183553;--light-x:85%}
-.scene-world{--scene-image:url(img/scroll-world.webp);--scene-glow:#18a37a66;--paper-ink:#184235}
-.scene-blueprint{--scene-image:url(img/scroll-workshop.webp);--scene-glow:#5968d688;--paper-ink:#263051;--light-x:85%}
-.scene-launch{--scene-image:url(img/scroll-launch.webp);--scene-glow:#c97b4766;--paper-ink:#523035}
-.scene-notes{--scene-image:url(img/scroll-launch.webp);--scene-glow:#a875b944;--paper-ink:#393040;--light-x:85%}
-.scene-blueprint .scene-far{filter:hue-rotate(24deg);background-size:125% auto;background-position:60% 60%}
-.scene-blueprint .scene-light{background:repeating-linear-gradient(0deg,transparent 0 47px,#7aa4e61c 48px 49px),repeating-linear-gradient(90deg,transparent 0 47px,#7aa4e61c 48px 49px);mask-image:linear-gradient(90deg,#000,transparent 30% 70%,#000)}
-.scene-notes .scene-far{transform:translate3d(0,var(--scene-shift),0) scaleX(-1);filter:saturate(.5)}
-.scene-edge{position:absolute;top:10%;bottom:10%;width:clamp(45px,9vw,155px);filter:drop-shadow(12px 18px 12px #000a);transform:translate3d(0,var(--edge-shift),0);will-change:transform}
-.scene-edge span{position:absolute;inset:0;background:linear-gradient(100deg,var(--paper-ink),#080b0be6),var(--white-stock) center/420px;clip-path:polygon(0 0,72% 4%,61% 13%,97% 23%,62% 34%,90% 42%,70% 53%,100% 64%,61% 78%,84% 89%,65% 100%,0 96%);box-shadow:inset -20px 0 30px #ffffff18}
-.edge-left{left:-28px}
-.edge-right{right:-28px;transform:translate3d(0,calc(var(--edge-shift) * -1),0) scaleX(-1)}
-.edge-right span{background:linear-gradient(100deg,#16100de0,var(--paper-ink)),var(--white-stock) center/430px;clip-path:polygon(0 0,88% 5%,58% 19%,99% 32%,68% 41%,94% 54%,55% 69%,88% 83%,64% 100%,0 96%)}
-.scene-workshop .edge-left{top:4%;bottom:18%;width:12vw;transform:translate3d(0,var(--edge-shift),0) rotate(-4deg)}
-.scene-world .edge-right{width:13vw;top:22%;bottom:4%}
-.scene-blueprint .edge-left span{background:repeating-linear-gradient(0deg,transparent 0 23px,#718abd33 24px 25px),linear-gradient(#1c2b4ae8,#111925e8),var(--white-stock)}
-.scene-launch .edge-left span{background:linear-gradient(100deg,#642f1b,#ce7a3099),var(--white-stock)}
-.scene-notes .edge-right{top:4%;bottom:30%;width:11vw}
-.scene-fragment{position:absolute;width:clamp(45px,8vw,120px);height:clamp(90px,17vw,240px);background:linear-gradient(130deg,#e9d0a872,var(--paper-ink)),var(--white-stock) center/240px;clip-path:polygon(0 0,100% 35%,25% 100%,38% 47%);filter:drop-shadow(7px 15px 4px #0007);transform:translate3d(0,var(--edge-shift),0) rotate(-15deg)}
-.fragment-one{left:4%;top:45%}.fragment-two{right:3%;bottom:19%;transform:translate3d(0,calc(var(--edge-shift) * -1),0) rotate(125deg)}
-.scene-opening .scene-fragment{display:none}
-.scene-object{position:absolute;width:clamp(90px,14vw,215px);right:4%;bottom:15%;transform:translate3d(70px,var(--object-shift),0) rotate(var(--object-turn));filter:drop-shadow(-10px 18px 10px #000a);will-change:transform}
-.scene-world .scene-object{position:sticky;top:35vh;margin-left:1.5%;width:clamp(100px,17vw,250px)}
-.scene-workshop .scene-object{right:auto;left:1%;bottom:22%;width:clamp(90px,12vw,190px)}
-.scene-opening .scene-object{display:none}
-.scene-blueprint .scene-object{bottom:12%;right:0;width:clamp(80px,11vw,165px)}
-.scene-launch .scene-object{right:2%;bottom:23%;width:clamp(100px,18vw,270px)}
-.scene-notes .scene-object{left:2%;right:auto;bottom:20%}
-.scene-notes .fragment-two{width:14vw;bottom:35%}
-.road .stop .tx{transition:filter .4s ease}
-.road .stop.is-current .tx{filter:drop-shadow(0 0 14px #4ac59b28)}
-#choose-track{padding-top:100px!important}
-#register{padding-block:130px!important}
-#register .pwhen{color:#f1decf}
-#faq{padding-top:80px!important}
+/* ---- scroll reveal ---- */
+.js .reveal{opacity:0;translate:0 34px;transition:opacity .8s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.is-in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.js .reveal,.js .vs-row .vs-card,.js .stop,.js .goal,.js .note-board,.js .power{opacity:1!important;translate:none!important;rotate:none!important;transition:none!important}}
+
+/* ---- NO AI vs AI ---- */
+.vs-mark{display:inline-block;margin:0 .15em;padding:0 .3em .05em;color:#1d120b;font-size:.62em;vertical-align:.18em;position:relative;isolation:isolate;transform:rotate(-6deg)}
+.vs-mark::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--orange-stock) center/100% 100%;filter:drop-shadow(0 3px 2px #0009)}
+.vs-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,64px);max-width:980px;margin:clamp(40px,6vw,80px) auto 0;text-align:center;font-weight:800;font-size:clamp(17px,2.2vw,30px)}
+.vs-head .side-no{color:#b9aea4}
+.vs-head .side-ai{color:#ffb46a;text-shadow:0 0 22px #ff8a3366}
+.vs-row{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,64px);max-width:980px;margin:clamp(26px,4vw,56px) auto 0;padding-top:clamp(30px,3vw,44px)}
+.vs-row::before{content:"";position:absolute;left:50%;top:44px;bottom:-10px;width:2px;background:repeating-linear-gradient(#ffc18070 0 10px,transparent 10px 20px);translate:-1px 0}
+.vs-row .chip{position:absolute;left:50%;top:0;translate:-50% 0;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:8px 22px;color:#342119;font-size:clamp(15px,1.7vw,22px);isolation:isolate;white-space:nowrap}
+.vs-row .chip::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--white-stock) center/270px;clip-path:var(--torn-edge);rotate:-2deg}
+.vs-row .chip svg{width:22px;height:22px;color:#aa4d22}
+.vs-card{position:relative;margin:0;padding:clamp(8px,1vw,14px) clamp(8px,1vw,14px) 0;background:#efe3cf var(--white-stock) center/520px;box-shadow:0 18px 34px #000b}
+.vs-card.no{rotate:-2.5deg;filter:saturate(.35) brightness(.86)}
+.vs-card.ai{rotate:2deg;box-shadow:0 18px 34px #000b,0 0 60px #ff8a3340}
+.vs-card::after{content:"";position:absolute;top:-12px;left:50%;width:34%;height:24px;translate:-50% 0;rotate:-4deg;background:#d6b582b8;clip-path:polygon(2% 3%,96% 0,94% 27%,100% 44%,95% 72%,98% 99%,0 100%,4% 66%,0 41%)}
+.vs-card.ai::after{background:#ff9c51c4;rotate:5deg}
+.slot{position:relative;display:grid;place-items:center;align-content:center;gap:10px;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2a20,#16100c);color:#d9c4ad;font-size:clamp(12px,1.2vw,15px);text-align:center}
+.slot::before{content:"";position:absolute;inset:10px;border:2px dashed #d9c4ad40}
+.slot-play{width:clamp(38px,4.4vw,58px);aspect-ratio:1;border-radius:50%;background:#f3e3c8;box-shadow:0 4px 0 #0006;position:relative}
+.slot-play::after{content:"";position:absolute;left:38%;top:28%;border-style:solid;border-width:.62em 0 .62em 1.05em;border-color:transparent transparent transparent #a64214;font-size:clamp(10px,1.1vw,15px)}
+.vs-card.ai .slot{background:radial-gradient(circle at 50% 40%,#5b3418,#1b100a)}
+.slot.has-media{display:block;padding:0}
+.slot.has-media::before{content:none}
+.slot.has-media :is(video,img){display:block;width:100%;height:100%;object-fit:cover}
+.vs-card figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:12px 4px 14px;color:#2d1b11}
+.vs-card figcaption b{font-size:clamp(15px,1.6vw,22px)}
+.vs-card .time{font-weight:800;color:#6b5546;font-size:clamp(14px,1.4vw,19px)}
+.vs-card .time em{font-style:normal;font-size:2.2em;line-height:.8;margin-right:.08em}
+.vs-card.ai .time{color:#b2400f}
+.js .vs-row .vs-card{opacity:0;transition:opacity .7s ease,translate .9s cubic-bezier(.2,.8,.2,1),rotate .9s cubic-bezier(.2,.8,.2,1)}
+.js .vs-row .vs-card.no{translate:-70px 30px;rotate:-9deg}
+.js .vs-row .vs-card.ai{translate:70px 30px;rotate:9deg;transition-delay:.18s}
+.js .vs-row.is-in .vs-card{opacity:1;translate:0 0}
+.js .vs-row.is-in .vs-card.no{rotate:-2.5deg}
+.js .vs-row.is-in .vs-card.ai{rotate:2deg}
+.js .vs-row .vs-card.ai .time{display:inline-block;scale:2.2;opacity:0;transition:scale .5s cubic-bezier(.3,1.6,.5,1) .85s,opacity .2s .85s}
+.js .vs-row.is-in .vs-card.ai .time{scale:1;opacity:1}
+.edge-note{max-width:760px;margin:clamp(60px,8vw,110px) auto 0;text-align:center}
+.edge-note .tape-line{display:table;margin:0 auto;padding:.25em 1em .32em;position:relative;isolation:isolate;color:#1d120b;font-weight:800;font-size:clamp(22px,3.2vw,48px);rotate:-2deg}
+.edge-note .tape-line::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#ffad5ee6,#ff8a33f0),var(--white-stock) center/300px;clip-path:polygon(0 8%,3% 0,97% 4%,100% 0,98% 30%,100% 55%,97% 78%,100% 100%,3% 96%,0 100%,2% 70%,0 44%);filter:drop-shadow(0 5px 3px #0009)}
+.edge-note p:not(.tape-line){margin-top:18px;color:#ead7c1;font-size:clamp(16px,1.6vw,22px)}
+
+/* ---- what AI can do ---- */
+.use-boards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,60px);max-width:1000px;margin:clamp(40px,6vw,80px) auto 0}
+.note-board{position:relative;padding:clamp(22px,3vw,40px);color:#2b1a10;filter:drop-shadow(0 18px 22px #000a)}
+.note-board::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#f6ead6f2,#ead8b9f2),var(--white-stock) center/520px;clip-path:polygon(0 3%,8% 0,22% 2%,40% 0,58% 3%,77% 0,92% 2%,100% 0,99% 30%,100% 62%,98% 100%,80% 98%,62% 100%,41% 97%,22% 100%,6% 98%,0 100%,1% 64%,0 32%);rotate:-1.5deg}
+.note-board.alt::before{background:linear-gradient(#e6efe0ee,#d7e2cdee),var(--white-stock) center/520px;rotate:1.5deg}
+.board-t{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.6vw,36px);line-height:1.2}
+.board-t img{width:clamp(46px,5vw,70px);height:auto;filter:drop-shadow(0 4px 4px #0005)}
+.notes{display:grid;gap:12px;margin:clamp(14px,2vw,24px) 0 0;padding:0;list-style:none}
+.notes li{position:relative;padding:10px 14px 10px 40px;background:#fffaf0c9;border:1px dashed #b08050;font-size:clamp(15px,1.45vw,19px);font-weight:600;line-height:1.4}
+.notes li:nth-child(odd){rotate:-.8deg}.notes li:nth-child(even){rotate:.8deg;margin-left:12px}
+.notes li::before{content:"";position:absolute;left:14px;top:50%;width:14px;height:14px;translate:0 -50%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb36b,#c7531a);box-shadow:0 2px 2px #0007}
+.note-board.alt .notes li::before{background:radial-gradient(circle at 35% 35%,#8fd4a0,#2f7d48)}
+.js .note-board{opacity:0;translate:0 50px;rotate:-3deg;transition:opacity .8s,translate .9s cubic-bezier(.2,.8,.2,1),rotate .9s}
+.js .note-board.alt{rotate:3deg;transition-delay:.12s}
+.js .note-board.is-in{opacity:1;translate:0 0;rotate:0deg}
+.power-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,26px);max-width:1080px;margin:clamp(30px,4vw,56px) auto 0;padding:0;list-style:none}
+.power{position:relative;display:grid;align-content:start;gap:8px;padding:clamp(18px,2vw,28px) clamp(14px,1.6vw,22px) clamp(20px,2.2vw,30px);text-align:center;isolation:isolate}
+.power::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(150deg,#271a12f0,#1a120ef2),var(--atlas) center/cover;clip-path:var(--torn-edge);box-shadow:none}
+.power:nth-child(even)::before{rotate:1.5deg}.power:nth-child(odd)::before{rotate:-1.5deg}
+.power .pw-ic{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 4px;position:relative;isolation:isolate;color:#fff4e1}
+.power .pw-ic::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--orange-stock) center/100% 100%;border-radius:50%;filter:drop-shadow(0 4px 3px #0008)}
+.power .pw-ic svg{width:28px;height:28px}
+.power b{font-size:clamp(17px,1.7vw,23px);color:#ffe0c0}
+.power span:last-child{color:#e2cdb8;font-size:clamp(14px,1.25vw,17px);line-height:1.45}
+.js .power{opacity:0;translate:0 40px;transition:opacity .7s,translate .8s cubic-bezier(.2,.8,.2,1)}
+.js .power:nth-child(2){transition-delay:.1s}.js .power:nth-child(3){transition-delay:.2s}.js .power:nth-child(4){transition-delay:.3s}
+.js .power.is-in{opacity:1;translate:0 0}
+.tip{margin:clamp(28px,4vw,48px) auto 0;max-width:720px;color:#ead7c1;font-size:clamp(16px,1.6vw,21px)}
+.tip b{color:#ffb46a}
+
+/* ---- AI levels ladder ---- */
+.levels{position:relative;display:grid;gap:clamp(10px,1.4vw,16px);max-width:920px;margin:clamp(40px,6vw,80px) auto 0;padding:0;list-style:none}
+.lv{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(12px,2vw,26px);margin-left:calc(var(--i) * clamp(0px,4.5vw,60px));width:calc(100% - 4 * clamp(0px,4.5vw,60px));padding:clamp(14px,1.6vw,22px) clamp(16px,2vw,30px);isolation:isolate;color:#cdbcab;transition:color .5s,translate .6s cubic-bezier(.2,.8,.2,1)}
+.lv::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#2a1d15f0,#1b130ff0),var(--white-stock) center/500px;background-blend-mode:multiply;clip-path:var(--torn-edge);transition:background .6s,filter .6s;filter:drop-shadow(0 10px 12px #0009)}
+.lv:nth-child(even)::before{rotate:.8deg}.lv:nth-child(odd)::before{rotate:-.8deg}
+.lv-n{font-weight:900;font-size:clamp(20px,2.4vw,34px);color:#8f7a68;transition:color .5s,text-shadow .5s;white-space:nowrap}
+.lv b{display:block;font-size:clamp(17px,1.8vw,25px);color:#e8d8c6}
+.lv div span{display:block;margin-top:2px;font-size:clamp(14px,1.3vw,18px);line-height:1.45}
+.lv.on{color:#3a2416;translate:0 -2px}
+.lv.on::before{background:linear-gradient(120deg,#f6e6cbf2,#ecd4ade8),var(--white-stock) center/500px}
+.lv.on .lv-n{color:#c2480f}
+.lv.on b{color:#2b170c}
+.lv:nth-child(n+4).on::before{background:linear-gradient(110deg,#ffb06af2,#ff8a33f0),var(--white-stock) center/400px}
+.lv:nth-child(n+4).on .lv-n{color:#3a1a07;text-shadow:0 0 18px #fff6}
+.lv-tags{display:flex;justify-content:space-between;max-width:920px;margin:18px auto 0;gap:12px;font-weight:800;font-size:clamp(13px,1.3vw,17px)}
+.lv-tags span{padding:4px 12px;border-radius:999px}
+.lv-tags .t-norm{color:#cdbcab;border:1px dashed #cdbcab80}
+.lv-tags .t-kick{color:#1d120b;background:#ffb46a}
+
+/* ---- tracks ---- */
+.track-compare .sample-art.cutout{aspect-ratio:auto;max-height:340px;object-fit:contain;filter:drop-shadow(0 14px 12px #000b);transition:scale .4s,rotate .4s}
+.sample-open:hover .sample-art.cutout{scale:1.04;rotate:-2deg}
+.track-compare #port-col h3,.track-compare #game-col h3{font-size:clamp(24px,3.4vw,46px)}
+.track-compare .compare-heading:nth-child(5) span::before{transform:rotate(-1deg);background:linear-gradient(#b9e1c275,#b9e1c275),var(--white-stock) center/270px}
+.track-compare .compare-result td{font-size:clamp(15px,1.8vw,21px)}
+.sample-large .sample-art.cutout{max-height:calc(88vh - 95px);width:auto;margin:auto;filter:drop-shadow(0 10px 12px #0005)}
+
+/* ---- road ---- */
+.road .rd-line{clip-path:inset(0 0 var(--rdp,0%) 0)}
+.road .pic2.cutout{border:0;background:none;box-shadow:none}
+.road .pic2.cutout img{object-fit:contain;filter:drop-shadow(0 16px 14px #000b)}
+.sheet .sh-hero.cut{border:0;box-shadow:none;background:none}
+.sheet .sh-hero.cut img{display:block;max-height:300px;width:auto;margin:auto;filter:drop-shadow(0 8px 10px #0005)}
+.js .road .stop{opacity:0;translate:0 60px;transition:opacity .8s,translate 1s cubic-bezier(.2,.8,.2,1)}
+.js .road .stop.is-in{opacity:1;translate:0 0}
+.js .road .stop .stk{scale:.4;opacity:0;transition:scale .6s cubic-bezier(.3,1.5,.5,1) .35s,opacity .3s .35s}
+.js .road .stop.is-in .stk{scale:1;opacity:1}
+.js .road .goal{opacity:0;scale:.85;transition:opacity .7s,scale .8s cubic-bezier(.3,1.4,.5,1)}
+.js .road .goal.is-in{opacity:1;scale:1}
+
+/* ---- routes ---- */
+#schedule .day-t small{font-size:.6em;color:#8b6a4d;font-weight:700;margin-left:6px}
+.routes-list{display:grid;gap:12px;margin-top:16px}
+.kick-route{position:relative;background:#fff8eccc;border:1px solid #b89068;border-left:6px solid #e07a2e;border-radius:3px;box-shadow:0 3px 0 #a37e5a40}
+.kick-route.game{border-left-color:#4f7ad9}
+.kick-route summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;padding:14px 16px;cursor:pointer;list-style:none}
+.kick-route summary::-webkit-details-marker{display:none}
+.kick-route summary::after{content:"+";grid-column:3;grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#2f1d12;color:#ffe6c7;font-weight:800;font-size:20px;transition:rotate .3s}
+.kick-route[open] summary::after{rotate:45deg}
+.kick-route .rt-kind{grid-row:1/3;align-self:start;padding:3px 10px;border-radius:2px;background:#e07a2e;color:#fff;font-size:13px;font-weight:800}
+.kick-route.game .rt-kind{background:#4f7ad9}
+.kick-route strong{font-size:clamp(16px,1.7vw,20px);color:#2b1a10}
+.kick-route .rt-out{grid-column:2;color:#5d4636;font-size:clamp(13px,1.3vw,16px)}
+.kick-route .route-steps{margin:0;padding:4px 16px 16px 16px;list-style:none;display:grid;gap:8px;counter-reset:st}
+.kick-route .route-steps li{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:4px 14px;padding:10px 0 0;border-top:1px dashed #b8906880}
+.kick-route .route-steps li strong{font-size:15px;color:#a64214}
+.kick-route .route-steps li p{margin:0;color:#3b291d;font-size:15px;line-height:1.5}
+#register .help{color:#e8d2bb}
+
 @media(max-width:820px){
- .scroll-scene{inset:-110px 0;mask-image:linear-gradient(transparent,#000 100px,#000 calc(100% - 100px),transparent)}
- .scene-far{background-size:auto 105%;background-position:center}
- .scene-edge{width:50px;opacity:.85}.edge-left{left:-29px}.edge-right{right:-29px}
- .scene-workshop .edge-left,.scene-world .edge-right,.scene-notes .edge-right{width:55px}
- .scene-object{opacity:.65;right:-26px;width:100px}.scene-launch .scene-object{right:-32px;width:110px}
- .scene-workshop .scene-object,.scene-notes .scene-object{left:-38px;width:90px}
- .scene-world .scene-object{margin-left:-35px;width:110px}
- .scene-fragment{width:45px;opacity:.5}.fragment-one{left:-15px}.fragment-two{right:-15px}
- .scene-blueprint .scene-far{background-size:auto 110%}
+ .vs-head,.vs-row{gap:12px}
+ .vs-row::before{display:none}
+ .vs-card figcaption{flex-direction:column;gap:2px}
+ .use-boards{grid-template-columns:1fr}
+ .power-grid{grid-template-columns:1fr 1fr}
+ .lv{margin-left:0;width:100%}
+ .kick-route .route-steps li{grid-template-columns:1fr}
+ .camp-intro .hero-lead{font-size:15px;padding:0 6px}
 }
-@media(prefers-reduced-motion:reduce){
- .scene-far,.scene-edge,.scene-fragment,.scene-object{transform:none!important;will-change:auto}
- .road .stop .tx{transition:none}
+@media(max-width:480px){
+ .power-grid{grid-template-columns:1fr}
+ .vs-card .time em{font-size:1.8em}
+ .slot-t{display:none}
 }
+main{overflow-x:clip}
+/* detail windows on paper */
+dialog.sheet{background:linear-gradient(#f3e7d2ee,#e9d9bdee),var(--white-stock) center/720px #eee0c6;color:#2d1b11;border-radius:4px;box-shadow:0 30px 90px #000c,inset 0 0 0 1px #c9a77a;overflow:visible}
+@media(min-width:735px){dialog.sheet{border-radius:4px;rotate:-.6deg}}
+dialog.sheet::before{content:"";position:absolute;top:-14px;left:50%;width:150px;height:28px;translate:-50% 0;rotate:-3deg;z-index:2;background:#d6b582cc;clip-path:polygon(2% 3%,96% 0,94% 27%,100% 44%,95% 72%,98% 99%,0 100%,4% 66%,0 41%);pointer-events:none}
+dialog.sheet .x{background:#2f1d12;color:#ffe6c7}
+dialog.sheet .sx2-dt b{color:#c2480f}
+dialog.sheet .exn{color:#7a5f4b}
+.sheet .sh-hero.cut{aspect-ratio:auto!important;height:auto!important;overflow:visible}
 </style>
 </head>
 <body>
@@ -1326,48 +1426,160 @@ main>section{position:relative;isolation:isolate;--scene-shift:0px;--edge-shift:
 
 <header class="top">
   <a class="brand" href="#hero"><img src="img/hamsterhub-logo.png" alt="" width="32" height="32">Hamster Hub</a>
-  <a class="btn" href="#schedule">ดู Routes</a>
+  <a class="btn" href="#register">สมัคร</a>
 </header>
 
 <main>
-<section class="hero camp-intro" id="hero"><div class="scroll-scene scene-opening" aria-hidden="true"><div class="scene-far"></div><div class="scene-light"></div><div class="scene-edge edge-left"><span></span></div><div class="scene-edge edge-right"><span></span></div><div class="scene-fragment fragment-one"></div><div class="scene-fragment fragment-two"></div><span class="scene-object new-art art-2"></span></div>
+<!-- ============ HERO ============ -->
+<section class="hero camp-intro" id="hero">
   <div class="hero-paper-texture" aria-hidden="true"></div>
   <div class="camp-intro-content">
-    <p class="camp-name">AI KICK 3</p><h1><span class="paper-type kick-title">เปลี่ยนไอเดียเป็น<br>เว็บและเกมด้วย AI</span><span class="o">ใน 3 วัน</span></h1>
-    <p class="meta">11–13 ธันวาคม 2569 <span>ค่ายสร้างผลงานด้วย AI</span></p>
-    <a class="btn hero-btn" href="#schedule">สำรวจทั้ง 7 Routes</a>
+    <p class="camp-name">AI KICKSTARTER 3</p>
+    <h1><span class="paper-type kick-title">ทำผลงาน Game · Web<br>ให้ช็อคเพื่อน</span><span class="o">ใน 3 วัน</span></h1>
+    <p class="hero-lead">ใช้ AI ให้แตกต่าง · ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub</p>
+    <p class="meta">11–13 ธ.ค. 2569 <span>สายเกม · สายเว็บ</span></p>
+    <a class="btn hero-btn" href="#register">สมัครค่าย</a>
   </div>
-  <div class="paper-board scattered-board paper-board--folio">
-    <figure class="paper-cut paper-cut--main"><span class="new-art art-0 " role="img" aria-label="ออกแบบเว็บด้วย AI"></span></figure>
-    <figure class="paper-cut"><span class="new-art art-1 " role="img" aria-label="วางแผนการใช้งานเว็บ"></span></figure>
-    <figure class="paper-cut"><span class="new-art art-2 " role="img" aria-label="เผยแพร่เว็บของตัวเอง"></span></figure>
+  <div class="paper-board scattered-board paper-board--folio" data-depth="-0.12">
+    <figure class="paper-cut paper-cut--main"><img src="img/ak/web-laptop.webp" alt="ภาพกระดาษคอลลาจ แล็ปท็อปกำลังออกแบบเว็บ" width="481" height="423"></figure>
+    <figure class="paper-cut"><img src="img/ak/web-flow.webp" alt="แผนผังการใช้งานเว็บบนกระดาษพับ" width="475" height="402"></figure>
+    <figure class="paper-cut"><img src="img/ak/web-launch.webp" alt="จรวดพุ่งออกจากหน้าเว็บ" width="471" height="448"></figure>
   </div>
-  <div class="paper-board scattered-board paper-board--game">
-    <figure class="paper-cut paper-cut--main"><span class="new-art art-4 " role="img" aria-label="สร้างตัวละครและโลกเกม"></span></figure>
-    <figure class="paper-cut"><span class="new-art art-3 " role="img" aria-label="ออกแบบฉากและระบบเกม"></span></figure>
-    <figure class="paper-cut"><span class="new-art art-5 " role="img" aria-label="นำเสนอเดโมเกม"></span></figure>
+  <div class="paper-board scattered-board paper-board--game" data-depth="-0.18">
+    <figure class="paper-cut paper-cut--main"><img src="img/ak/game-world.webp" alt="โลกเกมแบบบล็อกพร้อมจอย" width="474" height="450"></figure>
+    <figure class="paper-cut"><img src="img/ak/game-explore.webp" alt="หุ่นยนต์ผจญภัยในฉากเกม" width="472" height="429"></figure>
+    <figure class="paper-cut"><img src="img/ak/game-stage.webp" alt="เวทีโชว์เดโมเกม" width="493" height="457"></figure>
   </div>
-  <a class="hero-scroll" href="#choose-track">เทียบสองสาย</a>
+  <a class="hero-scroll" href="#vs">ดูความต่าง</a>
 </section>
 
-<section class="camp-tracks" id="choose-track" aria-labelledby="choose-track-title"><div class="scroll-scene scene-workshop" aria-hidden="true"><div class="scene-far"></div><div class="scene-light"></div><div class="scene-edge edge-left"><span></span></div><div class="scene-edge edge-right"><span></span></div><div class="scene-fragment fragment-one"></div><div class="scene-fragment fragment-two"></div><span class="scene-object new-art art-1"></span></div>
-  <div class="fantasy-art" aria-hidden="true"></div>
-  <h2 class="h2 c" id="choose-track-title">สายไหนเหมาะกับเรา?</h2>
+<!-- ============ NO AI vs WITH AI ============ -->
+<section class="ak-sec" id="vs" aria-labelledby="vs-title">
+  <div class="fantasy-art" aria-hidden="true"><span class="paper-prop prop-quill" data-depth="0.25"></span><span class="paper-prop prop-compass" data-depth="-0.2"></span></div>
+  <div class="wrap">
+    <p class="kicker c reveal">เปรียบเทียบผลงาน</p>
+    <h2 class="h2 c reveal" id="vs-title">ไม่ใช้ AI <span class="vs-mark">vs</span> ใช้ AI</h2>
+    <p class="lead c reveal">งานแบบเดียวกัน แต่ใช้เวลาและได้ผลต่างกันแค่ไหน</p>
+
+    <div class="vs-head reveal" aria-hidden="true"><span class="side-no">ไม่ใช้ AI</span><span class="side-ai">ใช้ AI</span></div>
+
+    <article class="vs-row" aria-label="เปรียบเทียบสายเกม">
+      <h3 class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M15.5 11.5h.01M18 13.5h.01"/></svg>Game</h3>
+      <figure class="vs-card no">
+        <div class="slot" data-video=""><span class="slot-play" aria-hidden="true"></span><span class="slot-t">คลิปผลงานจะขึ้นที่นี่</span></div>
+        <figcaption><b>Winner NSC 2025</b><span class="time"><em>3</em> เดือน</span></figcaption>
+      </figure>
+      <figure class="vs-card ai">
+        <div class="slot" data-video=""><span class="slot-play" aria-hidden="true"></span><span class="slot-t">คลิปผลงานจะขึ้นที่นี่</span></div>
+        <figcaption><b>AI Kickstarter 2</b><span class="time"><em>3</em> วัน</span></figcaption>
+      </figure>
+    </article>
+
+    <article class="vs-row" aria-label="เปรียบเทียบสายเว็บ">
+      <h3 class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>Web</h3>
+      <figure class="vs-card no">
+        <div class="slot" data-video=""><span class="slot-play" aria-hidden="true"></span><span class="slot-t">ภาพผลงานจะขึ้นที่นี่</span></div>
+        <figcaption><b>เว็บปกติ</b></figcaption>
+      </figure>
+      <figure class="vs-card ai">
+        <div class="slot" data-video=""><span class="slot-play" aria-hidden="true"></span><span class="slot-t">ภาพผลงานจะขึ้นที่นี่</span></div>
+        <figcaption><b>เว็บด้วย AI</b></figcaption>
+      </figure>
+    </article>
+
+    <article class="vs-row" aria-label="เปรียบเทียบงานคอนเทนต์">
+      <h3 class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Content</h3>
+      <figure class="vs-card no">
+        <div class="slot" data-video=""><span class="slot-play" aria-hidden="true"></span><span class="slot-t">คลิปจะขึ้นที่นี่</span></div>
+        <figcaption><b>คลิปปกติ</b></figcaption>
+      </figure>
+      <figure class="vs-card ai">
+        <div class="slot" data-video=""><span class="slot-play" aria-hidden="true"></span><span class="slot-t">คลิปจะขึ้นที่นี่</span></div>
+        <figcaption><b>คลิป AI</b></figcaption>
+      </figure>
+    </article>
+
+    <div class="edge-note reveal">
+      <p class="tape-line">ใช้ AI = ได้เปรียบในรอบพอร์ต</p>
+      <p>เวลาที่ประหยัดได้ เอาไปทำชิ้นงานเพิ่ม เก็บรายละเอียด และเล่าเรื่องผลงานให้กรรมการจำได้</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT AI CAN DO ============ -->
+<section class="ak-sec" id="use" aria-labelledby="use-title">
+  <div class="fantasy-art" aria-hidden="true"><span class="paper-prop prop-envelope" data-depth="0.22"></span><span class="paper-prop prop-ticket" data-depth="-0.18"></span></div>
+  <div class="wrap">
+    <h2 class="h2 c reveal" id="use-title">AI เอาไปทำอะไรได้บ้าง</h2>
+    <p class="lead c reveal">ไม่ใช่แค่ทำงานส่งครู ใช้เป็นก็ง่ายขึ้นทั้งเรื่องเรียนและเรื่องชีวิต</p>
+    <div class="use-boards">
+      <div class="note-board reveal">
+        <h3 class="board-t"><img src="img/pc/a-books.png" alt="" width="60" height="60" loading="lazy">ในโรงเรียน</h3>
+        <ul class="notes">
+          <li>สรุปบทเรียนยาว ๆ ให้อ่านทันก่อนสอบ</li>
+          <li>ให้อธิบายโจทย์ที่ไม่เข้าใจทีละขั้น</li>
+          <li>ออกข้อสอบมาติวตัวเอง</li>
+          <li>ทำสไลด์และรายงานกลุ่มได้เร็วขึ้น</li>
+        </ul>
+      </div>
+      <div class="note-board alt reveal">
+        <h3 class="board-t"><img src="img/pc/a-pad.png" alt="" width="60" height="60" loading="lazy">ในชีวิตประจำวัน</h3>
+        <ul class="notes">
+          <li>ทำคลิปลงโซเชียล ตัดต่อ ใส่ซับ</li>
+          <li>สร้างเว็บหรือเครื่องมือเล็ก ๆ ไว้ใช้เอง</li>
+          <li>วางแผนอ่านหนังสือ เที่ยว หรือทำงานพิเศษ</li>
+          <li>ฝึกภาษาด้วยการคุยกับ AI</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-h c reveal">ความสามารถของ AI ตอนนี้ ใช้ยังไงให้คุ้ม</h3>
+    <ul class="power-grid">
+      <li class="power reveal"><span class="pw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>เขียนโค้ด</b><span>สั่งเป็นภาษาคน ได้เว็บ เกม หรือแอปที่รันได้จริง</span></li>
+      <li class="power reveal"><span class="pw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><b>สร้างภาพและอาร์ต</b><span>ตัวละคร ฉาก ไอคอน และภาพประกอบงาน</span></li>
+      <li class="power reveal"><span class="pw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><b>ทำคลิปและเสียง</b><span>ตัดต่อ ใส่เสียงบรรยาย ทำคลิปนำเสนอผลงาน</span></li>
+      <li class="power reveal"><span class="pw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/></svg></span><b>คิดและวางแผน</b><span>หาไอเดีย แตกงานใหญ่เป็นขั้น ค้นข้อมูลให้ไว</span></li>
+    </ul>
+    <p class="tip c reveal"><b>ใช้ให้คุ้ม</b> คือใช้หลายความสามารถต่อกันเป็นทีมเดียว ไม่ใช่ถามทีละคำถาม</p>
+  </div>
+</section>
+
+<!-- ============ AI LEVELS ============ -->
+<section class="ak-sec" id="level" aria-labelledby="level-title">
+  <div class="fantasy-art" aria-hidden="true"><span class="paper-prop prop-compass" data-depth="0.2"></span><span class="paper-prop prop-quill" data-depth="-0.22"></span></div>
+  <div class="wrap">
+    <h2 class="h2 c reveal" id="level-title">ทักษะที่โคตรจำเป็น</h2>
+    <p class="lead c reveal">สิ่งที่ทำให้แตกต่างจากคนใช้ AI ปกติ คือ Level การใช้ AI</p>
+    <ol class="levels" id="levels">
+      <li class="lv" style="--i:0"><span class="lv-n">Lv.1</span><div><b>ถาม–ตอบ</b><span>ใช้ AI แทนการค้นหา ถามทีละเรื่อง</span></div></li>
+      <li class="lv" style="--i:1"><span class="lv-n">Lv.2</span><div><b>สั่งงานเป็น</b><span>บอกบริบท เป้าหมาย และตัวอย่าง ได้งานตรงใจตั้งแต่รอบแรก</span></div></li>
+      <li class="lv" style="--i:2"><span class="lv-n">Lv.3</span><div><b>คุมงานหลายขั้น</b><span>วางแผนก่อน แตกงานใหญ่เป็นขั้น แล้วให้ AI ทำทีละส่วน</span></div></li>
+      <li class="lv" style="--i:3"><span class="lv-n">Lv.4</span><div><b>ต่อเครื่องมือจริง</b><span>ใช้ AI Agent, MCP และ Skill ให้ AI ลงมือใน Unity, Roblox และเว็บ</span></div></li>
+      <li class="lv" style="--i:4"><span class="lv-n">Lv.5</span><div><b>ปล่อยผลงานจริง</b><span>ตรวจ แก้ และเผยแพร่ ให้คนอื่นเล่นหรือใช้งานได้</span></div></li>
+    </ol>
+    <div class="lv-tags reveal" aria-hidden="true"><span class="t-norm">คนใช้ AI ปกติ</span><span class="t-kick">AI KICK พาไปถึง</span></div>
+  </div>
+</section>
+
+<!-- ============ TWO TRACKS ============ -->
+<section class="camp-tracks" id="choose-track" aria-labelledby="choose-track-title">
+  <div class="fantasy-art" aria-hidden="true"><span class="paper-prop prop-quill"></span><span class="paper-prop prop-compass"></span></div>
+  <h2 class="h2 c reveal" id="choose-track-title">สายไหนเหมาะกับเรา?</h2>
   <table class="track-compare" id="tracks" aria-labelledby="choose-track-title">
     <thead>
       <tr>
         <th scope="col" id="port-col">
           <h3>สายเว็บ</h3>
           <button class="sample-open" type="button" data-sheet="sh-art" aria-haspopup="dialog">
-            <span class="new-art art-0 sample-art" role="img" aria-label="ภาพประกอบสายเว็บ"></span>
-            <span class="sample-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>ขยายภาพประกอบสายเว็บ</span>
+            <img class="sample-art cutout" src="img/ak/web-laptop.webp" alt="ภาพประกอบสายเว็บ" width="481" height="423">
+            <span class="sample-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>ขยายภาพสายเว็บ</span>
           </button>
         </th>
         <th scope="col" id="game-col">
           <h3>สายเกม</h3>
           <button class="sample-open" type="button" data-sheet="sh-art" aria-haspopup="dialog">
-            <span class="new-art art-4 sample-art" role="img" aria-label="ภาพประกอบสายเกม"></span>
-            <span class="sample-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>ขยายภาพประกอบสายเกม</span>
+            <img class="sample-art cutout" src="img/ak/game-world.webp" alt="ภาพประกอบสายเกม" width="474" height="450">
+            <span class="sample-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>ขยายภาพสายเกม</span>
           </button>
         </th>
       </tr>
@@ -1375,79 +1587,102 @@ main>section{position:relative;isolation:isolate;--scene-shift:0px;--edge-shift:
     <tbody>
       <tr class="compare-heading"><th colspan="2" id="compare-fit"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>เหมาะกับใคร</span></th></tr>
       <tr>
-        <td headers="port-col compare-fit">อยากเริ่มทำเว็บของตัวเอง หรือมีผลงานแล้วและอยากพัฒนาการออกแบบให้ดีขึ้น</td>
-        <td headers="game-col compare-fit">อยากลองสร้างเกมของตัวเอง หรือมีไอเดียแล้วและอยากทำให้เล่นได้</td>
+        <td headers="port-col compare-fit">อยากมีเว็บของตัวเอง หรือมีงานแล้วอยากออกแบบให้ดีขึ้น</td>
+        <td headers="game-col compare-fit">อยากสร้างเกมของตัวเอง หรือมีไอเดียแล้วอยากให้เล่นได้จริง</td>
+      </tr>
+      <tr class="compare-heading"><th colspan="2" id="compare-why"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>สายนี้มีประโยชน์อะไร</span></th></tr>
+      <tr>
+        <td headers="port-col compare-why"><span>คิดแบบนักออกแบบ UX/UI</span><span>ใช้ได้ทั้งพอร์ตคอม ดีไซน์ และธุรกิจ</span></td>
+        <td headers="game-col compare-why"><span>คิดระบบ ตรรกะ และประสบการณ์ผู้เล่น</span><span>ใช้ได้ทั้งพอร์ตเกม คอม และมัลติมีเดีย</span></td>
       </tr>
       <tr class="compare-heading"><th colspan="2" id="compare-do"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l11-11-4-4L4 16zM13 7l4 4M6 17l2 2"/></svg>ในค่ายได้ทำอะไร</span></th></tr>
       <tr>
-        <td headers="port-col compare-do"><span>วาง Layout, Theme และ Flow</span><span>ใช้ AI ช่วยสร้างเว็บและทดสอบ</span></td>
+        <td headers="port-col compare-do"><span>วาง Layout, Theme และ Flow</span><span>ใช้ AI ช่วยสร้างเว็บ ทดสอบ และ Deploy</span></td>
         <td headers="game-col compare-do"><span>ออกแบบ Game Loop และวางระบบ</span><span>ทำต้นแบบ ทดสอบ และปรับ Game Feel</span></td>
       </tr>
-      <tr class="compare-heading"><th colspan="2" id="compare-result"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5 5.5 1-4 4 1 5.5-5-2.5-5 2.5 1-5.5-4-4 5.5-1Z"/></svg>สิ่งที่ได้กลับไป</span></th></tr>
+      <tr class="compare-heading"><th colspan="2" id="compare-result"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5 5.5 1-4 4 1 5.5-5-2.5-5 2.5 1-5.5-4-4 5.5-1Z"/></svg>ได้ผลงานอะไรกลับไป</span></th></tr>
       <tr class="compare-result">
-        <td headers="port-col compare-result"><span>ฝึกออกแบบให้ผู้ใช้เข้าใจและใช้งานได้</span><span>ได้ต้นแบบเว็บ เว็บแอป หรือเว็บเล่าโปรเจกต์ตาม Route ที่เลือก</span><span>นำชิ้นงานไปพัฒนาต่อและเล่าในพอร์ตได้</span></td>
-        <td headers="game-col compare-result"><span>ฝึกคิดระบบเกมและทดสอบกับผู้เล่น</span><span>ได้คอนเซ็ปต์หรือต้นแบบเกมตาม Route ที่เลือก</span><span>มีเดโมสำหรับนำเสนอและต่อยอดเป็นผลงาน</span></td>
+        <td headers="port-col compare-result">เว็บ เว็บแอป หรือเว็บเล่าโปรเจกต์ ที่เปิดใช้ได้จริงและใส่พอร์ตได้</td>
+        <td headers="game-col compare-result">เดโมเกมที่เล่นได้ พร้อมนำเสนอและต่อยอดเป็นผลงาน</td>
       </tr>
     </tbody>
   </table>
 </section>
 
-<section class="road" id="incamp"><div class="scroll-scene scene-world" aria-hidden="true"><div class="scene-far"></div><div class="scene-light"></div><div class="scene-edge edge-left"><span></span></div><div class="scene-edge edge-right"><span></span></div><div class="scene-fragment fragment-one"></div><div class="scene-fragment fragment-two"></div><span class="scene-object new-art art-3"></span></div>
-  <div class="fantasy-art" aria-hidden="true"></div>
-  <div class="wrap c rd-head"><h2 class="h2">ตลอด 3 วัน เราจะทำอะไรบ้าง</h2></div>
+<!-- ============ 3 DAYS ROAD ============ -->
+<section class="road" id="incamp">
+  <div class="fantasy-art" aria-hidden="true"><span class="paper-prop prop-compass"></span><span class="paper-prop prop-quill"></span></div>
+  <div class="wrap c rd-head"><h2 class="h2 reveal">3 วัน จากไอเดียถึงผลงานที่ช็อคเพื่อน</h2></div>
   <div class="rd" id="rd">
     <svg class="rd-line" aria-hidden="true"><path class="rl2"/></svg>
     <article class="stop s1">
-      
-      <button class="pic2" type="button" data-sheet="sh-s1" aria-haspopup="dialog" aria-label="ดูรายละเอียดเลือก Route แล้ววางไอเดีย"><span class="new-art art-1 " role="img" aria-label="ภาพประกอบขั้นตอนสร้างผลงาน"></span><span class="ex">ภาพประกอบ</span></button>
-      <div class="tx"><p class="dt"><b>11</b><span>ธ.ค.</span></p><h3>เลือก Route แล้ววางไอเดีย</h3><p class="stop-note">เริ่มจากสิ่งที่อยากสร้าง วางขอบเขตของชิ้นงานและเตรียมเครื่องมือ</p>
+      <img class="stk k1" src="img/pc/a-boy2.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-pad.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-star.png" alt="" loading="lazy">
+      <button class="pic2 cutout" type="button" data-sheet="sh-s1" aria-haspopup="dialog" aria-label="เลือก Route แล้ววางไอเดีย ดูรายละเอียด"><img src="img/ak/web-flow.webp" alt="" width="475" height="402" loading="lazy"></button>
+      <div class="tx"><p class="dt"><b>11</b><span>ธ.ค.</span></p><h3>เลือก Route แล้ววางไอเดีย</h3><p class="stop-note">ตั้งเป้าผลงานชิ้นแรก แล้วเตรียม AI Agent กับเครื่องมือ</p>
         <button class="go" type="button" data-sheet="sh-s1" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
     <article class="stop s3">
-      
-      <button class="pic2" type="button" data-sheet="sh-s3" aria-haspopup="dialog" aria-label="ดูรายละเอียดลงมือทำต้นแบบ"><span class="new-art art-3 " role="img" aria-label="ภาพประกอบขั้นตอนสร้างผลงาน"></span><span class="ex">ภาพประกอบ</span></button>
-      <div class="tx"><p class="dt"><b>12</b><span>ธ.ค.</span></p><h3>ลงมือทำต้นแบบ</h3><p class="stop-note">ใช้ AI ช่วยออกแบบและลงมือสร้างฟีเจอร์หลักให้ลองใช้หรือเล่นได้</p>
+      <img class="stk k1" src="img/pc/a-girl2.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-books.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-laptop.png" alt="" loading="lazy">
+      <button class="pic2 cutout" type="button" data-sheet="sh-s3" aria-haspopup="dialog" aria-label="ลงมือทำต้นแบบ ดูรายละเอียด"><img src="img/ak/game-explore.webp" alt="" width="472" height="429" loading="lazy"></button>
+      <div class="tx"><p class="dt"><b>12</b><span>ธ.ค.</span></p><h3>ลงมือทำต้นแบบ</h3><p class="stop-note">ใช้ AI ช่วยสร้างฟีเจอร์หลัก ให้ใช้หรือเล่นได้จริง</p>
         <button class="go" type="button" data-sheet="sh-s3" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
     <article class="stop s4">
-      
-      <button class="pic2" type="button" data-sheet="sh-s4" aria-haspopup="dialog" aria-label="ดูรายละเอียดปรับและนำเสนอผลงาน"><span class="new-art art-5 " role="img" aria-label="ภาพประกอบขั้นตอนสร้างผลงาน"></span><span class="ex">ภาพประกอบ</span></button>
-      <div class="tx"><p class="dt"><b>13</b><span>ธ.ค.</span></p><h3>ปรับและนำเสนอผลงาน</h3><p class="stop-note">เก็บรายละเอียด ทำเดโม แล้วเผยแพร่ตาม Route ที่เลือก</p>
+      <img class="stk k1" src="img/pc/a-boy1.png" alt="" loading="lazy"><img class="stk k2" src="img/pc/a-earring.png" alt="" loading="lazy"><img class="stk k3" src="img/pc/a-cap.png" alt="" loading="lazy">
+      <button class="pic2 cutout" type="button" data-sheet="sh-s4" aria-haspopup="dialog" aria-label="ปรับและโชว์ผลงาน ดูรายละเอียด"><img src="img/ak/game-stage.webp" alt="" width="493" height="457" loading="lazy"></button>
+      <div class="tx"><p class="dt"><b>13</b><span>ธ.ค.</span></p><h3>ปรับและโชว์ผลงาน</h3><p class="stop-note">เก็บรายละเอียด ทำเดโม แล้วเผยแพร่ตาม Route</p>
         <button class="go" type="button" data-sheet="sh-s4" aria-haspopup="dialog">ดูรายละเอียด<i><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div>
     </article>
-    <div class="goal"><b>ทำไอเดียให้เป็นผลงาน<br>ที่นำเสนอหรือต่อยอดได้</b></div>
+    <div class="goal"><img class="stk g1" src="img/pc/a-girl2.png" alt="" loading="lazy"><b>ผลงานท็อป<br>ได้โอกาสทำงานกับ Hamster Hub</b></div>
   </div>
 </section>
 <dialog class="sheet sx2" id="sh-s1" aria-labelledby="sh-s1-t"><div class="in">
   <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="sh-hero"><span class="new-art art-1 " role="img" aria-label="ภาพประกอบขั้นตอนสร้างผลงาน"></span></div>
-  <p class="sx2-dt"><b>11</b> ธ.ค.</p><h3 id="sh-s1-t">เลือก Route แล้ววางไอเดีย</h3><div class="sx2-b"><ol class="paper-steps" aria-label="ขั้นตอน"><li><span>เลือก Route</span></li><li><span>หาไอเดีย</span></li><li><span>ตั้งค่าเครื่องมือ</span></li></ol><p>เลือกสายเว็บหรือสายเกม แล้วกำหนดว่าอยากให้ผลงานชิ้นแรกทำอะไรได้ จากนั้นเตรียม AI Agent และเครื่องมือที่ใช้ใน Route นั้น</p><p class="exn">ภาพประกอบสร้างด้วย AI เพื่ออธิบายกิจกรรม</p></div></div></dialog>
+  <div class="sh-hero cut"><img src="img/ak/web-flow.webp" alt=""></div>
+  <p class="sx2-dt"><b>11</b> ธ.ค.</p>
+  <h3 id="sh-s1-t">เลือก Route แล้ววางไอเดีย</h3>
+  <div class="sx2-b"><ol class="paper-steps" aria-label="ขั้นตอน"><li><span class="paper-prop prop-compass" aria-hidden="true"></span><span>เลือก Route</span></li><li><span class="paper-prop prop-quill" aria-hidden="true"></span><span>หาไอเดีย</span></li><li><span class="paper-prop prop-envelope" aria-hidden="true"></span><span>ตั้งค่าเครื่องมือ</span></li></ol><p>เลือกสายเว็บหรือสายเกม แล้วกำหนดว่าอยากให้ผลงานชิ้นแรกทำอะไรได้ จากนั้นเตรียม AI Agent และเครื่องมือที่ใช้ใน Route นั้น</p><p class="exn">ภาพประกอบสร้างด้วย AI · ตารางเวลาละเอียดจะประกาศอีกครั้ง</p></div>
+</div></dialog>
 <dialog class="sheet sx2" id="sh-s3" aria-labelledby="sh-s3-t"><div class="in">
   <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="sh-hero cut"><span class="new-art art-3 " role="img" aria-label="ภาพประกอบขั้นตอนสร้างผลงาน"></span></div>
-  <p class="sx2-dt"><b>12</b> ธ.ค.</p><h3 id="sh-s3-t">ลงมือทำต้นแบบ</h3><div class="sx2-b"><ol class="paper-steps" aria-label="ขั้นตอน"><li><span>ร่างแบบ</span></li><li><span>สร้างต้นแบบ</span></li><li><span>ทดสอบ</span></li></ol><p>สายเว็บวาง Flow แล้วลองใช้หน้าเว็บจริง สายเกมกำหนด Core Mechanic และ Game Loop แล้วทดสอบว่าต้นแบบเล่นได้ตามที่คิดไว้</p><p class="exn">ภาพประกอบสร้างด้วย AI เพื่ออธิบายกิจกรรม</p></div></div></dialog>
+  <div class="sh-hero cut"><img src="img/ak/game-explore.webp" alt=""></div>
+  <p class="sx2-dt"><b>12</b> ธ.ค.</p>
+  <h3 id="sh-s3-t">ลงมือทำต้นแบบ</h3>
+  <div class="sx2-b"><ol class="paper-steps" aria-label="ขั้นตอน"><li><span class="paper-prop prop-quill" aria-hidden="true"></span><span>ร่างแบบ</span></li><li><span class="paper-prop prop-compass" aria-hidden="true"></span><span>สร้างต้นแบบ</span></li><li><span class="paper-prop prop-ticket" aria-hidden="true"></span><span>ทดสอบ</span></li></ol><p>สายเว็บวาง Flow แล้วลองใช้หน้าเว็บจริง สายเกมกำหนด Core Mechanic และ Game Loop แล้วทดสอบว่าต้นแบบเล่นได้ตามที่คิดไว้</p><p class="exn">ภาพประกอบสร้างด้วย AI · ตารางเวลาละเอียดจะประกาศอีกครั้ง</p></div>
+</div></dialog>
 <dialog class="sheet sx2" id="sh-s4" aria-labelledby="sh-s4-t"><div class="in">
   <button class="x" type="button" aria-label="ปิด"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="sh-hero"><span class="new-art art-5 " role="img" aria-label="ภาพประกอบขั้นตอนสร้างผลงาน"></span></div>
-  <p class="sx2-dt"><b>13</b> ธ.ค.</p><h3 id="sh-s4-t">ปรับและนำเสนอผลงาน</h3><div class="sx2-b"><ol class="paper-steps" aria-label="ขั้นตอน"><li><span>เก็บรายละเอียด</span></li><li><span>เตรียมเดโม</span></li><li><span>นำเสนอ</span></li></ol><p>ทดสอบและแก้จุดที่ยังติดขัด เตรียมเดโมเพื่อเล่าว่าสร้างอะไรและทำงานอย่างไร บาง Route มีขั้นตอน Deploy หรือ Publish ด้วย</p><p class="exn">ภาพประกอบสร้างด้วย AI เพื่ออธิบายกิจกรรม</p></div></div></dialog>
+  <div class="sh-hero cut"><img src="img/ak/game-stage.webp" alt=""></div>
+  <p class="sx2-dt"><b>13</b> ธ.ค.</p>
+  <h3 id="sh-s4-t">ปรับและโชว์ผลงาน</h3>
+  <div class="sx2-b"><ol class="paper-steps" aria-label="ขั้นตอน"><li><span class="paper-prop prop-quill" aria-hidden="true"></span><span>เก็บรายละเอียด</span></li><li><span class="paper-prop prop-ticket" aria-hidden="true"></span><span>เตรียมเดโม</span></li><li><span class="paper-prop prop-envelope" aria-hidden="true"></span><span>นำเสนอ</span></li></ol><p>ทดสอบและแก้จุดที่ยังติดขัด เตรียมเดโมเพื่อเล่าว่าสร้างอะไรและทำงานอย่างไร บาง Route มีขั้นตอน Deploy หรือ Publish ด้วย</p><p class="exn">ภาพประกอบสร้างด้วย AI · ตารางเวลาละเอียดจะประกาศอีกครั้ง</p></div>
+</div></dialog>
 
-
-<section class="sec light" id="schedule"><div class="scroll-scene scene-blueprint" aria-hidden="true"><div class="scene-far"></div><div class="scene-light"></div><div class="scene-edge edge-left"><span></span></div><div class="scene-edge edge-right"><span></span></div><div class="scene-fragment fragment-one"></div><div class="scene-fragment fragment-two"></div><span class="scene-object new-art art-0"></span></div>
-  <div class="fantasy-art" aria-hidden="true"></div>
+<!-- ============ 7 ROUTES ============ -->
+<section class="sec light" id="schedule">
+  <div class="fantasy-art" aria-hidden="true"><span class="paper-prop prop-ticket"></span><span class="paper-prop prop-compass"></span></div>
   <div class="wrap">
-    <div class="head"><h2 class="h2">สำรวจทั้ง 7 Routes</h2><p class="schedule-note">เลือกดูสิ่งที่จะทำและผลงานในแต่ละ Route</p></div>
-    <div class="days" role="tablist" aria-label="สายที่สนใจ" id="days"></div>
+    <div class="head"><h2 class="h2">เลือกดูทั้ง 7 Routes</h2><p class="schedule-note">กดเปิดแต่ละ Route เพื่อดูขั้นตอนและผลงานที่ได้</p></div>
+    <div class="days" role="tablist" aria-label="เลือกสาย" id="days"></div>
     <div role="tabpanel" id="dayPanel"></div>
   </div>
 </section>
 
-<section class="sec price" id="register"><div class="scroll-scene scene-launch" aria-hidden="true"><div class="scene-far"></div><div class="scene-light"></div><div class="scene-edge edge-left"><span></span></div><div class="scene-edge edge-right"><span></span></div><div class="scene-fragment fragment-one"></div><div class="scene-fragment fragment-two"></div><span class="scene-object new-art art-2"></span></div>
-  <div class="fantasy-art" aria-hidden="true"></div>
-  <div class="wrap"><h2 class="h2">เจอกันใน AI KICK 3</h2><p class="amt">3<small>วัน</small></p><p class="pwhen">11–13 ธันวาคม 2569</p><p class="pwhen">สอบถามรายละเอียดค่ายและการสมัครกับทีมงาน</p><a class="btn" href="https://page.line.me/jkm4247u?openQrModal=true">ทัก LINE ทีมงาน</a></div>
+<!-- ============ REGISTER ============ -->
+<section class="sec price" id="register">
+  <div class="fantasy-art" aria-hidden="true"><span class="paper-prop prop-ticket"></span><span class="paper-prop prop-envelope"></span></div>
+  <div class="wrap">
+    <h2 class="h2">เจอกันใน AI KICKSTARTER 3</h2>
+    <p class="amt">3<small>วัน</small></p>
+    <p class="pwhen">11–13 ธ.ค. 2569 · สายเกม · สายเว็บ</p>
+    <a class="btn" href="https://page.line.me/jkm4247u?openQrModal=true">สมัคร / สอบถามทาง LINE</a>
+    <p class="help">รายละเอียดค่าสมัครและรอบเรียน สอบถามทีมงานได้ทาง LINE</p>
+  </div>
 </section>
 
-<section class="sec light" id="faq"><div class="scroll-scene scene-notes" aria-hidden="true"><div class="scene-far"></div><div class="scene-light"></div><div class="scene-edge edge-left"><span></span></div><div class="scene-edge edge-right"><span></span></div><div class="scene-fragment fragment-one"></div><div class="scene-fragment fragment-two"></div><span class="scene-object new-art art-5"></span></div>
-  <div class="fantasy-art" aria-hidden="true"></div>
+<!-- ============ FAQ ============ -->
+<section class="sec light" id="faq">
+  <div class="fantasy-art" aria-hidden="true"><span class="paper-prop prop-envelope"></span><span class="paper-prop prop-quill"></span></div>
   <div class="wrap">
     <div class="head c"><h2 class="h2">คำถามที่พบบ่อย</h2></div>
     <div class="faq" id="faqList"></div>
@@ -1456,11 +1691,16 @@ main>section{position:relative;isolation:isolate;--scene-shift:0px;--edge-shift:
 </main>
 
 <footer>
-  <div class="wrap"><p>ภาพประกอบบนหน้านี้สร้างด้วย AI เพื่ออธิบายกิจกรรมและหลักสูตร</p><div class="lk"><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a><a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></div>
+  <div class="wrap">
+    <p>ภาพประกอบบนหน้านี้สร้างด้วย AI เพื่ออธิบายกิจกรรม</p>
+    <div class="lk"><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a><a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></div>
   </div>
 </footer>
 
-<div class="bar" aria-hidden="false"><div><b>AI KICK 3</b><small>เว็บและเกม</small></div><a class="btn" href="#schedule">ดู Routes</a></div>
+<div class="bar" aria-hidden="false">
+  <div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. · เกม · เว็บ</small></div>
+  <a class="btn" href="#register">สมัคร</a>
+</div>
 
 <dialog class="sheet sample-sheet" id="sh-art" aria-labelledby="sample-title">
   <div class="in">
@@ -1481,104 +1721,72 @@ $$('.sample-open').forEach(button=>button.addEventListener('click',()=>{
 /* details sheets */
 {let opener=null;const root=document.documentElement;
  $$('[data-sheet]').forEach(b=>{const d=document.getElementById(b.dataset.sheet);b.setAttribute('aria-controls',d.id);
-  b.addEventListener('click',()=>{opener=b;d.showModal();root.style.overflow='hidden';$('.in',d).scrollTop=0;$('.x',d).focus();
-   });});
+  b.addEventListener('click',()=>{opener=b;d.showModal();root.style.overflow='hidden';$('.in',d).scrollTop=0;$('.x',d).focus();});});
  $$('dialog.sheet').forEach(d=>{$('.x',d).addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close();});
   d.addEventListener('close',()=>{root.style.overflow='';if(opener){opener.focus({preventScroll:true});opener=null;}});});}
 
-/* Route explorer */
-const routes = [{"kind":"web","label":"ออกแบบเว็บ","title":"Ragnarok ฝั่งเทพเจ้า (UX/UI)","outcome":"เว็บที่วางหน้าจอและเส้นทางการใช้งาน พร้อมทดสอบบนหลายขนาดจอ","steps":"\n<li><strong>Idea</strong><p>คิดไอเดีย จัดลำดับ Must–Nice–Cut และกำหนด UI Style</p></li>\n<li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>\n<li><strong>Design Web</strong><p>วาง Layout, Theme, Design และ Flow</p></li>\n<li><strong>Build</strong><p>ทำ Animation, Interaction และ Responsive</p></li>\n<li><strong>Test &amp; Polish</strong><p>Deploy และทดสอบเว็บ</p></li>\n"},{"kind":"web","label":"สร้างเว็บแอป","title":"Ragnarok ฝั่งมนุษย์ (Project to the World)","outcome":"เว็บแอป MVP ที่มีระบบเข้าสู่ระบบและฐานข้อมูล พร้อมเดโมและพิตช์","steps":"\n<li><strong>Idea</strong><p>ตั้งโจทย์ เลือก UI Style แยก Good UI กับ AI Slop และวาง Flow ของเว็บแอป</p></li>\n<li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>\n<li><strong>Pre-Dev</strong><p>เขียน Prompt กำหนด Scope และ MVP ใช้ Plan mode เตรียม Skill.md วาง Blocking Design และโครง Backend</p></li>\n<li><strong>Dev</strong><p>ใช้ Git และ GitHub ทำ Auth กับ Database, Deploy และ Pitch</p></li>\n<li><strong>Test &amp; Polish</strong><p>ประเมินข้อดีข้อเสีย ตรวจงานด้วย MCP และทดสอบ</p></li>\n"},{"kind":"web","label":"เล่าและนำเสนอผลงาน","title":"Website: Production Route","outcome":"เว็บนำเสนอผลิตภัณฑ์ที่เล่าแนวคิดและจุดเด่นของผลงาน","steps":"\n<li><strong>Pitching</strong><p>วิเคราะห์การพิตช์ เตรียม Intro, Gameplay และ Business แล้วนำเสนอ</p></li>\n<li><strong>Design Web</strong><p>กำหนด Layout, Theme และ Design</p></li>\n<li><strong>Story Telling</strong><p>เล่าเรื่องผลิตภัณฑ์ นำเสนอ เผยแพร่ และจัดข้อมูลติดต่อ</p></li>\n<li><strong>Polish Work</strong><p>ปรับ Animation, Interaction และ Responsive</p></li>\n"},{"kind":"game","label":"ทำเกม 3D","title":"3D Unity Beginner","outcome":"เดโมเกม 3D ที่รวมระบบหลัก แผนที่ แสง และเสียง","steps":"\n<li><strong>Setup</strong><p>ดาวน์โหลด Unity และ Antigravity แล้วตั้งค่า MCP Unity</p></li>\n<li><strong>Design</strong><p>วางไอเดีย Storyboard การพิตช์ และรายการระบบ</p></li>\n<li><strong>Working</strong><p>ทำระบบ MVP และขึ้นโครงแผนที่</p></li>\n<li><strong>Polish</strong><p>เก็บรายละเอียดแผนที่ จัดแสง และใส่เสียง</p></li>\n<li><strong>Demo &amp; Presentation</strong><p>รวมงาน Build เกม และนำเสนอ</p></li>\n"},{"kind":"game","label":"ทำเกม 2D","title":"Medieval 2D Unity","outcome":"เดโมเกม 2D จากระบบหลักไปถึงขั้นเผยแพร่บน itch.io","steps":"\n<li><strong>Rank E · Setup</strong><p>เตรียมเครื่องมือและตั้งค่า MCP Unity</p></li>\n<li><strong>Rank D · Idea</strong><p>รวบรวม Reference ทำ Storyboard และวางภาพสุดท้าย</p></li>\n<li><strong>Rank C · Prototype</strong><p>ทำระบบ MVP และเช็กความคืบหน้า</p></li>\n<li><strong>Rank B · Polish</strong><p>เก็บแสงและเสียง</p></li>\n<li><strong>Rank A · Demo</strong><p>รวมงานและนำเสนอ</p></li>\n<li><strong>Rank S · Publish</strong><p>Build เกม ตั้งค่า itch.io และเผยแพร่</p></li>\n"},{"kind":"game","label":"ทำต้นแบบใน Roblox","title":"Roblox Class","outcome":"ต้นแบบ Roblox ที่ผ่านการทดสอบและนำเสนอได้","steps":"\n<li><strong>Setup</strong><p>ทำความรู้จัก Agent และเตรียม MCP Server</p></li>\n<li><strong>Concept</strong><p>หาเกมอ้างอิง คิดไอเดีย ทำ Storyboard และนำเสนอคอนเซปต์</p></li>\n<li><strong>Prototype</strong><p>ทำต้นแบบ ทดสอบ เผยแพร่ และนำเสนอ</p></li>\n"},{"kind":"game","label":"ออกแบบระบบและประสบการณ์เล่น","title":"Game Design","outcome":"ต้นแบบที่ใช้ทดสอบกลไกหลักและวงจรการเล่น","steps":"\n<li><strong>Game Design</strong><p>หาแรงบันดาลใจ ตั้งไอเดียและเป้าหมาย แล้วนำเสนอ</p></li>\n<li><strong>Prototype</strong><p>ออกแบบ Core Mechanic และ Game Loop แล้ว Playtest</p></li>\n<li><strong>Polish &amp; Publish</strong><p>เก็บ Level Design, UI และ Game Feel ก่อน Showcase หรือ Publish</p></li>\n"}];
-const routeTabs = [['all','ทั้งหมด'],['web','สายเว็บ'],['game','สายเกม']];
-{
-  const tabs = $('#days'), panel = $('#dayPanel');
-  tabs.innerHTML = routeTabs.map(([key, name], i) =>
-    '<button type="button" id="dt' + i + '" role="tab" aria-controls="dayPanel">' + name + '</button>').join('');
-  const buttons = $$('button', tabs);
-  function show(i) {
-    const [kind, name] = routeTabs[i];
-    buttons.forEach((button,k) => {
-      button.setAttribute('aria-selected', String(k === i));
-      button.tabIndex = k === i ? 0 : -1;
-    });
-    panel.setAttribute('aria-labelledby','dt' + i);
-    panel.innerHTML = '<h3 class="day-t">' + name + '</h3><div class="routes-list">' +
-      routes.filter(route => kind === 'all' || route.kind === kind).map(route =>
-        '<details class="kick-route"><summary><strong>' + route.title + '</strong><span>' + route.outcome +
-        '</span></summary><ol class="sched route-steps">' + route.steps + '</ol></details>').join('') + '</div>';
-  }
-  tabs.addEventListener('click',e => {
-    const i = buttons.indexOf(e.target.closest('button'));
-    if (i >= 0) show(i);
-  });
-  tabs.addEventListener('keydown',e => {
-    const current = buttons.indexOf(e.target);
-    const next = {ArrowLeft: (current + 2) % 3, ArrowRight: (current + 1) % 3, Home: 0, End: 2}[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    show(next);
-    buttons[next].focus();
-  });
-  show(0);
-}
+/* comparison slots: put a video or image path in data-video to show the real work */
+$$('.slot[data-video]').forEach(s=>{const src=s.dataset.video.trim();if(!src)return;
+  const m=/\.(mp4|webm)$/i.test(src)?Object.assign(document.createElement('video'),{src,muted:true,loop:true,playsInline:true,autoplay:true,preload:'metadata'}):Object.assign(document.createElement('img'),{src,alt:'',loading:'lazy'});
+  s.classList.add('has-media');s.replaceChildren(m);});
+
+/* 7 routes */
+const ROUTES=[{"kind":"web","label":"ออกแบบเว็บ","title":"Ragnarok ฝั่งเทพเจ้า (UX/UI)","outcome":"เว็บที่วางหน้าจอและเส้นทางการใช้งาน พร้อมทดสอบบนหลายขนาดจอ","steps":"\n<li><strong>Idea</strong><p>คิดไอเดีย จัดลำดับ Must–Nice–Cut และกำหนด UI Style</p></li>\n<li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>\n<li><strong>Design Web</strong><p>วาง Layout, Theme, Design และ Flow</p></li>\n<li><strong>Build</strong><p>ทำ Animation, Interaction และ Responsive</p></li>\n<li><strong>Test &amp; Polish</strong><p>Deploy และทดสอบเว็บ</p></li>\n"},{"kind":"web","label":"สร้างเว็บแอป","title":"Ragnarok ฝั่งมนุษย์ (Project to the World)","outcome":"เว็บแอป MVP ที่มีระบบเข้าสู่ระบบและฐานข้อมูล พร้อมเดโมและพิตช์","steps":"\n<li><strong>Idea</strong><p>ตั้งโจทย์ เลือก UI Style แยก Good UI กับ AI Slop และวาง Flow ของเว็บแอป</p></li>\n<li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>\n<li><strong>Pre-Dev</strong><p>เขียน Prompt กำหนด Scope และ MVP ใช้ Plan mode เตรียม Skill.md วาง Blocking Design และโครง Backend</p></li>\n<li><strong>Dev</strong><p>ใช้ Git และ GitHub ทำ Auth กับ Database, Deploy และ Pitch</p></li>\n<li><strong>Test &amp; Polish</strong><p>ประเมินข้อดีข้อเสีย ตรวจงานด้วย MCP และทดสอบ</p></li>\n"},{"kind":"web","label":"เล่าและนำเสนอผลงาน","title":"Website: Production Route","outcome":"เว็บนำเสนอผลิตภัณฑ์ที่เล่าแนวคิดและจุดเด่นของผลงาน","steps":"\n<li><strong>Pitching</strong><p>วิเคราะห์การพิตช์ เตรียม Intro, Gameplay และ Business แล้วนำเสนอ</p></li>\n<li><strong>Design Web</strong><p>กำหนด Layout, Theme และ Design</p></li>\n<li><strong>Story Telling</strong><p>เล่าเรื่องผลิตภัณฑ์ นำเสนอ เผยแพร่ และจัดข้อมูลติดต่อ</p></li>\n<li><strong>Polish Work</strong><p>ปรับ Animation, Interaction และ Responsive</p></li>\n"},{"kind":"game","label":"ทำเกม 3D","title":"3D Unity Beginner","outcome":"เดโมเกม 3D ที่รวมระบบหลัก แผนที่ แสง และเสียง","steps":"\n<li><strong>Setup</strong><p>ดาวน์โหลด Unity และ Antigravity แล้วตั้งค่า MCP Unity</p></li>\n<li><strong>Design</strong><p>วางไอเดีย Storyboard การพิตช์ และรายการระบบ</p></li>\n<li><strong>Working</strong><p>ทำระบบ MVP และขึ้นโครงแผนที่</p></li>\n<li><strong>Polish</strong><p>เก็บรายละเอียดแผนที่ จัดแสง และใส่เสียง</p></li>\n<li><strong>Demo &amp; Presentation</strong><p>รวมงาน Build เกม และนำเสนอ</p></li>\n"},{"kind":"game","label":"ทำเกม 2D","title":"Medieval 2D Unity","outcome":"เดโมเกม 2D จากระบบหลักไปถึงขั้นเผยแพร่บน itch.io","steps":"\n<li><strong>Rank E · Setup</strong><p>เตรียมเครื่องมือและตั้งค่า MCP Unity</p></li>\n<li><strong>Rank D · Idea</strong><p>รวบรวม Reference ทำ Storyboard และวางภาพสุดท้าย</p></li>\n<li><strong>Rank C · Prototype</strong><p>ทำระบบ MVP และเช็กความคืบหน้า</p></li>\n<li><strong>Rank B · Polish</strong><p>เก็บแสงและเสียง</p></li>\n<li><strong>Rank A · Demo</strong><p>รวมงานและนำเสนอ</p></li>\n<li><strong>Rank S · Publish</strong><p>Build เกม ตั้งค่า itch.io และเผยแพร่</p></li>\n"},{"kind":"game","label":"ทำต้นแบบใน Roblox","title":"Roblox Class","outcome":"ต้นแบบ Roblox ที่ผ่านการทดสอบและนำเสนอได้","steps":"\n<li><strong>Setup</strong><p>ทำความรู้จัก Agent และเตรียม MCP Server</p></li>\n<li><strong>Concept</strong><p>หาเกมอ้างอิง คิดไอเดีย ทำ Storyboard และนำเสนอคอนเซปต์</p></li>\n<li><strong>Prototype</strong><p>ทำต้นแบบ ทดสอบ เผยแพร่ และนำเสนอ</p></li>\n"},{"kind":"game","label":"ออกแบบระบบและประสบการณ์เล่น","title":"Game Design","outcome":"ต้นแบบที่ใช้ทดสอบกลไกหลักและวงจรการเล่น","steps":"\n<li><strong>Game Design</strong><p>หาแรงบันดาลใจ ตั้งไอเดียและเป้าหมาย แล้วนำเสนอ</p></li>\n<li><strong>Prototype</strong><p>ออกแบบ Core Mechanic และ Game Loop แล้ว Playtest</p></li>\n<li><strong>Polish &amp; Publish</strong><p>เก็บ Level Design, UI และ Game Feel ก่อน Showcase หรือ Publish</p></li>\n"}];
+const TABS=[['all','ทั้งหมด'],['web','สายเว็บ'],['game','สายเกม']];
+{const tabs=$('#days'),panel=$('#dayPanel');
+ tabs.innerHTML=TABS.map(([k,n],i)=>`<button type="button" role="tab" id="dt${i}" aria-controls="dayPanel">${n}</button>`).join('');
+ const bs=$$('button',tabs);
+ const show=i=>{const [kind,name]=TABS[i];bs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;});
+  panel.setAttribute('aria-labelledby','dt'+i);
+  const list=ROUTES.filter(r=>kind==='all'||r.kind===kind);
+  panel.innerHTML=`<h3 class="day-t">${name} <small>${list.length} Routes</small></h3><div class="routes-list">`+list.map(r=>`<details class="kick-route ${r.kind}"><summary><span class="rt-kind">${r.kind==='web'?'เว็บ':'เกม'}</span><strong>${r.title}</strong><span class="rt-out">${r.outcome}</span></summary><ol class="sched route-steps">${r.steps}</ol></details>`).join('')+'</div>';};
+ tabs.addEventListener('click',e=>{const i=bs.indexOf(e.target.closest('button'));if(i>=0)show(i);});
+ tabs.addEventListener('keydown',e=>{const c=bs.indexOf(e.target);const n={ArrowLeft:(c+2)%3,ArrowRight:(c+1)%3,Home:0,End:2}[e.key];if(n===undefined)return;e.preventDefault();show(n);bs[n].focus();});
+ show(0);}
 
 /* faq */
-const FAQ = [
- ['มีสายอะไรให้เลือกบ้าง','สายเว็บมี UX/UI, Web App และ Website Production ส่วนสายเกมมี Unity 2D, Unity 3D, Roblox และ Game Design'],
- ['อยากเริ่มจากเกม 3D ดู Route ไหน','เปิดดู 3D Unity Beginner เพื่อดูขั้นตอนตั้งแต่เตรียมเครื่องมือจนถึง Build และนำเสนอ'],
- ['อยากทำเว็บแอปที่มีฐานข้อมูล ดู Route ไหน','Project to the World มีหัวข้อ Auth, Database และ Deploy'],
- ['สอบถามรอบและการสมัครที่ไหน','ทัก LINE ทีมงานจากส่วนเจอกันใน AI KICK 3 ได้เลย']
+const FAQ=[
+ ['AI KICKSTARTER 3 จัดวันไหน?','วันที่ 11–13 ธันวาคม 2569 ตารางเวลาละเอียดจะประกาศอีกครั้ง'],
+ ['มีสายอะไรให้เลือกบ้าง?','สายเว็บมี UX/UI, Web App และ Website Production ส่วนสายเกมมี Unity 3D, Unity 2D, Roblox และ Game Design รวม 7 Routes'],
+ ['ไม่เคยเขียนโค้ดมาก่อน เรียนได้ไหม?','ได้ ทุก Route เริ่มจากติดตั้งเครื่องมือและตั้งค่า AI ก่อน แล้วค่อยลงมือทำผลงาน'],
+ ['อยากเริ่มจากเกม 3D ดู Route ไหน?','3D Unity Beginner มีขั้นตอนตั้งแต่เตรียมเครื่องมือจนถึง Build เกมและนำเสนอ'],
+ ['อยากทำเว็บแอปที่มีฐานข้อมูล ดู Route ไหน?','Ragnarok ฝั่งมนุษย์ (Project to the World) มีหัวข้อ Auth, Database และ Deploy'],
+ ['ผลงานท็อปได้อะไร?','ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub'],
+ ['ค่าสมัครเท่าไหร่ สมัครที่ไหน?','สอบถามค่าสมัครและรอบเรียนกับทีมงานทาง LINE ได้เลย']
 ];
 $('#faqList').innerHTML=FAQ.map(([q,a],i)=>`<div class="fq"><h3><button aria-expanded="false" aria-controls="fa${i}" id="fq${i}">${q}<i aria-hidden="true">+</i></button></h3><div class="a" id="fa${i}" role="region" aria-labelledby="fq${i}" hidden>${a}</div></div>`).join('');
 $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);document.getElementById(b.getAttribute('aria-controls')).hidden=o;});
 
-/* show the apply button once the hero is passed, hide it while the price block is on screen */
-{const h=$('#hero');new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-60% 0px 0px 0px'}).observe(h);
+/* sticky apply bar */
+{new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting),{rootMargin:'-60% 0px 0px 0px'}).observe($('#hero'));
  new IntersectionObserver(([e])=>document.body.classList.toggle('reg-in',e.isIntersecting),{threshold:.2}).observe($('#register'));}
 
-/* road: thick road that swings side to side between the cards */
+/* road line */
 {const rd=$('#rd');if(rd){const P=$$('.rd-line path',rd),svg=$('.rd-line',rd);
  const draw=()=>{const R=rd.getBoundingClientRect(),W=R.width;const pts=$$('.pic2',rd).map(d=>{const b=d.getBoundingClientRect();return[b.left-R.left+b.width/2,b.top-R.top+b.height/2];});
   const g=$('.goal',rd).getBoundingClientRect();pts.push([W/2,g.top-R.top+20]);
   let d=`M${pts[0][0]} 0 L${pts[0][0]} ${pts[0][1]}`;
   for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];const side=i%2?W*.04:W*.96;d+=` C${side} ${b},${side} ${e},${c} ${e}`;}
   svg.setAttribute('viewBox',`0 0 ${W} ${R.height}`);P.forEach(p=>p.setAttribute('d',d));};
- draw();addEventListener('resize',draw);$$('img',rd).forEach(i=>i.addEventListener('load',draw));$$('details',rd).forEach(x=>x.addEventListener('toggle',draw));}}
-</script>
-<script>
-(()=>{
- const sections=[...document.querySelectorAll('main>section')];
- const active=new Set();
- const reduced=matchMedia('(prefers-reduced-motion:reduce)');
- let frame=0;
- function draw(){
-  frame=0;
-  const h=innerHeight;
-  for(const section of active){
-   const rect=section.getBoundingClientRect();
-   const progress=Math.max(0,Math.min(1,(h-rect.top)/(h+rect.height)));
-   const depth=reduced.matches?0:progress-.5;
-   section.style.setProperty('--scene-shift',Math.round(depth*100)+'px');
-   section.style.setProperty('--edge-shift',Math.round(depth*190)+'px');
-   section.style.setProperty('--object-shift',Math.round(reduced.matches?0:(1-progress)*145-45)+'px');
-   section.style.setProperty('--object-turn',(reduced.matches?0:-18+progress*30)+'deg');
-   section.style.setProperty('--glow',(.3+Math.sin(progress*Math.PI)*.6).toFixed(3));
-  }
-  const stops=[...document.querySelectorAll('#incamp .stop')];
-  let index=0,distance=Infinity;
-  stops.forEach((stop,i)=>{const r=stop.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-h*.5);if(d<distance){distance=d;index=i;}});
-  stops.forEach((stop,i)=>stop.classList.toggle('is-current',i===index));
-  const object=document.querySelector('.scene-world .scene-object');
-  if(object)object.className='scene-object new-art art-'+[1,3,5][index];
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(draw);}
- const observer=new IntersectionObserver(entries=>{for(const e of entries)e.isIntersecting?active.add(e.target):active.delete(e.target);schedule();},{rootMargin:'240px 0px'});
- sections.forEach(s=>observer.observe(s));
- addEventListener('scroll',schedule,{passive:true});
- addEventListener('resize',schedule);
- reduced.addEventListener('change',schedule);
- schedule();
-})();
-</script></body>
-</html>
+ draw();addEventListener('resize',draw);$$('img',rd).forEach(i=>i.addEventListener('load',draw));}}
 
+/* scrollytelling: reveal on enter, depth layers, level ladder, road progress */
+(()=>{
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ document.documentElement.classList.add('js');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
+ $$('.reveal,.vs-row,.stop,.goal,.note-board,.power').forEach(el=>io.observe(el));
+ const layers=$$("[data-depth]"),levels=$$("#levels .lv"),ladder=$("#levels"),road=$("#rd");
+ let ticking=0;
+ const frame=()=>{ticking=0;const h=innerHeight;
+  if(!reduced.matches)layers.forEach(el=>{const r=(el.closest('section')||el).getBoundingClientRect();const p=(r.top+r.height/2-h/2);el.style.setProperty('--dy',(p*+el.dataset.depth).toFixed(1)+'px');});
+  if(ladder){const r=ladder.getBoundingClientRect();const p=Math.max(0,Math.min(1,(h*.78-r.top)/(r.height)));const on=Math.ceil(p*levels.length);levels.forEach((l,i)=>l.classList.toggle('on',i<on));}
+  if(road){const r=road.getBoundingClientRect();const p=reduced.matches?1:Math.max(0,Math.min(1,(h*.65-r.top)/r.height));road.style.setProperty('--rdp',(100-p*100).toFixed(1)+'%');}
+ };
+ const req=()=>{if(!ticking){ticking=1;requestAnimationFrame(frame);}};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);reduced.addEventListener('change',req);req();
+})();
+</script>
+</body>
+</html>
