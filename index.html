@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI KICKSTARTER 3 | ทำเกม ทำเว็บ ให้เพื่อนช็อค ใน 3 วัน | Hamster Hub</title>
+<title>AI KICKSTARTER 3 | ทำผลงาน Game · Web ให้ช็อคเพื่อน ใน 3 วัน | Hamster Hub</title>
 <meta name="description" content="AI KICKSTARTER 3 ใช้ AI ให้แตกต่าง ทำผลงานเกมและเว็บใน 3 วัน 11–13 ธ.ค. 2569 ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub">
 <meta name="theme-color" content="#1A1A1A">
 <link rel="canonical" href="https://pepesx231.github.io/AIKICKKK-3/">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="th_TH">
 <meta property="og:site_name" content="Hamster Hub">
-<meta property="og:title" content="AI KICKSTARTER 3 | ทำเกม ทำเว็บ ให้เพื่อนช็อค ใน 3 วัน">
+<meta property="og:title" content="AI KICKSTARTER 3 | ทำผลงาน Game · Web ให้ช็อคเพื่อน ใน 3 วัน">
 <meta property="og:description" content="ใช้ AI ให้แตกต่าง 11–13 ธ.ค. 2569 สายเกมและสายเว็บ ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub">
 <meta property="og:url" content="https://pepesx231.github.io/AIKICKKK-3/">
 <meta property="og:image" content="https://pepesx231.github.io/AIKICKKK-3/img/og.jpg">
@@ -20,339 +20,298 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Kanit:wght@500;700;800&family=Sriracha&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a maker's scrapbook — loud, handmade, a little rebellious, for Thai teens who want to ship a game or a site in 3 days.
-   IDEA: the page is a zine you tear through. Each section is a new sheet; scrolling rips, bursts and folds the paper.
-   PICTURE: black-and-white halftone cut-outs with orange torn paper, masking tape and blue ballpoint scribbles.
-   COLOUR+TYPE: ink #1A1A1A, newsprint cream #EDE6D9, safety orange #FF6B00, ballpoint blue #2340D9. Chonburi posters, Kanit scraps, Sriracha handwriting, IBM Plex Sans Thai body.
-   LAYOUT: left-aligned editorial spreads, collage pushed off the grid, sheets alternate cream / ink / orange with torn seams. */
-:root{
-  --ink:#1A1A1A;--cream:#EDE6D9;--paper:#F4EEE2;--orange:#FF6B00;--blue:#2340D9;--news:#8F8A82;--kraft:#C9B48F;
+/* VOICE: Hamster Hub's paper-craft scrapbook — the hamsters cut out of cardstock, a teen's zine for shipping a game or a site in 3 days.
+   IDEA: every surface is real paper: torn strips, masking tape, kraft folders, die-cut stickers, polaroids. Scrolling tears, bursts and folds it.
+   PICTURE: Hamster Hub hamsters as paper stickers, pop-up book dioramas, cork board, paper stage.
+   COLOUR+TYPE: ink #1A1A1A, cream #EDE6D9, hamster orange #FF6B00, ballpoint blue #2340D9. Chonburi titles, Kanit scraps, Sriracha handwriting, IBM Plex Sans Thai body.
+   LAYOUT: the camp's existing layout (centered hero, VS table, boards, ladder, two-track table, zigzag road, routes, sign-up, FAQ) dressed in paper. */
+:root{--ink:#1A1A1A;--cream:#EDE6D9;--paper:#F6F0E4;--orange:#FF6B00;--blue:#2340D9;--kraft:#C9B08A;--mute:#9b938a;
   --disp:"Chonburi","Kanit",serif;--scrap:"Kanit",sans-serif;--hand:"Sriracha",cursive;--body:"IBM Plex Sans Thai",system-ui,sans-serif;
-  --pad:clamp(18px,5vw,72px);--max:1240px;
-}
+  --pad:clamp(18px,5vw,72px);--max:1180px}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+main{overflow-x:clip}
 body{margin:0;background:var(--ink);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-button{font:inherit;color:inherit}
-h1,h2,h3,p,ul,ol,figure{margin:0}
+a{color:inherit}button{font:inherit;color:inherit}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:fixed;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--orange);color:#fff;font-weight:700}
-.skip:focus{top:12px}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--orange);color:#fff;font-weight:700}.skip:focus{top:12px}
 .wrap{width:min(100% - 2*var(--pad),var(--max));margin-inline:auto}
-/* paper grounds */
+.c{text-align:center}
 .paper{background:var(--cream) url(img/c/paper.webp) center/620px;color:var(--ink)}
-.dark{background:var(--ink);color:var(--cream)}
-.hot{background:var(--orange);color:var(--ink)}
-.dark,.hot{background-image:radial-gradient(#ffffff0d 1px,transparent 1.3px);background-size:6px 6px}
-/* film grain over everything */
-body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+.dark{background:#1d1b19 url(img/c/paper.webp) center/620px;background-blend-mode:multiply;color:var(--cream)}
+.dark{background-color:#222}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.2;mix-blend-mode:multiply;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* torn seam on top of a sheet */
+/* real torn-paper seams (generated scans) */
 .seam{position:relative}
-.seam::before{content:"";position:absolute;left:0;right:0;top:-34px;height:36px;background:inherit;background-position:inherit;z-index:2;pointer-events:none;
-  -webkit-mask:var(--tear) center bottom/1200px 36px repeat-x;mask:var(--tear) center bottom/1200px 36px repeat-x}
-:root{--tear:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 36' preserveAspectRatio='none'%3E%3Cpath d='M0%2036%20L0%209%20L11%2013%20L22%205%20L38%2024%20L61%2021%20L74%2016%20L87%208%20L98%209%20L123%2022%20L146%2022%20L158%2011%20L178%2020%20L201%2023%20L212%2017%20L232%2015%20L244%2014%20L254%2025%20L278%2016%20L292%2024%20L311%2023%20L334%2015%20L350%2017%20L367%208%20L381%2022%20L391%205%20L410%2010%20L428%2014%20L443%2026%20L456%2013%20L468%2018%20L482%2012%20L503%2011%20L522%2024%20L533%205%20L546%2021%20L565%209%20L580%208%20L596%205%20L617%2024%20L643%2020%20L668%204%20L682%2025%20L704%2013%20L729%2018%20L752%2010%20L764%2014%20L775%2012%20L801%2011%20L810%205%20L822%2021%20L837%2010%20L848%2026%20L864%209%20L874%205%20L886%2019%20L897%205%20L915%209%20L941%207%20L959%2021%20L975%2026%20L992%209%20L1008%205%20L1024%209%20L1048%2022%20L1065%205%20L1079%209%20L1091%209%20L1115%207%20L1125%2024%20L1144%2026%20L1159%2024%20L1180%2021%20L1200%209%20L1200%2036%20Z' fill='black'/%3E%3C/svg%3E")}
-/* type */
-.h2{font:400 clamp(34px,5.4vw,76px)/1.12 var(--disp);letter-spacing:-.01em;text-wrap:balance}
-.lede{max-width:40ch;margin-top:16px;font-size:clamp(17px,1.6vw,21px);line-height:1.6}
+.seam::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px;z-index:3;pointer-events:none;transform:scaleY(-1);background:url(img/h/edge-cream.webp) center top/1600px 100% repeat-x}
+.seam.dark::before{background-image:url(img/h/edge-black.webp)}
+/* section type */
+.h2{font:400 clamp(32px,5vw,68px)/1.14 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.dark .h2{color:var(--paper)}
+.lead{max-width:44ch;margin:14px auto 0;font-size:clamp(17px,1.6vw,21px)}
+.dark .lead{color:#D8D2C6}
+.tag{display:inline-block;padding:6px 20px 8px;background:url(img/h/tape.webp) center/100% 100%;font:700 16px var(--scrap);color:var(--ink);rotate:-2deg}
+/* paper buttons: torn strips */
+.pbtn{position:relative;display:inline-grid;place-items:center;min-height:56px;padding:10px 34px 12px;border:0;background:url(img/h/strip-orange.webp) center/100% 100%;color:var(--ink);font:800 19px var(--scrap);text-decoration:none;cursor:pointer;filter:drop-shadow(2px 4px 0 #0005);transition:translate .18s steps(3),rotate .18s steps(3),filter .18s steps(3)}
+.pbtn.ink{background-image:url(img/h/strip-black.webp);color:var(--paper)}
+.pbtn::after{content:"";position:absolute;top:-10px;right:-14px;width:54px;height:20px;background:url(img/h/tape.webp) center/100% 100%;rotate:24deg;opacity:0;transition:opacity .15s steps(2)}
+.pbtn:hover{translate:-2px -3px;rotate:-1.5deg;filter:drop-shadow(4px 7px 0 #0005)}
+.pbtn:hover::after{opacity:1}
+.pbtn:active{translate:0 0;filter:drop-shadow(1px 1px 0 #0005)}
+/* die-cut stickers */
+.stk{position:absolute;pointer-events:auto;filter:drop-shadow(3px 6px 0 #0003);transition:translate .25s steps(3),rotate .25s steps(3),filter .25s steps(3)}
+.stk:hover{translate:0 -6px;rotate:calc(var(--r,0deg) * -1);filter:drop-shadow(8px 14px 0 #0003)}
+.boil{animation:boil .5s steps(1) infinite}
+@keyframes boil{0%{rotate:var(--r,0deg)}50%{rotate:calc(var(--r,0deg) + 1.2deg)}}
 .hand{font-family:var(--hand)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
-  .rip,.burst{height:auto!important}.rip .stage,.burst .stage{position:relative;height:auto;display:flex;flex-direction:column-reverse}
-  .burst .stage{flex-direction:column}.stage>.layer{position:relative!important;inset:auto!important;min-height:70svh}.hero{min-height:100svh}.fiber,.flaps,.scroll-cue{display:none!important}}
+  .rip,.burst{height:auto!important}.rip .stage,.burst .stage{position:relative!important;height:auto!important;display:flex;flex-direction:column-reverse}
+  .burst .stage{flex-direction:column}.stage>.layer{position:relative!important;inset:auto!important;min-height:70svh}.hero{min-height:100svh}.rip-edge,.flaps,.scroll-cue{display:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
 
 <style>
-.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad);pointer-events:none}
-.top>*{pointer-events:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;background:var(--paper);font:700 15px var(--scrap);text-decoration:none;rotate:-1.5deg;box-shadow:2px 3px 0 var(--ink)}
+.topbar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px var(--pad);pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 16px 8px 8px;background:url(img/h/tape.webp) center/100% 100%;font:700 15px var(--scrap);text-decoration:none;rotate:-1.5deg}
 .brand img{width:30px;height:30px;border-radius:50%}
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 22px;background:var(--ink);color:var(--paper);font:700 17px var(--scrap);text-decoration:none;border-radius:999px;box-shadow:3px 4px 0 var(--orange);transition:translate .15s,box-shadow .15s}
-.pill:hover{translate:-2px -2px;box-shadow:5px 6px 0 var(--orange)}
-.top .pill{min-height:42px;font-size:15px;rotate:2deg}
+.topbar .pbtn{min-height:44px;padding:6px 26px 8px;font-size:16px;rotate:2deg}
 </style>
-<header class="top">
+<header class="topbar">
   <a class="brand" href="#hero"><img src="img/hamsterhub-logo.png" alt="" width="30" height="30">Hamster Hub</a>
-  <a class="pill" href="#register">สมัคร</a>
+  <a class="pbtn ink" href="#register">สมัคร</a>
 </header>
 
 <main id="main">
 
-<!-- ================= HERO + RIP (ref: Niccolò Miranda torn page, SLICK cursor ribbon) ================= -->
+<!-- ============ HERO (layout as before: centered title, art on both sides) + RIP into VS ============ -->
 <style>
 .rip{position:relative;height:230svh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
 .stage>.layer{position:absolute;inset:0}
-.hero{z-index:2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(16px,3vw,48px);padding:88px var(--pad) 40px;will-change:clip-path}
-.hero-copy{position:relative;z-index:3;max-width:680px}
-.kicker{display:flex;flex-wrap:wrap;gap:2px 3px;margin-bottom:clamp(10px,2vh,22px)}
-.hl-box{position:relative;width:100%}
-.hl-svg{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;overflow:visible}
-.hl-svg text{font-family:var(--disp)}
-.tape{display:inline-block;position:relative;padding:.18em .8em .28em;background:#E8D9B5e6;font:400 clamp(22px,2.6vw,34px)/1.1 var(--hand);color:var(--ink);rotate:-4deg;box-shadow:0 2px 3px #0002;
-  clip-path:polygon(0 6%,4% 0,9% 5%,15% 0,22% 4%,30% 0,38% 5%,47% 0,55% 4%,63% 0,71% 5%,80% 0,88% 4%,95% 0,100% 6%,98% 50%,100% 94%,94% 100%,86% 95%,78% 100%,69% 96%,60% 100%,51% 95%,42% 100%,33% 96%,24% 100%,15% 95%,7% 100%,0 94%,2% 50%)}
-.hero .tape{position:relative;z-index:4;margin:calc(var(--fs,90px) * -.32) 0 0 clamp(30px,22vw,300px);font-size:calc(var(--fs,90px) * .46);padding:.12em .7em .22em;rotate:-7deg;background:#ff6b00f0}
-.note{position:relative;max-width:420px;margin-top:clamp(16px,3vh,30px);padding:16px 20px 18px;background:var(--paper);box-shadow:3px 5px 0 #0003;rotate:1.2deg;font-size:16px;line-height:1.55}
-.note::before{content:"";position:absolute;top:-12px;left:30px;width:74px;height:22px;background:#E8D9B5d9;rotate:-6deg}
-.note b{display:block;font:400 clamp(20px,2vw,25px)/1.25 var(--hand);color:var(--ink)}
-.when{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px}
-.when time{position:relative;font:700 clamp(18px,1.8vw,22px) var(--scrap);white-space:nowrap}
-.when time svg{position:absolute;left:-12px;top:-10px;width:calc(100% + 24px);height:calc(100% + 20px);overflow:visible;pointer-events:none}
-.scribble{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.hero .pill{min-height:54px;font-size:19px}
-/* collage figure with depth */
-.collage{position:relative;z-index:3;justify-self:center;width:min(100%,520px);aspect-ratio:.86;perspective:1100px}
-.collage .rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .08s linear}
-.collage .lyr{position:absolute;transform-style:preserve-3d}
-.sun{left:14%;top:4%;width:70%;aspect-ratio:1;border-radius:50%;background:var(--orange);transform:translateZ(-60px)}
-.grid-scrap{right:-4%;top:14%;width:34%;aspect-ratio:.8;background:#fff linear-gradient(#2340D922 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,#2340D922 1px,transparent 1px) 0 0/14px 14px;rotate:8deg;transform:translateZ(-30px);clip-path:polygon(0 3%,20% 0,45% 4%,70% 0,100% 3%,97% 30%,100% 60%,96% 100%,60% 96%,30% 100%,0 97%,3% 60%)}
-.dots{left:-6%;bottom:12%;width:40%;aspect-ratio:1.4;background:radial-gradient(var(--ink) 30%,transparent 33%) 0 0/9px 9px;opacity:.85;transform:translateZ(-20px);rotate:-6deg;clip-path:polygon(0 10%,30% 0,70% 6%,100% 0,94% 50%,100% 100%,60% 94%,20% 100%,4% 60%)}
-.student{left:6%;top:6%;width:88%;transform:translateZ(30px);filter:drop-shadow(6px 10px 0 #0000002e)}
-.tape-a{left:-2%;top:30%;width:28%;height:34px;background:#E8D9B5d9;rotate:-28deg;transform:translateZ(60px)}
-.tape-b{right:4%;bottom:9%;width:24%;height:30px;background:#ff6b00cc;rotate:12deg;transform:translateZ(70px)}
-.stamp{right:-2%;bottom:16%;padding:6px 12px;border:3px solid var(--blue);color:var(--blue);font:700 15px/1.15 var(--scrap);text-align:center;rotate:-12deg;transform:translateZ(80px);background:#ffffff8c}
-/* ransom note letters */
-.rn{display:inline-block;padding:.06em .2em .1em;font:800 clamp(18px,2.1vw,30px)/1.15 var(--scrap);box-shadow:1px 2px 0 #0003}
+.hero{z-index:2;display:grid;place-items:center;padding:84px var(--pad) 30px;text-align:center}
+.hero-copy{position:relative;z-index:4;width:min(100%,860px)}
+.kicker{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 3px;margin-bottom:clamp(8px,1.6vh,18px)}
+.rn{display:inline-block;padding:.06em .2em .1em;font:800 clamp(18px,2vw,28px)/1.15 var(--scrap);box-shadow:1px 2px 0 #0003}
 .rn.sp{width:.4em;padding:0;box-shadow:none;background:none!important}
-.rn.v0{background:var(--ink);color:var(--paper)}
-.rn.v1{background:var(--paper);color:var(--ink);font-family:var(--disp);font-weight:400}
-.rn.v2{background:var(--orange);color:var(--ink)}
-.rn.v3{background:#D8D2C6;color:var(--ink);font-family:"IBM Plex Sans Thai";font-weight:700}
-.rn.v4{background:var(--blue);color:var(--paper)}
-.rn.v5{background:#fff;color:var(--orange);font-family:var(--disp);font-weight:400;outline:2px solid var(--ink);outline-offset:-4px}
-.js .kicker .rn{animation:drop .5s steps(4,end) both;animation-delay:calc(var(--k)*70ms + .15s)}
-@keyframes drop{from{translate:0 -60px;rotate:calc(var(--r) * 4);opacity:0}to{translate:0 0;opacity:1}}
-.js .hero .pop{animation:pop .7s steps(6,end) both}
-@keyframes pop{0%{scale:.55;opacity:0}60%{scale:1.08;opacity:1}100%{scale:1}}
-/* under layer: what the rip reveals */
+.rn.v0{background:var(--ink);color:var(--paper)}.rn.v1{background:var(--paper);color:var(--ink);font-family:var(--disp);font-weight:400}
+.rn.v2{background:var(--orange);color:var(--ink)}.rn.v3{background:#D8D2C6;color:var(--ink);font-family:"IBM Plex Sans Thai";font-weight:700}
+.rn.v4{background:var(--blue);color:var(--paper)}.rn.v5{background:#fff;color:var(--orange);font-family:var(--disp);font-weight:400;outline:2px solid var(--ink);outline-offset:-4px}
+.js .kicker .rn{animation:drop .5s steps(4,end) both;animation-delay:calc(var(--k)*60ms + .15s)}
+@keyframes drop{from{translate:0 -60px;opacity:0}to{translate:0 0;opacity:1}}
+.hl-box{position:relative;width:100%}
+.hl-svg{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;overflow:visible}
+.hl-svg text{font-family:var(--disp)}
+.days-tape{position:relative;z-index:4;display:inline-block;margin-top:calc(var(--fs,90px) * -.26);padding:.1em .9em .2em;background:url(img/h/strip-orange.webp) center/100% 100%;font:400 calc(var(--fs,90px) * .44)/1.15 var(--hand);color:var(--ink);rotate:-6deg;filter:drop-shadow(2px 4px 0 #0004)}
+.days-tape::after{content:"";position:absolute;left:-18px;top:-8px;width:60px;height:20px;background:url(img/h/tape.webp) center/100% 100%;rotate:-30deg}
+.hero-lead{margin-top:clamp(10px,2vh,20px);font:400 clamp(18px,1.9vw,25px)/1.4 var(--hand)}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;margin-top:10px;font:700 clamp(16px,1.5vw,19px) var(--scrap)}
+.meta time{position:relative}
+.meta time svg{position:absolute;left:-12px;top:-10px;width:calc(100% + 24px);height:calc(100% + 20px);overflow:visible;pointer-events:none}
+.scribble{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hero .pbtn{margin-top:clamp(14px,2.4vh,24px);min-height:62px;padding-inline:46px;font-size:21px}
+/* scattered art, left + right like the previous layout */
+.art{position:absolute;z-index:2;pointer-events:none}
+.art img{width:100%;filter:drop-shadow(4px 8px 0 #0000002e)}
+.art .pin{position:absolute;width:38px;top:-12px;left:46%;rotate:-30deg;filter:drop-shadow(2px 3px 1px #0005)}
+.a1{left:2%;top:13%;width:min(25vw,330px);rotate:-5deg}
+.a2{left:4%;bottom:6%;width:min(19vw,250px);rotate:4deg}
+.a3{left:21%;bottom:3%;width:min(10vw,130px);rotate:-8deg}
+.a4{right:2%;top:12%;width:min(25vw,330px);rotate:5deg}
+.a5{right:5%;bottom:5%;width:min(14vw,190px);rotate:-5deg}
+.a6{right:21%;bottom:6%;width:min(10vw,130px);rotate:7deg}
+.js .hero .art{animation:pop .7s steps(6,end) both}
+@keyframes pop{0%{scale:.5;opacity:0}60%{scale:1.08;opacity:1}100%{scale:1}}
+.hero .art{translate:calc(var(--mx,0) * var(--d,10px)) calc(var(--my,0) * var(--d,10px))}
+.scroll-cue{position:absolute;z-index:4;left:50%;bottom:12px;translate:-50% 0;font:400 16px var(--hand);opacity:.8}
+/* the reveal underneath */
 .under{z-index:1;display:grid;place-items:center;align-content:center;padding:90px var(--pad) 40px;text-align:center}
-.under .ghost{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(120px,26vw,420px)/1 var(--disp);color:#ffffff0a;letter-spacing:-.04em;pointer-events:none;user-select:none}
-.strip{position:relative;padding:clamp(18px,3vw,34px) clamp(22px,5vw,64px) clamp(16px,2.6vw,28px);background:var(--paper);color:var(--ink);translate:0 calc((1 - var(--sp,1)) * 70vh);rotate:calc((1 - var(--sp,1)) * 6deg - 1.5deg);
-  clip-path:polygon(0 8%,5% 2%,11% 7%,18% 0,26% 6%,33% 1%,41% 7%,49% 0,57% 5%,65% 1%,73% 7%,81% 0,89% 6%,95% 1%,100% 7%,100% 100%,0 100%)}
-.strip h2{font:400 clamp(36px,7vw,108px)/1.05 var(--disp);letter-spacing:-.02em}
-.strip .vs{display:inline-block;margin:0 .12em;padding:0 .22em .06em;background:var(--orange);font-size:.55em;vertical-align:.25em;rotate:-6deg}
+.strip{position:relative;padding:clamp(20px,3vw,36px) clamp(26px,5vw,70px) clamp(18px,2.6vw,30px);background:var(--paper) url(img/c/paper.webp) center/500px;color:var(--ink);translate:0 calc((1 - var(--sp,1)) * 70vh);rotate:calc((1 - var(--sp,1)) * 6deg - 1.5deg)}
+.strip::before{content:"";position:absolute;left:0;right:0;top:-30px;height:32px;transform:scaleY(-1);background:url(img/h/edge-cream.webp) center top/1600px 100% repeat-x}
+.strip h2{font:400 clamp(36px,6.6vw,100px)/1.05 var(--disp)}
+.strip .vs{display:inline-block;margin:0 .12em;padding:.02em .3em .1em;background:url(img/h/strip-orange.webp) center/100% 100%;font-size:.55em;vertical-align:.22em;rotate:-6deg}
 .strip p{margin-top:6px;font:400 clamp(17px,1.8vw,23px) var(--hand)}
-.fiber{position:absolute;left:0;width:100%;height:60px;z-index:3;pointer-events:none;overflow:visible;filter:drop-shadow(0 6px 6px #0006)}
-.scroll-cue{position:absolute;z-index:3;left:50%;bottom:16px;translate:-50% 0;font:400 16px var(--hand);color:var(--ink);opacity:.75}
-.scroll-cue::after{content:"";display:block;width:2px;height:26px;margin:4px auto 0;background:var(--ink);animation:cue 1.4s steps(5) infinite}
-@keyframes cue{0%{scale:1 0;transform-origin:top}50%{scale:1 1;transform-origin:top}51%{transform-origin:bottom}100%{scale:1 0;transform-origin:bottom}}
+.rip-edge{position:absolute;left:-2%;width:104%;z-index:3;pointer-events:none;display:none;filter:drop-shadow(0 8px 6px #0007)}
 @media (max-width:860px){
-  .hero{grid-template-columns:1fr;align-content:start;gap:4px;padding-top:78px;padding-bottom:20px}
-  .collage{position:absolute;right:-6%;bottom:-2%;width:min(62vw,330px);z-index:1;opacity:.95}
-  .hero-copy{max-width:none}
-  .note{max-width:min(78%,360px);font-size:15px}
-  .hero .tape{margin-left:30%}
+  .a1{left:-6%;top:9%;width:34vw}.a4{right:-6%;top:9%;width:34vw}
+  .a2{left:-2%;bottom:3%;width:30vw}.a5{right:-2%;bottom:3%;width:26vw}.a3,.a6{display:none}
+  .hero-copy{margin-top:12vh}
 }
-@media (max-width:860px) and (max-height:700px){.collage{width:46vw}.note{display:none}}
 </style>
-
 <div class="rip" id="top">
-  <div class="stage" id="ripStage">
+  <div class="stage">
     <section class="layer under dark" aria-labelledby="vs-title">
-      <div class="ghost" aria-hidden="true">vs</div>
       <div class="strip" id="vsStrip">
         <h2 id="vs-title">ไม่ใช้ AI <span class="vs">vs</span> ใช้ AI</h2>
         <p>งานแบบเดียวกัน ใช้เวลาต่างกันแค่ไหน ดูกันเลย</p>
       </div>
     </section>
-
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
+      <div class="art a1" style="--d:-14px;animation-delay:.3s" aria-hidden="true"><img src="img/h/popup-web.webp" alt="" width="760" height="665"></div>
+      <div class="art a2" style="--d:-22px;animation-delay:.45s" aria-hidden="true"><img src="img/h/ham-laptop.webp" alt="" width="820" height="836"></div>
+      <div class="art a3" style="--d:-30px;animation-delay:.6s" aria-hidden="true"><img src="img/h/st-grey.webp" alt="" width="262" height="238"></div>
+      <div class="art a4" style="--d:14px;animation-delay:.35s" aria-hidden="true"><img src="img/h/popup-castle.webp" alt="" width="760" height="684"></div>
+      <div class="art a5" style="--d:22px;animation-delay:.5s" aria-hidden="true"><img src="img/h/ham-gamer.webp" alt="" width="477" height="685"></div>
+      <div class="art a6" style="--d:30px;animation-delay:.65s" aria-hidden="true"><img src="img/h/st-jump.webp" alt="" width="535" height="699"></div>
       <div class="hero-copy">
         <p class="kicker" data-ransom aria-label="AI KICKSTARTER 3">AI KICKSTARTER 3</p>
-        <h1 class="sr" id="hero-title">ทำเกม ทำเว็บ ให้เพื่อนช็อค ใน 3 วัน</h1>
+        <h1 class="sr" id="hero-title">ทำผลงาน Game · Web ให้ช็อคเพื่อน ใน 3 วัน</h1>
         <div class="hl-box" id="hlBox" aria-hidden="true"></div>
-        <span class="tape pop" style="animation-delay:.9s" aria-hidden="true">ใน 3 วัน</span>
-        <div class="note pop" style="animation-delay:1.05s">
-          <b>ใช้ AI ให้แตกต่าง</b>
-          ผลงานท็อปของค่ายได้โอกาสทำงานกับ Hamster Hub
-        </div>
-        <div class="when">
-          <time datetime="2026-12-11">11–13 ธ.ค. 2569<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="scribble draw" d="M14 40 C 6 20, 40 4, 100 6 S 196 14, 192 32 S 140 58, 80 54 S 4 48, 18 26 S 70 2, 120 8"/></svg></time>
-          <a class="pill" href="#register">สมัครค่าย</a>
-        </div>
-      </div>
-      <div class="collage" id="collage" aria-hidden="true">
-        <div class="rig" id="rig">
-          <div class="lyr sun pop" style="animation-delay:.35s"></div>
-          <div class="lyr grid-scrap pop" style="animation-delay:.45s"></div>
-          <div class="lyr dots pop" style="animation-delay:.5s"></div>
-          <img class="lyr student pop" style="animation-delay:.55s" src="img/c/hero-student.webp" alt="" width="858" height="1128" fetchpriority="high">
-          <div class="lyr tape-a pop" style="animation-delay:.8s"></div>
-          <div class="lyr tape-b pop" style="animation-delay:.85s"></div>
-          <div class="lyr stamp pop" style="animation-delay:1.1s">เกม<br>+ เว็บ</div>
-        </div>
+        <span class="days-tape" aria-hidden="true">ใน 3 วัน</span>
+        <p class="hero-lead">ใช้ AI ให้แตกต่าง ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub</p>
+        <p class="meta"><time datetime="2026-12-11">11–13 ธ.ค. 2569<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="scribble draw" d="M14 40 C 6 20, 40 4, 100 6 S 196 14, 192 32 S 140 58, 80 54 S 4 48, 18 26 S 70 2, 120 8"/></svg></time><span>สายเกม และ สายเว็บ</span></p>
+        <a class="pbtn" href="#register">สมัครค่าย</a>
       </div>
       <svg class="hl-svg" id="hlSvg" aria-hidden="true">
         <defs><mask id="ribMask" maskUnits="userSpaceOnUse"><path id="ribMaskPath" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
         <path id="rib" fill="none" stroke="#FF6B00" stroke-linecap="round" stroke-linejoin="round"/>
-        <g id="hlInk" fill="#1A1A1A"></g>
-        <g id="hlInv" fill="#F4EEE2" mask="url(#ribMask)"></g>
+        <g id="hlInk" fill="#1A1A1A" text-anchor="middle"></g>
+        <g id="hlInv" fill="#F6F0E4" text-anchor="middle" mask="url(#ribMask)"></g>
       </svg>
       <p class="scroll-cue" aria-hidden="true">เลื่อนลงเพื่อฉีก</p>
     </section>
-
-    <svg class="fiber" id="fiber" aria-hidden="true" preserveAspectRatio="none"><path id="fiberPath" fill="#FBF8F1"/><path id="fiberShade" fill="#E2D8C6"/></svg>
+    <img class="rip-edge" id="ripEdge" src="img/h/edge-cream.webp" alt="" aria-hidden="true" width="1600" height="80">
   </div>
 </div>
 
-<!-- ================= VS ================= -->
+<!-- ============ VS ============ -->
 <style>
-#vs{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(90px,12vw,170px)}
-.duel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,60px);align-items:end}
-.side{position:relative}
-.side figure{position:relative}
-.side.no figure{filter:grayscale(1) contrast(.92) brightness(.9)}
-.side img{width:100%;filter:drop-shadow(6px 10px 0 #0006)}
-.side .lab{display:inline-block;margin-bottom:10px;padding:4px 14px;font:800 clamp(18px,2vw,26px) var(--scrap);rotate:-2deg}
-.side.no .lab{background:var(--news);color:var(--ink)}
-.side.ai .lab{background:var(--orange);color:var(--ink);rotate:2deg}
-.big-stamp{position:absolute;z-index:2;right:4%;bottom:6%;display:grid;place-items:center;width:clamp(110px,14vw,178px);aspect-ratio:1;border-radius:50%;border:4px solid currentColor;font:400 clamp(44px,5.6vw,76px)/.9 var(--disp);text-align:center;rotate:-14deg;background:#1a1a1aa6}
-.big-stamp small{display:block;font:700 clamp(15px,1.5vw,19px) var(--scrap)}
-.side.no .big-stamp{color:#D8D2C6}
-.side.ai .big-stamp{color:var(--orange);rotate:10deg}
-.side .who{margin-top:12px;font:400 clamp(18px,1.8vw,23px) var(--hand)}
-.js .side .big-stamp{scale:3;opacity:0;transition:scale .45s steps(4,end),opacity .1s}
-.js .side.is-in .big-stamp{scale:1;opacity:1}
-.js .side.ai .big-stamp{transition-delay:.35s}
+#vs{padding:clamp(40px,6vw,70px) 0 clamp(90px,12vw,160px)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,60px);max-width:980px;margin:0 auto}
+.side{position:relative;text-align:center}
+.side .lab{display:inline-block;padding:8px 26px 10px;font:800 clamp(18px,2vw,26px) var(--scrap);background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper)}
+.side.ai .lab{background-image:url(img/h/strip-orange.webp);color:var(--ink);rotate:2deg}
+.side.no .lab{filter:grayscale(1) brightness(1.6)}
+.side img{width:min(100%,380px);margin:14px auto 0;filter:drop-shadow(5px 9px 0 #0006)}
+.side.no img{filter:grayscale(.75) drop-shadow(5px 9px 0 #0006)}
+.stamp{position:absolute;right:4%;bottom:22%;display:grid;place-items:center;width:clamp(96px,11vw,150px);aspect-ratio:1;border-radius:50%;border:4px double currentColor;font:400 clamp(38px,4.4vw,62px)/.9 var(--disp);text-align:center;rotate:-14deg;background:#1d1b19cc}
+.stamp small{display:block;font:700 clamp(14px,1.4vw,18px) var(--scrap)}
+.side.no .stamp{color:#D8D2C6}.side.ai .stamp{color:var(--orange);rotate:10deg}
+.side .who{margin-top:10px;font:400 clamp(17px,1.7vw,22px) var(--hand)}
+.js .side .stamp{scale:3;opacity:0;transition:scale .45s steps(4,end),opacity .1s}
+.js .side.is-in .stamp{scale:1;opacity:1}.js .side.ai .stamp{transition-delay:.35s}
 .js .side{opacity:0;translate:var(--from,0) 40px;transition:opacity .4s steps(3),translate .7s steps(7,end)}
-.js .side.no{--from:-60px}.js .side.ai{--from:60px}
-.js .side.is-in{opacity:1;translate:0 0}
-.rows{display:grid;gap:clamp(26px,4vw,48px);margin-top:clamp(60px,8vw,110px)}
-.row{display:grid;grid-template-columns:120px 1fr 1fr;gap:clamp(12px,2.4vw,30px);align-items:start}
-.row h3{font:800 clamp(20px,2.2vw,28px)/1.1 var(--scrap);color:var(--orange);padding-top:8px}
-.frame{position:relative;padding:10px 10px 0;background:var(--paper);color:var(--ink);box-shadow:5px 7px 0 #0006}
-.frame.no{rotate:-1.2deg;filter:grayscale(1) brightness(.92)}
-.frame.ai{rotate:1deg}
-.frame::before{content:"";position:absolute;top:-11px;left:50%;width:76px;height:22px;translate:-50% 0;background:#E8D9B5d9;rotate:-4deg}
-.frame.ai::before{background:#ff6b00cc;rotate:5deg}
+.js .side.no{--from:-60px}.js .side.ai{--from:60px}.js .side.is-in{opacity:1;translate:0 0}
+.rows{display:grid;gap:clamp(36px,5vw,60px);max-width:980px;margin:clamp(60px,8vw,100px) auto 0}
+.row{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,60px);padding-top:30px}
+.row h3{position:absolute;left:50%;top:-6px;translate:-50% 0;z-index:2;padding:6px 24px 8px;background:url(img/h/tape.webp) center/100% 100%;font:800 clamp(17px,1.8vw,22px) var(--scrap);color:var(--ink);white-space:nowrap}
+.frame{position:relative;padding:10px 10px 0;background:#fff url(img/c/paper.webp) center/400px;color:var(--ink);box-shadow:4px 7px 0 #0006}
+.frame.no{rotate:-1.4deg;filter:grayscale(1) brightness(.92)}.frame.ai{rotate:1.2deg}
+.frame .clip{position:absolute;top:-24px;left:50%;width:120px;translate:-50% 0;rotate:90deg;transform-origin:center;pointer-events:none}
+.frame .clip{width:110px;rotate:0deg;top:-30px}
 .slot{position:relative;display:grid;place-items:center;align-content:center;gap:8px;aspect-ratio:16/9;background:#2b2724 radial-gradient(#ffffff12 1px,transparent 1.4px) 0 0/5px 5px;color:#D8D2C6;font-size:14px;text-align:center;overflow:hidden}
 .slot::before{content:"";width:46px;height:46px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%23FF6B00'/%3E%3C/svg%3E") center/26px no-repeat}
-.slot.has-media{display:block}
-.slot.has-media::before{content:none}
-.slot.has-media :is(video,img){width:100%;height:100%;object-fit:cover}
+.slot.has-media{display:block}.slot.has-media::before{content:none}.slot.has-media :is(video,img){width:100%;height:100%;object-fit:cover}
 .frame figcaption{display:flex;justify-content:space-between;gap:8px;padding:10px 4px 12px;font:700 16px var(--scrap)}
-.frame figcaption span{font:400 16px var(--hand);color:#6a635b}
-.frame.ai figcaption span{color:#B44A00}
-.edge{margin-top:clamp(70px,9vw,120px);text-align:center}
-.edge .tape{font-size:clamp(26px,3.6vw,52px);padding:.2em 1em .3em;background:#ff6b00e8}
-.edge p{max-width:44ch;margin:20px auto 0;font-size:clamp(17px,1.6vw,20px)}
-@media (max-width:720px){
-  .duel{grid-template-columns:1fr 1fr;gap:12px}
-  .big-stamp{right:-2%;bottom:-4%}
-  .row{grid-template-columns:1fr 1fr}
-  .row h3{grid-column:1/-1;padding:0}
-  .frame figcaption{flex-direction:column;gap:0;font-size:14px}
-}
+.frame figcaption span{font:400 16px var(--hand);color:#6a635b}.frame.ai figcaption span{color:#B44A00}
+.edge-note{margin-top:clamp(70px,9vw,110px);text-align:center}
+.edge-note .big{display:inline-block;padding:.25em 1.1em .35em;background:url(img/h/strip-orange.webp) center/100% 100%;font:400 clamp(24px,3.4vw,48px)/1.2 var(--hand);color:var(--ink);rotate:-2deg;filter:drop-shadow(3px 5px 0 #0005)}
+.edge-note p:last-child{max-width:44ch;margin:20px auto 0;color:#D8D2C6}
+@media (max-width:640px){.row,.duel{gap:12px}.frame figcaption{flex-direction:column;gap:0;font-size:14px}.stamp{right:-2%}}
 </style>
 <section class="dark" id="vs" aria-label="เปรียบเทียบผลงาน ไม่ใช้ AI กับใช้ AI">
   <div class="wrap">
     <div class="duel">
       <div class="side no" data-io>
         <span class="lab">ไม่ใช้ AI</span>
-        <figure><img src="img/c/no-ai.webp" alt="นักเรียนฟุบหลับบนกองกระดาษ ข้างนาฬิกาและปฏิทิน" width="820" height="789" loading="lazy"></figure>
-        <div class="big-stamp">3<small>เดือน</small></div>
+        <img src="img/h/ham-stress.webp" alt="หนูแฮมสเตอร์กระดาษจมกองงาน" width="820" height="655" loading="lazy">
+        <div class="stamp">3<small>เดือน</small></div>
         <p class="who">Winner NSC 2025 สายเกม</p>
       </div>
       <div class="side ai" data-io>
         <span class="lab">ใช้ AI</span>
-        <figure><img src="img/c/with-ai.webp" alt="นักเรียนยิ้มกว้างข้างหุ่นยนต์ของเล่น" width="820" height="809" loading="lazy"></figure>
-        <div class="big-stamp">3<small>วัน</small></div>
-        <p class="who">ผลงานจาก AI Kickstarter 2</p>
+        <img src="img/h/st-jump.webp" alt="หนูแฮมสเตอร์กระดาษกระโดดดีใจ" width="535" height="699" loading="lazy" style="width:min(78%,300px)">
+        <div class="stamp">3<small>วัน</small></div>
+        <p class="who">AI Kickstarter 2</p>
       </div>
     </div>
-
     <div class="rows">
-      <div class="row">
-        <h3>Game</h3>
-        <figure class="frame no"><div class="slot" data-video="">คลิปผลงานจะขึ้นที่นี่</div><figcaption>Winner NSC 2025<span>3 เดือน</span></figcaption></figure>
-        <figure class="frame ai"><div class="slot" data-video="">คลิปผลงานจะขึ้นที่นี่</div><figcaption>AI Kickstarter 2<span>3 วัน</span></figcaption></figure>
+      <div class="row"><h3>Game</h3>
+        <figure class="frame no"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><div class="slot" data-video="">คลิปผลงานจะขึ้นที่นี่</div><figcaption>Winner NSC 2025<span>3 เดือน</span></figcaption></figure>
+        <figure class="frame ai"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><div class="slot" data-video="">คลิปผลงานจะขึ้นที่นี่</div><figcaption>AI Kickstarter 2<span>3 วัน</span></figcaption></figure>
       </div>
-      <div class="row">
-        <h3>Web</h3>
-        <figure class="frame no"><div class="slot" data-video="">ภาพผลงานจะขึ้นที่นี่</div><figcaption>เว็บปกติ</figcaption></figure>
-        <figure class="frame ai"><div class="slot" data-video="">ภาพผลงานจะขึ้นที่นี่</div><figcaption>เว็บด้วย AI</figcaption></figure>
+      <div class="row"><h3>Web</h3>
+        <figure class="frame no"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><div class="slot" data-video="">ภาพผลงานจะขึ้นที่นี่</div><figcaption>เว็บปกติ</figcaption></figure>
+        <figure class="frame ai"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><div class="slot" data-video="">ภาพผลงานจะขึ้นที่นี่</div><figcaption>เว็บด้วย AI</figcaption></figure>
       </div>
-      <div class="row">
-        <h3>Content</h3>
-        <figure class="frame no"><div class="slot" data-video="">คลิปจะขึ้นที่นี่</div><figcaption>คลิปปกติ</figcaption></figure>
-        <figure class="frame ai"><div class="slot" data-video="">คลิปจะขึ้นที่นี่</div><figcaption>คลิป AI</figcaption></figure>
+      <div class="row"><h3>Content</h3>
+        <figure class="frame no"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><div class="slot" data-video="">คลิปจะขึ้นที่นี่</div><figcaption>คลิปปกติ</figcaption></figure>
+        <figure class="frame ai"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><div class="slot" data-video="">คลิปจะขึ้นที่นี่</div><figcaption>คลิป AI</figcaption></figure>
       </div>
     </div>
-
-    <div class="edge">
-      <p class="tape">ใช้ AI = ได้เปรียบในรอบพอร์ต</p>
+    <div class="edge-note">
+      <p class="big">ใช้ AI = ได้เปรียบในรอบพอร์ต</p>
       <p>เวลาที่ประหยัดได้ เอาไปทำชิ้นงานเพิ่ม เก็บรายละเอียด และเล่าเรื่องผลงานให้กรรมการจำได้</p>
     </div>
   </div>
 </section>
 
-<!-- ================= BURST into USE (ref: paper rip hole zoom) ================= -->
+<!-- ============ BURST into USE ============ -->
 <style>
-.burst{position:relative;height:230svh}
-.burst .stage{background:var(--ink)}
+.burst{position:relative;height:220svh}
+.burst .stage{background:#1d1b19}
 .b-under{z-index:1;display:grid;place-items:center;padding:0 var(--pad);text-align:center;color:var(--cream)}
-.b-under p{font:400 clamp(30px,5vw,72px)/1.15 var(--disp);max-width:16ch;text-wrap:balance}
+.b-under p{font:400 clamp(30px,5vw,70px)/1.15 var(--disp);max-width:16ch}
 .b-under p span{color:var(--orange)}
-.b-over{z-index:3;display:grid;place-items:center;align-content:center;padding:90px var(--pad) 40px;text-align:center;will-change:clip-path}
+.b-over{z-index:3;display:grid;place-items:center;align-content:center;padding:90px var(--pad) 40px;text-align:center}
 .b-over .h2{max-width:14ch;margin-inline:auto}
-.b-over .lede{margin-inline:auto}
 .flaps{position:absolute;left:50%;top:50%;z-index:2;width:10px;height:10px;overflow:visible;pointer-events:none}
-.b-over .pins{position:absolute;inset:0;pointer-events:none}
-.sticky{position:absolute;padding:14px 18px 18px;font:400 clamp(17px,1.9vw,26px) var(--hand);box-shadow:3px 6px 0 #1a1a1a26;rotate:var(--r)}
-.sticky::before{content:"";position:absolute;top:-10px;left:50%;width:56px;height:20px;translate:-50% 0;background:#E8D9B5d9;rotate:4deg}
-.s1{left:8%;top:18%;background:#FFE27A;--r:-8deg}.s2{right:9%;top:16%;background:var(--orange);--r:7deg}
-.s3{left:13%;bottom:16%;background:#fff;--r:5deg;color:var(--blue)}.s4{right:12%;bottom:20%;background:#B9D8F5;--r:-6deg}
-.s5{left:42%;bottom:7%;background:#fff;--r:-2deg}
-.orb{position:absolute;right:28%;top:8%;width:clamp(60px,8vw,110px);aspect-ratio:1;border-radius:50%;background:radial-gradient(var(--ink) 30%,transparent 33%) 0 0/8px 8px}
-@media (max-width:640px){.s5,.orb{display:none}.s1{top:14%;left:4%}.s2{top:12%;right:4%}.s3{bottom:12%;left:4%}.s4{bottom:14%;right:4%}}
+.b-over .stk{width:clamp(90px,12vw,170px)}
 </style>
 <div class="burst" id="burst">
   <div class="stage">
     <div class="layer b-under" aria-hidden="true"><p>แต่ AI ไม่ได้มีไว้<br>แค่ <span>ทำผลงาน</span></p></div>
     <svg class="flaps" id="flaps" aria-hidden="true"></svg>
     <section class="layer b-over paper" id="use-intro" aria-labelledby="use-title">
-      <div class="pins" aria-hidden="true">
-        <span class="sticky s1">สรุปบทเรียน</span><span class="sticky s2">ทำคลิป</span><span class="sticky s3">เขียนโค้ด</span><span class="sticky s4">ติวข้อสอบ</span><span class="sticky s5">วางแผนเที่ยว</span><span class="orb"></span>
+      <img class="stk boil" style="left:8%;top:18%;--r:-8deg;rotate:-8deg" src="img/h/st-grad.webp" alt="" width="486" height="718" aria-hidden="true">
+      <img class="stk boil" style="right:8%;top:20%;--r:7deg;rotate:7deg" src="img/h/st-cheer.webp" alt="" width="499" height="713" aria-hidden="true">
+      <img class="stk" style="left:16%;bottom:10%;--r:6deg;rotate:6deg;width:clamp(70px,9vw,130px)" src="img/h/st-peek.webp" alt="" width="195" height="166" aria-hidden="true">
+      <div>
+        <h2 class="h2" id="use-title">AI เอาไปทำอะไรได้บ้าง</h2>
+        <p class="lead" data-type>ไม่ใช่แค่ทำงานส่งครู ใช้เป็นก็ง่ายขึ้นทั้งเรื่องเรียนและเรื่องชีวิต</p>
       </div>
-      <h2 class="h2" id="use-title">AI เอาไปทำอะไรได้บ้าง</h2>
-      <p class="lede">ใช้เป็น ก็ง่ายขึ้นทั้งเรื่องเรียนและเรื่องชีวิต</p>
     </section>
   </div>
 </div>
 
-<!-- ================= USE ================= -->
+<!-- ============ USE (boards + power grid as before) ============ -->
 <style>
-#use{padding:clamp(20px,4vw,50px) 0 clamp(90px,12vw,160px)}
-.boards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
-.board{position:relative;padding:clamp(22px,3vw,36px);background:#fff linear-gradient(transparent 31px,#2340D924 32px) 0 18px/100% 32px;box-shadow:5px 8px 0 #1a1a1a22}
-.board:nth-child(1){rotate:-1.2deg}
-.board:nth-child(2){rotate:1deg;margin-top:clamp(0px,5vw,70px)}
-.board::after{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:#ff6b0066}
-.board h3{position:relative;z-index:1;display:inline-block;margin-left:24px;padding:2px 12px;background:var(--ink);color:var(--paper);font:800 clamp(22px,2.4vw,30px) var(--scrap);rotate:-2deg}
-.board ul{list-style:none;padding:0 0 0 24px;margin-top:14px}
-.board li{position:relative;padding:4px 0 4px 34px;font:400 clamp(18px,1.8vw,23px)/1.5 var(--hand)}
+#use{padding:clamp(30px,4vw,50px) 0 clamp(90px,12vw,150px)}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);max-width:1000px;margin:0 auto}
+.board{position:relative;padding:clamp(24px,3vw,38px);background:#fff linear-gradient(transparent 31px,#2340D924 32px) 0 18px/100% 32px;box-shadow:5px 8px 0 #1a1a1a22}
+.board:nth-child(1){rotate:-1.2deg}.board:nth-child(2){rotate:1deg}
+.board::after{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:#ff6b0066}
+.board::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:28px;translate:-50% 0;background:url(img/h/tape.webp) center/100% 100%;rotate:-3deg}
+.board h3{position:relative;z-index:1;display:inline-block;margin-left:26px;padding:6px 20px 8px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:800 clamp(20px,2.2vw,28px) var(--scrap);rotate:-2deg}
+.board ul{list-style:none;padding:0 0 0 26px;margin-top:14px}
+.board li{position:relative;padding:4px 0 4px 34px;font:400 clamp(18px,1.8vw,22px)/1.5 var(--hand)}
 .board li svg{position:absolute;left:0;top:8px;width:24px;height:24px}
-.powers-h{margin-top:clamp(70px,9vw,120px);font:400 clamp(26px,3.2vw,44px)/1.2 var(--disp)}
-.powers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:22px;list-style:none;padding:0}
-.power{position:relative;padding:18px 18px 20px;background:var(--ink);color:var(--cream);clip-path:polygon(0 2%,12% 0,30% 3%,52% 0,74% 2%,100% 0,98% 30%,100% 64%,98% 100%,70% 98%,44% 100%,20% 97%,0 100%,2% 60%)}
-.power:nth-of-type(odd){rotate:-1deg}.power:nth-of-type(even){rotate:1.2deg}
-.power b{display:block;margin:10px 0 4px;font:800 21px var(--scrap);color:var(--orange)}
-.power span{font-size:15px;line-height:1.5;color:#D8D2C6}
-.power svg{width:40px;height:40px;color:var(--paper)}
-.tip{margin-top:30px;font:400 clamp(19px,2vw,25px) var(--hand)}
+.board .stk{width:clamp(70px,9vw,120px);right:-18px;bottom:-26px}
+.powers-h{margin-top:clamp(70px,9vw,110px);font:400 clamp(24px,3vw,40px)/1.2 var(--disp);text-align:center}
+.board-net{position:relative;max-width:1080px;margin:30px auto 0}
+.threads{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.threads path{fill:none;stroke:#E0451A;stroke-width:2;stroke-linecap:round}
+.powers{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);list-style:none;padding:0}
+.power{position:relative;padding:26px 18px 22px;background:#fff url(img/c/paper.webp) center/360px;box-shadow:4px 7px 0 #1a1a1a26;text-align:center}
+.power:nth-child(odd){rotate:-1.6deg}.power:nth-child(even){rotate:1.4deg;margin-top:24px}
+.power .pin{position:absolute;top:-14px;left:50%;width:44px;translate:-50% 0;rotate:-35deg;z-index:3;filter:drop-shadow(2px 3px 1px #0005)}
+.power svg.ic{width:42px;height:42px;color:var(--orange)}
+.power b{display:block;margin:8px 0 4px;font:800 20px var(--scrap)}
+.power span{font-size:15px;line-height:1.5;color:#3b3530}
+.tip{margin-top:34px;text-align:center;font:400 clamp(19px,2vw,24px) var(--hand)}
 .tip mark{background:linear-gradient(transparent 55%,#ff6b0099 55%);color:inherit;padding:0 .1em}
-@media (max-width:760px){.boards{grid-template-columns:1fr}.powers{grid-template-columns:1fr 1fr}}
-@media (max-width:420px){.powers{grid-template-columns:1fr}}
+@media (max-width:760px){.boards{grid-template-columns:1fr}.powers{grid-template-columns:1fr 1fr}.power:nth-child(even){margin-top:0}.threads{display:none}}
 </style>
 <section class="paper" id="use" aria-label="ตัวอย่างการใช้ AI">
   <div class="wrap">
     <div class="boards">
-      <div class="board">
+      <div class="board" data-io>
         <h3>ในโรงเรียน</h3>
         <ul>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="scribble draw" d="M3 13 l6 6 L21 4"/></svg>สรุปบทเรียนยาว ๆ ให้อ่านทันก่อนสอบ</li>
@@ -360,8 +319,9 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="scribble draw" d="M3 13 l6 6 L21 4"/></svg>ออกข้อสอบมาติวตัวเอง</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="scribble draw" d="M3 13 l6 6 L21 4"/></svg>ทำสไลด์และรายงานกลุ่มได้เร็วขึ้น</li>
         </ul>
+        <img class="stk" style="--r:8deg;rotate:8deg" src="img/h/st-grad.webp" alt="" width="486" height="718" aria-hidden="true">
       </div>
-      <div class="board">
+      <div class="board" data-io>
         <h3>ในชีวิตประจำวัน</h3>
         <ul>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="scribble draw" d="M3 13 l6 6 L21 4"/></svg>ทำคลิปลงโซเชียล ตัดต่อ ใส่ซับ</li>
@@ -369,164 +329,178 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="scribble draw" d="M3 13 l6 6 L21 4"/></svg>วางแผนอ่านหนังสือ เที่ยว หรือทำงานพิเศษ</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path class="scribble draw" d="M3 13 l6 6 L21 4"/></svg>ฝึกภาษาด้วยการคุยกับ AI</li>
         </ul>
+        <img class="stk" style="--r:-6deg;rotate:-6deg" src="img/h/st-gamer2.webp" alt="" width="376" height="417" aria-hidden="true">
       </div>
     </div>
-
     <h3 class="powers-h">ความสามารถของ AI ตอนนี้ ใช้ยังไงให้คุ้ม</h3>
-    <ul class="powers">
-      <li class="power"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><b>เขียนโค้ด</b><span>สั่งเป็นภาษาคน ได้เว็บ เกม หรือแอปที่รันได้จริง</span></li>
-      <li class="power"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><b>สร้างภาพและอาร์ต</b><span>ตัวละคร ฉาก ไอคอน และภาพประกอบงาน</span></li>
-      <li class="power"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="1"/><path d="m16 10 5-3v10l-5-3"/></svg><b>ทำคลิปและเสียง</b><span>ตัดต่อ ใส่เสียงบรรยาย ทำคลิปนำเสนอผลงาน</span></li>
-      <li class="power"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/></svg><b>คิดและวางแผน</b><span>หาไอเดีย แตกงานใหญ่เป็นขั้น ค้นข้อมูลให้ไว</span></li>
-    </ul>
+    <div class="board-net" id="net">
+      <svg class="threads" id="threads" aria-hidden="true"></svg>
+      <ul class="powers">
+        <li class="power"><img class="pin" src="img/h/pushpin.webp" alt="" width="272" height="136"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><b>เขียนโค้ด</b><span>สั่งเป็นภาษาคน ได้เว็บ เกม หรือแอปที่รันได้จริง</span></li>
+        <li class="power"><img class="pin" src="img/h/pushpin.webp" alt="" width="272" height="136"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><b>สร้างภาพและอาร์ต</b><span>ตัวละคร ฉาก ไอคอน และภาพประกอบงาน</span></li>
+        <li class="power"><img class="pin" src="img/h/pushpin.webp" alt="" width="272" height="136"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="1"/><path d="m16 10 5-3v10l-5-3"/></svg><b>ทำคลิปและเสียง</b><span>ตัดต่อ ใส่เสียงบรรยาย ทำคลิปนำเสนอผลงาน</span></li>
+        <li class="power"><img class="pin" src="img/h/pushpin.webp" alt="" width="272" height="136"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/></svg><b>คิดและวางแผน</b><span>หาไอเดีย แตกงานใหญ่เป็นขั้น ค้นข้อมูลให้ไว</span></li>
+      </ul>
+    </div>
     <p class="tip"><mark>ใช้ให้คุ้ม</mark> คือใช้หลายความสามารถต่อกันเป็นทีมเดียว ไม่ใช่ถามทีละคำถาม</p>
   </div>
 </section>
 
-<!-- ================= LEVELS ================= -->
+<!-- ============ LEVELS (ladder as before) ============ -->
 <style>
-#level{padding:clamp(90px,12vw,160px) 0}
-#level .h2{color:var(--paper)}
-#level .lede{color:#D8D2C6}
-.levels{display:grid;gap:12px;margin-top:clamp(40px,6vw,70px);list-style:none;padding:0}
-.lv{display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.4vw,30px);align-items:center;width:calc(100% - 4 * clamp(0px,6vw,90px));margin-left:calc(var(--i) * clamp(0px,6vw,90px));padding:clamp(14px,1.8vw,22px) clamp(18px,2.4vw,32px);background:#2b2724;color:#9b938a;transition:background .3s steps(3),color .3s steps(3),translate .35s steps(4,end),rotate .35s steps(4,end);
-  clip-path:polygon(0 4%,10% 0,28% 5%,46% 0,64% 4%,82% 0,100% 3%,99% 50%,100% 97%,80% 100%,60% 95%,40% 100%,20% 96%,0 100%,1% 50%)}
-.lv .n{font:400 clamp(26px,3.4vw,46px)/1 var(--disp);white-space:nowrap}
-.lv b{display:block;font:800 clamp(19px,2vw,26px)/1.25 var(--scrap)}
-.lv span{display:block;font-size:clamp(15px,1.4vw,18px);line-height:1.5}
-.lv.on{background:var(--paper);color:var(--ink);rotate:calc((var(--i) - 2) * .6deg)}
+#level{padding:clamp(100px,13vw,170px) 0}
+.ladder{position:relative;max-width:920px;margin:clamp(40px,6vw,70px) auto 0}
+.levels{display:grid;gap:12px;list-style:none;padding:0}
+.lv{position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.4vw,30px);align-items:center;width:calc(100% - 4 * clamp(0px,5vw,60px));margin-left:calc(var(--i) * clamp(0px,5vw,60px));padding:clamp(16px,1.8vw,24px) clamp(22px,2.6vw,36px);background:url(img/h/strip-black.webp) center/100% 100%;color:#8f877e;transition:color .3s steps(3),rotate .35s steps(4,end),translate .35s steps(4,end)}
+.lv .n{font:400 clamp(26px,3.2vw,44px)/1 var(--disp);white-space:nowrap}
+.lv b{display:block;font:800 clamp(18px,1.9vw,24px)/1.25 var(--scrap)}
+.lv span{display:block;font-size:clamp(15px,1.4vw,17px);line-height:1.5}
+.lv.on{background:var(--paper) url(img/c/paper.webp) center/400px;color:var(--ink);rotate:calc((var(--i) - 2) * .7deg);box-shadow:3px 5px 0 #0006}
 .lv.on .n{color:var(--blue)}
-.lv.on.peak{background:var(--orange)}
+.lv.on.peak{background:url(img/h/strip-orange.webp) center/100% 100%;box-shadow:none;filter:drop-shadow(3px 5px 0 #0006)}
 .lv.on.peak .n{color:var(--ink)}
+.climber{position:absolute;z-index:3;width:clamp(64px,7vw,96px);pointer-events:none;transition:top .45s steps(5,end),left .45s steps(5,end);filter:drop-shadow(3px 5px 0 #0006)}
 .lv-tags{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font:400 clamp(17px,1.7vw,22px) var(--hand)}
-.lv-tags span:first-child{color:#9b938a}
-.lv-tags span:last-child{color:var(--orange)}
-@media (max-width:640px){.lv{width:100%;margin-left:0}}
+.lv-tags span:first-child{color:var(--mute)}.lv-tags span:last-child{color:var(--orange)}
+@media (max-width:640px){.lv{width:100%;margin-left:0}.climber{display:none}}
 </style>
 <section class="dark seam" id="level" aria-labelledby="level-title">
-  <div class="wrap">
+  <div class="wrap c">
     <h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
-    <p class="lede">สิ่งที่ทำให้แตกต่างจากคนใช้ AI ปกติ คือ Level การใช้ AI</p>
-    <ol class="levels" id="levels">
-      <li class="lv" style="--i:0"><span class="n">Lv.1</span><div><b>ถาม–ตอบ</b><span>ใช้ AI แทนการค้นหา ถามทีละเรื่อง</span></div></li>
-      <li class="lv" style="--i:1"><span class="n">Lv.2</span><div><b>สั่งงานเป็น</b><span>บอกบริบท เป้าหมาย และตัวอย่าง ได้งานตรงใจตั้งแต่รอบแรก</span></div></li>
-      <li class="lv" style="--i:2"><span class="n">Lv.3</span><div><b>คุมงานหลายขั้น</b><span>วางแผนก่อน แตกงานใหญ่เป็นขั้น แล้วให้ AI ทำทีละส่วน</span></div></li>
-      <li class="lv peak" style="--i:3"><span class="n">Lv.4</span><div><b>ต่อเครื่องมือจริง</b><span>ใช้ AI Agent, MCP และ Skill ให้ AI ลงมือใน Unity, Roblox และเว็บ</span></div></li>
-      <li class="lv peak" style="--i:4"><span class="n">Lv.5</span><div><b>ปล่อยผลงานจริง</b><span>ตรวจ แก้ และเผยแพร่ ให้คนอื่นเล่นหรือใช้งานได้</span></div></li>
-    </ol>
-    <p class="lv-tags"><span>คนใช้ AI ปกติอยู่แถวนี้</span><span>ค่ายนี้พาขึ้นไปถึงตรงนี้</span></p>
+    <p class="lead" data-type>สิ่งที่ทำให้แตกต่างจากคนใช้ AI ปกติ คือ Level การใช้ AI</p>
+    <div class="ladder" id="ladder" style="text-align:left">
+      <img class="climber" id="climber" src="img/h/st-point.webp" alt="" width="307" height="517" aria-hidden="true">
+      <ol class="levels" id="levels">
+        <li class="lv" style="--i:0"><span class="n">Lv.1</span><div><b>ถาม–ตอบ</b><span>ใช้ AI แทนการค้นหา ถามทีละเรื่อง</span></div></li>
+        <li class="lv" style="--i:1"><span class="n">Lv.2</span><div><b>สั่งงานเป็น</b><span>บอกบริบท เป้าหมาย และตัวอย่าง ได้งานตรงใจตั้งแต่รอบแรก</span></div></li>
+        <li class="lv" style="--i:2"><span class="n">Lv.3</span><div><b>คุมงานหลายขั้น</b><span>วางแผนก่อน แตกงานใหญ่เป็นขั้น แล้วให้ AI ทำทีละส่วน</span></div></li>
+        <li class="lv peak" style="--i:3"><span class="n">Lv.4</span><div><b>ต่อเครื่องมือจริง</b><span>ใช้ AI Agent, MCP และ Skill ให้ AI ลงมือใน Unity, Roblox และเว็บ</span></div></li>
+        <li class="lv peak" style="--i:4"><span class="n">Lv.5</span><div><b>ปล่อยผลงานจริง</b><span>ตรวจ แก้ และเผยแพร่ ให้คนอื่นเล่นหรือใช้งานได้</span></div></li>
+      </ol>
+      <p class="lv-tags"><span>คนใช้ AI ปกติอยู่แถวนี้</span><span>ค่ายนี้พาขึ้นไปถึงตรงนี้</span></p>
+    </div>
   </div>
 </section>
 
-<!-- ================= TRACKS (ref: pop-up book) ================= -->
+<!-- ============ TRACKS (two-column table as before, pop-up book headers) ============ -->
 <style>
-#tracks{padding:clamp(90px,12vw,160px) 0}
-.books{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);margin-top:clamp(36px,5vw,60px)}
-.book{position:relative;padding:0 0 clamp(18px,2.4vw,30px);background:var(--paper);box-shadow:6px 9px 0 #1a1a1a26}
-.book .popup{position:relative;height:clamp(240px,28vw,360px);perspective:900px;perspective-origin:50% 0%;background:linear-gradient(#e4dccd,#d9cfbd);border-bottom:3px solid var(--ink)}
-.book .popup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,#00000014,transparent)}
-.stand{position:absolute;left:50%;bottom:6%;width:min(78%,330px);translate:-50% 0;transform-origin:50% 100%;transform:rotateX(var(--fold,0deg));filter:drop-shadow(0 8px 0 #0002)}
-.book h3{display:inline-block;margin:-26px 0 0 20px;position:relative;z-index:2;padding:4px 18px;background:var(--ink);color:var(--paper);font:400 clamp(26px,3vw,40px) var(--disp);rotate:-2deg}
-.book.game h3{background:var(--orange);color:var(--ink);rotate:2deg}
-.book dl{margin:16px clamp(18px,2.4vw,30px) 0}
-.book dt{margin-top:16px;font:400 18px var(--hand);color:var(--blue)}
-.book dd{margin:2px 0 0;font-size:16px;line-height:1.6}
-.book dd.res{font-weight:700;font-size:17px}
-@media (max-width:760px){.books{grid-template-columns:1fr}}
+#tracks{padding:clamp(100px,13vw,170px) 0}
+.tt{width:100%;max-width:1000px;margin:clamp(30px,5vw,60px) auto 0;border-collapse:separate;border-spacing:clamp(12px,3vw,40px) 0;table-layout:fixed}
+.tt thead th{vertical-align:bottom;padding:0}
+.tt thead h3{display:inline-block;margin-top:12px;padding:6px 26px 9px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:400 clamp(24px,3vw,40px) var(--disp)}
+.tt thead th.g h3{background-image:url(img/h/strip-orange.webp);color:var(--ink)}
+.popup{position:relative;height:clamp(200px,26vw,330px);perspective:900px;perspective-origin:50% 10%}
+.popup .base{position:absolute;left:50%;bottom:0;width:min(96%,360px);translate:-50% 0;transform-origin:50% 92%;transform:rotateX(var(--fold,0deg))}
+.popup .rider{position:absolute;bottom:4%;width:min(34%,120px);transform-origin:50% 100%;transform:rotateX(var(--fold2,0deg));filter:drop-shadow(2px 4px 0 #0003)}
+th.w .rider{right:2%}th.g .rider{left:2%}
+.tt .hd th{padding:clamp(34px,4vw,50px) 0 8px}
+.tt .hd span{display:inline-flex;align-items:center;gap:8px;padding:6px 22px 8px;background:url(img/h/tape.webp) center/100% 100%;font:700 16px var(--scrap)}
+.tt td{vertical-align:top;padding:10px clamp(4px,1vw,14px);background:#fff8;text-align:center;font-size:16px;line-height:1.6}
+.tt td span{display:block}
+.tt .res td{font-weight:700;font-size:17px;background:transparent}
+.tt .res td div{padding:14px 16px;background:#fff url(img/c/paper.webp) center/360px;box-shadow:3px 5px 0 #1a1a1a22;rotate:-.8deg}
+.tt .res td:last-child div{rotate:.8deg}
+@media (max-width:600px){.tt{border-spacing:8px 0}.tt td{font-size:14px}.popup .rider{width:38%}}
 </style>
 <section class="paper seam" id="tracks" aria-labelledby="tracks-title">
-  <div class="wrap">
+  <div class="wrap c">
     <h2 class="h2" id="tracks-title">สายไหนเหมาะกับเรา?</h2>
-    <div class="books">
-      <article class="book web">
-        <div class="popup"><img class="stand" src="img/c/web-collage.webp" alt="มือพิมพ์แล็ปท็อป หน้าต่างเว็บกระดาษสีส้มเด้งออกมาจากจอ" width="820" height="856" loading="lazy"></div>
-        <h3>สายเว็บ</h3>
-        <dl>
-          <dt>เหมาะกับใคร</dt><dd>อยากมีเว็บของตัวเอง หรือมีงานแล้วอยากออกแบบให้ดีขึ้น</dd>
-          <dt>มีประโยชน์อะไร</dt><dd>ได้คิดแบบนักออกแบบ UX/UI ใช้ได้ทั้งพอร์ตคอม ดีไซน์ และธุรกิจ</dd>
-          <dt>ในค่ายได้ทำอะไร</dt><dd>วาง Layout, Theme และ Flow แล้วใช้ AI ช่วยสร้างเว็บ ทดสอบ และ Deploy</dd>
-          <dt>ได้อะไรกลับไป</dt><dd class="res">เว็บ เว็บแอป หรือเว็บเล่าโปรเจกต์ ที่เปิดใช้ได้จริงและใส่พอร์ตได้</dd>
-        </dl>
-      </article>
-      <article class="book game">
-        <div class="popup"><img class="stand" src="img/c/game-collage.webp" alt="มือถือจอยเกม มีปราสาทกระดาษตั้งขึ้นด้านหลัง" width="820" height="899" loading="lazy"></div>
-        <h3>สายเกม</h3>
-        <dl>
-          <dt>เหมาะกับใคร</dt><dd>อยากสร้างเกมของตัวเอง หรือมีไอเดียแล้วอยากให้เล่นได้จริง</dd>
-          <dt>มีประโยชน์อะไร</dt><dd>ได้คิดระบบ ตรรกะ และประสบการณ์ผู้เล่น ใช้ได้ทั้งพอร์ตเกม คอม และมัลติมีเดีย</dd>
-          <dt>ในค่ายได้ทำอะไร</dt><dd>ออกแบบ Game Loop และวางระบบ ทำต้นแบบ ทดสอบ และปรับ Game Feel</dd>
-          <dt>ได้อะไรกลับไป</dt><dd class="res">เดโมเกมที่เล่นได้ พร้อมนำเสนอและต่อยอดเป็นผลงาน</dd>
-        </dl>
-      </article>
-    </div>
+    <table class="tt" aria-labelledby="tracks-title">
+      <thead><tr>
+        <th class="w" id="tw" scope="col"><div class="popup"><img class="base" src="img/h/popup-web.webp" alt="หนังสือป๊อปอัปหน้าต่างเว็บไซต์" width="760" height="665" loading="lazy"><img class="rider" src="img/h/st-cheer.webp" alt="" width="499" height="713" loading="lazy"></div><h3>สายเว็บ</h3></th>
+        <th class="g" id="tg" scope="col"><div class="popup"><img class="base" src="img/h/popup-castle.webp" alt="หนังสือป๊อปอัปปราสาทเกม" width="760" height="684" loading="lazy"><img class="rider" src="img/h/st-gamer2.webp" alt="" width="376" height="417" loading="lazy"></div><h3>สายเกม</h3></th>
+      </tr></thead>
+      <tbody>
+        <tr class="hd"><th colspan="2" id="h1"><span>เหมาะกับใคร</span></th></tr>
+        <tr><td headers="tw h1">อยากมีเว็บของตัวเอง หรือมีงานแล้วอยากออกแบบให้ดีขึ้น</td><td headers="tg h1">อยากสร้างเกมของตัวเอง หรือมีไอเดียแล้วอยากให้เล่นได้จริง</td></tr>
+        <tr class="hd"><th colspan="2" id="h2"><span>สายนี้มีประโยชน์อะไร</span></th></tr>
+        <tr><td headers="tw h2"><span>คิดแบบนักออกแบบ UX/UI</span><span>ใช้ได้ทั้งพอร์ตคอม ดีไซน์ และธุรกิจ</span></td><td headers="tg h2"><span>คิดระบบ ตรรกะ และประสบการณ์ผู้เล่น</span><span>ใช้ได้ทั้งพอร์ตเกม คอม และมัลติมีเดีย</span></td></tr>
+        <tr class="hd"><th colspan="2" id="h3"><span>ในค่ายได้ทำอะไร</span></th></tr>
+        <tr><td headers="tw h3"><span>วาง Layout, Theme และ Flow</span><span>ใช้ AI ช่วยสร้างเว็บ ทดสอบ และ Deploy</span></td><td headers="tg h3"><span>ออกแบบ Game Loop และวางระบบ</span><span>ทำต้นแบบ ทดสอบ และปรับ Game Feel</span></td></tr>
+        <tr class="hd"><th colspan="2" id="h4"><span>ได้ผลงานอะไรกลับไป</span></th></tr>
+        <tr class="res"><td headers="tw h4"><div>เว็บ เว็บแอป หรือเว็บเล่าโปรเจกต์ ที่เปิดใช้ได้จริงและใส่พอร์ตได้</div></td><td headers="tg h4"><div>เดโมเกมที่เล่นได้ พร้อมนำเสนอและต่อยอดเป็นผลงาน</div></td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<!-- ================= DAYS (ref: paper archive desk, draggable) ================= -->
+<!-- ============ ROAD (zigzag timeline as before) ============ -->
 <style>
-#days{padding:clamp(90px,12vw,160px) 0 clamp(80px,10vw,140px)}
-.days-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 30px}
-.drag-hint{font:400 18px var(--hand)}
-.desk{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(40px,6vw,70px)}
-.pol{position:relative;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.pol:active{cursor:grabbing}
-.pol .card{padding:12px 12px 16px;background:#fff;box-shadow:6px 10px 0 #1a1a1a40;transition:box-shadow .2s}
-.pol.dragging .card{box-shadow:14px 22px 0 #1a1a1a33}
-.pol img{width:100%;aspect-ratio:1;object-fit:cover;filter:contrast(1.05);pointer-events:none}
-.pol .cap{display:flex;align-items:baseline;gap:10px;margin-top:10px}
-.pol .d{font:400 clamp(36px,4vw,54px)/1 var(--disp)}
-.pol .cap b{font:400 clamp(18px,1.7vw,22px)/1.25 var(--hand)}
-.pol p{margin-top:8px;font-size:15px;line-height:1.55;color:#333}
-.pol .clip{position:absolute;top:-22px;left:22%;width:26px;height:64px;z-index:2}
-.pol:nth-child(1){rotate:-3deg}
-.pol:nth-child(2){rotate:2deg;margin-top:clamp(0px,5vw,60px)}
-.pol:nth-child(3){rotate:-1.5deg;margin-top:clamp(0px,2vw,24px)}
-.js .pol{opacity:0;translate:calc(var(--fx) * 1px) calc(var(--fy) * 1px);transition:opacity .3s steps(2),translate .8s steps(8,end)}
-.js .pol.is-in{opacity:1;translate:0 0}
-.goal{display:block;width:fit-content;margin:clamp(50px,7vw,90px) auto 0;padding:14px 26px;background:var(--ink);color:var(--paper);font:400 clamp(22px,2.6vw,34px)/1.3 var(--hand);text-align:center;rotate:-1.5deg;box-shadow:6px 8px 0 #1a1a1a40}
-.goal b{color:var(--orange);font-weight:400}
-.days-note{margin-top:20px;text-align:center;font-size:14px}
-@media (max-width:760px){.desk{grid-template-columns:1fr;max-width:420px;margin-inline:auto}.pol:nth-child(n){margin-top:0}}
+#incamp{padding:clamp(100px,13vw,170px) 0 clamp(90px,12vw,150px)}
+.rd{position:relative;max-width:1000px;margin:clamp(40px,6vw,70px) auto 0}
+.rd-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;clip-path:inset(0 0 var(--rdp,0%) 0)}
+.rd-line path{fill:none;stroke:#F6F0E4;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+.stop{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,70px);align-items:center;margin-bottom:clamp(50px,8vw,100px)}
+.stop:nth-of-type(even) .pol{order:2}
+.pol{position:relative;justify-self:center;width:min(100%,360px);padding:12px 12px 16px;background:#fff url(img/c/paper.webp) center/400px;box-shadow:6px 10px 0 #0007;rotate:-3deg;cursor:pointer;border:0;text-align:inherit}
+.stop:nth-of-type(even) .pol{rotate:3deg}
+.pol .clip{position:absolute;top:-36px;left:50%;width:120px;translate:-50% 0;rotate:90deg;pointer-events:none}
+.pol .scene{position:relative;aspect-ratio:1;background:#EDE6D9 url(img/c/paper.webp) center/400px;overflow:hidden}
+.pol .scene img{position:absolute}
+.pol .scene .bg{inset:6% 6% auto;width:88%}
+.pol .scene .ham{width:42%;bottom:2%;right:4%;filter:drop-shadow(2px 4px 0 #0003)}
+.pol figcaption{margin-top:10px;font:400 18px var(--hand);color:var(--ink)}
+.js .pol .scene{filter:grayscale(1) contrast(2.6) brightness(1.25);transition:filter .9s steps(6,end)}
+.js .stop.is-in .pol .scene{filter:none}
+.tx{color:var(--cream)}
+.tx .d{display:flex;align-items:baseline;gap:8px;font:400 clamp(46px,6vw,80px)/1 var(--disp);color:var(--orange)}
+.tx .d small{font:700 20px var(--scrap);color:var(--cream)}
+.tx h3{margin-top:6px;font:800 clamp(22px,2.6vw,32px)/1.25 var(--scrap)}
+.tx p{margin-top:8px;color:#D8D2C6;max-width:34ch}
+.tx .pbtn{margin-top:16px;min-height:48px;font-size:16px;padding:8px 26px 10px}
+.goal{position:relative;display:grid;justify-items:center;gap:6px;width:fit-content;margin:0 auto;padding:clamp(18px,2.6vw,28px) clamp(30px,5vw,60px);background:url(img/h/strip-orange.webp) center/100% 100%;text-align:center;font:400 clamp(22px,2.6vw,34px)/1.3 var(--hand);color:var(--ink);filter:drop-shadow(4px 7px 0 #0006);rotate:-1.5deg}
+.goal img{width:clamp(160px,20vw,250px);margin-top:-80px}
+.js .stop{opacity:0;translate:0 60px;transition:opacity .4s steps(3),translate .8s steps(8,end)}
+.js .stop.is-in{opacity:1;translate:0 0}
+@media (max-width:720px){.stop{grid-template-columns:1fr;text-align:center}.stop:nth-of-type(even) .pol{order:0}.tx .d{justify-content:center}.tx p{margin-inline:auto}.rd-line{display:none}}
 </style>
-<section class="hot seam" id="days" aria-labelledby="days-title">
+<section class="dark seam" id="incamp" aria-labelledby="road-title">
   <div class="wrap">
-    <div class="days-head">
-      <h2 class="h2" id="days-title">3 วัน จากไอเดีย<br>ถึงผลงานที่ช็อคเพื่อน</h2>
-      <p class="drag-hint" aria-hidden="true">ลองลากรูปเล่นได้นะ ↘</p>
+    <h2 class="h2 c" id="road-title">3 วัน จากไอเดียถึงผลงานที่ช็อคเพื่อน</h2>
+    <div class="rd" id="rd">
+      <svg class="rd-line" aria-hidden="true"><path id="rdPath"/></svg>
+      <article class="stop" data-io>
+        <button class="pol" type="button" data-sheet="sh-1" aria-label="วันที่ 11 ดูรายละเอียด"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><figure><div class="scene"><img class="bg" src="img/h/cork.webp" alt="" width="760" height="934" style="width:70%;left:15%"><img class="ham" src="img/h/st-peek.webp" alt="" width="195" height="166" style="width:40%"></div><figcaption>บอร์ดไอเดียวันแรก</figcaption></figure></button>
+        <div class="tx"><p class="d">11<small>ธ.ค.</small></p><h3>เลือก Route แล้ววางไอเดีย</h3><p>ตั้งเป้าผลงานชิ้นแรก แล้วเตรียม AI Agent กับเครื่องมือของ Route นั้น</p><button class="pbtn" type="button" data-sheet="sh-1" aria-haspopup="dialog">ดูรายละเอียด</button></div>
+      </article>
+      <article class="stop" data-io>
+        <button class="pol" type="button" data-sheet="sh-2" aria-label="วันที่ 12 ดูรายละเอียด"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><figure><div class="scene"><img class="bg" src="img/h/ham-laptop.webp" alt="" width="820" height="836" style="width:84%;left:8%;top:8%"></div><figcaption>ลงมือสร้างจริง</figcaption></figure></button>
+        <div class="tx"><p class="d">12<small>ธ.ค.</small></p><h3>ลงมือทำต้นแบบ</h3><p>ใช้ AI ช่วยสร้างฟีเจอร์หลัก ให้ใช้หรือเล่นได้จริง</p><button class="pbtn" type="button" data-sheet="sh-2" aria-haspopup="dialog">ดูรายละเอียด</button></div>
+      </article>
+      <article class="stop" data-io>
+        <button class="pol" type="button" data-sheet="sh-3" aria-label="วันที่ 13 ดูรายละเอียด"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><figure><div class="scene"><img class="bg" src="img/h/stage.webp" alt="" width="760" height="690"><img class="ham" src="img/h/st-point.webp" alt="" width="307" height="517" style="width:30%;right:30%;bottom:6%"></div><figcaption>โชว์ผลงานบนเวที</figcaption></figure></button>
+        <div class="tx"><p class="d">13<small>ธ.ค.</small></p><h3>ปรับและโชว์ผลงาน</h3><p>เก็บรายละเอียด ทำเดโม แล้วเผยแพร่ตาม Route</p><button class="pbtn" type="button" data-sheet="sh-3" aria-haspopup="dialog">ดูรายละเอียด</button></div>
+      </article>
+      <div class="goal" data-io><img src="img/h/st-group.webp" alt="" width="562" height="380" loading="lazy">ผลงานท็อป<br>ได้โอกาสทำงานกับ Hamster Hub</div>
     </div>
-    <div class="desk" id="desk">
-      <article class="pol" style="--fx:-120;--fy:80" data-io>
-        <svg class="clip" viewBox="0 0 26 64" aria-hidden="true"><path d="M8 60V12a5 5 0 0 1 10 0v40a8 8 0 0 1-16 0V8" fill="none" stroke="#6b6b6b" stroke-width="2.6" stroke-linecap="round"/></svg>
-        <div class="card"><img src="img/c/day1.webp" alt="นักเรียนช่วยกันแปะโน้ตไอเดียบนผนัง" width="720" height="720" loading="lazy">
-          <div class="cap"><span class="d">11</span><b>ธ.ค. เลือก Route แล้ววางไอเดีย</b></div>
-          <p>เลือกสายเว็บหรือสายเกม กำหนดว่าผลงานชิ้นแรกต้องทำอะไรได้ แล้วเตรียม AI Agent กับเครื่องมือของ Route นั้น</p></div>
-      </article>
-      <article class="pol" style="--fx:0;--fy:160" data-io>
-        <svg class="clip" viewBox="0 0 26 64" aria-hidden="true"><path d="M8 60V12a5 5 0 0 1 10 0v40a8 8 0 0 1-16 0V8" fill="none" stroke="#6b6b6b" stroke-width="2.6" stroke-linecap="round"/></svg>
-        <div class="card"><img src="img/c/day2.webp" alt="นักเรียนตั้งใจสร้างเกมบนแล็ปท็อปตอนกลางคืน" width="720" height="720" loading="lazy">
-          <div class="cap"><span class="d">12</span><b>ธ.ค. ลงมือทำต้นแบบ</b></div>
-          <p>ใช้ AI ช่วยสร้างฟีเจอร์หลัก สายเว็บลองใช้หน้าเว็บจริง สายเกมทดสอบ Core Mechanic และ Game Loop</p></div>
-      </article>
-      <article class="pol" style="--fx:120;--fy:80" data-io>
-        <svg class="clip" viewBox="0 0 26 64" aria-hidden="true"><path d="M8 60V12a5 5 0 0 1 10 0v40a8 8 0 0 1-16 0V8" fill="none" stroke="#6b6b6b" stroke-width="2.6" stroke-linecap="round"/></svg>
-        <div class="card"><img src="img/c/day3.webp" alt="นักเรียนนำเสนอเดโมเกมบนจอใหญ่ เพื่อนเชียร์" width="720" height="720" loading="lazy">
-          <div class="cap"><span class="d">13</span><b>ธ.ค. ปรับและโชว์ผลงาน</b></div>
-          <p>เก็บรายละเอียด เตรียมเดโม แล้วเล่าว่าสร้างอะไร บาง Route มีขั้นตอน Deploy หรือ Publish ด้วย</p></div>
-      </article>
-    </div>
-    <p class="goal">ผลงานท็อป <b>ได้โอกาสทำงานกับ Hamster Hub</b></p>
-    <p class="days-note">ตารางเวลาละเอียดจะประกาศอีกครั้ง · ภาพในหน้านี้สร้างด้วย AI</p>
   </div>
 </section>
-
-<!-- ================= ROUTES (file folder + index cards) ================= -->
 <style>
-#routes{padding:clamp(90px,12vw,160px) 0}
-.folder{position:relative;margin-top:clamp(40px,6vw,70px)}
+dialog.sheet{border:0;padding:0;margin:auto;width:min(640px,calc(100% - 24px));max-height:88vh;background:var(--paper) url(img/c/paper.webp) center/500px;color:var(--ink);overflow:visible;box-shadow:0 30px 80px #000c;rotate:-.6deg}
+dialog.sheet::backdrop{background:#1a1a1acc}
+dialog.sheet::before{content:"";position:absolute;top:-16px;left:50%;width:150px;height:32px;translate:-50% 0;background:url(img/h/tape.webp) center/100% 100%;rotate:-3deg;z-index:2}
+.sheet .in{max-height:88vh;overflow:auto;padding:28px clamp(20px,4vw,36px) 30px}
+.sheet .x{float:right;display:grid;place-items:center;width:44px;height:44px;border:0;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font-size:20px;cursor:pointer}
+.sheet .d{font:400 34px var(--disp);color:var(--orange)}
+.sheet h3{font:800 26px/1.3 var(--scrap)}
+.sheet ol{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.sheet ol li{padding:8px 14px;background:#fff;box-shadow:2px 3px 0 #1a1a1a1f;font:400 19px var(--hand)}
+.sheet p{margin-top:14px}
+.sheet small{display:block;margin-top:14px;color:#6a635b}
+</style>
+<dialog class="sheet" id="sh-1" aria-labelledby="sh-1-t"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><p class="d">11 ธ.ค.</p><h3 id="sh-1-t">เลือก Route แล้ววางไอเดีย</h3><ol><li>เลือก Route</li><li>หาไอเดีย</li><li>ตั้งค่าเครื่องมือ</li></ol><p>เลือกสายเว็บหรือสายเกม แล้วกำหนดว่าอยากให้ผลงานชิ้นแรกทำอะไรได้ จากนั้นเตรียม AI Agent และเครื่องมือที่ใช้ใน Route นั้น</p><small>ตารางเวลาละเอียดจะประกาศอีกครั้ง</small></div></dialog>
+<dialog class="sheet" id="sh-2" aria-labelledby="sh-2-t"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><p class="d">12 ธ.ค.</p><h3 id="sh-2-t">ลงมือทำต้นแบบ</h3><ol><li>ร่างแบบ</li><li>สร้างต้นแบบ</li><li>ทดสอบ</li></ol><p>สายเว็บวาง Flow แล้วลองใช้หน้าเว็บจริง สายเกมกำหนด Core Mechanic และ Game Loop แล้วทดสอบว่าต้นแบบเล่นได้ตามที่คิดไว้</p><small>ตารางเวลาละเอียดจะประกาศอีกครั้ง</small></div></dialog>
+<dialog class="sheet" id="sh-3" aria-labelledby="sh-3-t"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><p class="d">13 ธ.ค.</p><h3 id="sh-3-t">ปรับและโชว์ผลงาน</h3><ol><li>เก็บรายละเอียด</li><li>เตรียมเดโม</li><li>นำเสนอ</li></ol><p>ทดสอบและแก้จุดที่ยังติดขัด เตรียมเดโมเพื่อเล่าว่าสร้างอะไรและทำงานอย่างไร บาง Route มีขั้นตอน Deploy หรือ Publish ด้วย</p><small>ตารางเวลาละเอียดจะประกาศอีกครั้ง</small></div></dialog>
+
+<!-- ============ ROUTES ============ -->
+<style>
+#schedule{padding:clamp(100px,13vw,170px) 0}
+.folder{position:relative;max-width:1000px;margin:clamp(30px,5vw,50px) auto 0}
 .tabs{display:flex;gap:4px;padding-left:18px}
-.tabs button{position:relative;min-height:46px;padding:10px 22px 8px;border:0;background:#cdbf9f;font:700 16px var(--scrap);cursor:pointer;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
-.tabs button[aria-selected=true]{background:var(--kraft);z-index:1}
-.folder-body{padding:clamp(18px,3vw,36px);background:var(--kraft) url(img/c/paper.webp) center/500px;background-blend-mode:multiply;box-shadow:6px 9px 0 #1a1a1a26}
+.tabs button{position:relative;min-height:48px;padding:10px 24px 8px;border:0;background:#b9a07a url(img/c/paper.webp) center/300px;background-blend-mode:multiply;font:700 16px var(--scrap);cursor:pointer;clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+.tabs button[aria-selected=true]{background-color:var(--kraft);z-index:1}
+.folder-body{position:relative;padding:clamp(18px,3vw,36px);background:var(--kraft) url(img/c/paper.webp) center/500px;background-blend-mode:multiply;box-shadow:6px 9px 0 #1a1a1a26;overflow:hidden}
+.folder-body .stk{width:clamp(70px,8vw,110px);right:14px;top:10px}
 .folder-body h3{font:400 clamp(22px,2.4vw,30px) var(--disp)}
 .folder-body h3 small{font:400 17px var(--hand);margin-left:8px}
 .cards{display:grid;gap:14px;margin-top:16px}
@@ -534,22 +508,29 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .route:nth-child(odd){rotate:-.4deg}.route:nth-child(even){rotate:.4deg}
 .route summary{display:grid;grid-template-columns:auto 1fr 44px;align-items:center;gap:2px 14px;padding:12px 16px;cursor:pointer;list-style:none}
 .route summary::-webkit-details-marker{display:none}
-.route .k{grid-row:1/3;padding:2px 10px;font:700 14px var(--scrap);background:var(--ink);color:var(--paper)}
-.route.game .k{background:var(--orange);color:var(--ink)}
+.route .k{grid-row:1/3;padding:4px 12px 6px;font:700 14px var(--scrap);background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper)}
+.route.game .k{background-image:url(img/h/strip-orange.webp);color:var(--ink)}
 .route strong{font:700 clamp(17px,1.7vw,20px)/1.3 var(--scrap)}
 .route .o{grid-column:2;font-size:15px;color:#4a443e}
-.route summary i{grid-column:3;grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);font-style:normal;font-weight:800;font-size:20px;transition:rotate .3s steps(3)}
+.route summary i{grid-column:3;grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;background:url(img/h/tape.webp) center/100% 100%;font-style:normal;font-weight:800;font-size:20px;transition:rotate .3s steps(3)}
 .route[open] summary i{rotate:45deg}
 .route ol{margin:0;padding:4px 16px 16px;list-style:none;display:grid;gap:10px}
 .route ol li{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:4px 14px;padding-top:10px;border-top:1px dashed #1a1a1a40}
 .route ol li strong{font:400 17px var(--hand);color:var(--blue)}
 .route ol li p{margin:0;font-size:15px;line-height:1.55}
+/* slice-glitch swap (ref: paper cut-out reel) */
+.slices{position:absolute;inset:0;z-index:4;pointer-events:none;display:grid}
+.slices i{display:block;background:var(--ink);translate:-101% 0}
+.slices i:nth-child(odd){background:var(--orange)}
+.slices.go i{animation:slice .5s steps(5,end) both}
+.slices.go i:nth-child(2n){animation-delay:.05s}.slices.go i:nth-child(3n){animation-delay:.1s}
+@keyframes slice{0%{translate:-101% 0}45%{translate:0 0}55%{translate:0 0}100%{translate:101% 0}}
 @media (max-width:600px){.route ol li{grid-template-columns:1fr}.tabs button{padding:10px 14px 8px}}
 </style>
-<section class="paper seam" id="routes" aria-labelledby="routes-title">
+<section class="paper seam" id="schedule" aria-labelledby="routes-title">
   <div class="wrap">
-    <h2 class="h2" id="routes-title">เลือกดูทั้ง 7 Routes</h2>
-    <p class="lede">กดเปิดแต่ละ Route เพื่อดูขั้นตอนและผลงานที่ได้</p>
+    <h2 class="h2 c" id="routes-title">เลือกดูทั้ง 7 Routes</h2>
+    <p class="lead c">กดเปิดแต่ละ Route เพื่อดูขั้นตอนและผลงานที่ได้</p>
     <div class="folder">
       <div class="tabs" role="tablist" aria-label="เลือกสาย" id="tabs"></div>
       <div class="folder-body" role="tabpanel" id="panel"></div>
@@ -557,31 +538,34 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   </div>
 </section>
 
-<!-- ================= REGISTER (ref: let's collaborate marionette button) ================= -->
+<!-- ============ REGISTER (marionette paper button) ============ -->
 <style>
-#register{position:relative;padding:clamp(100px,13vw,180px) 0 clamp(110px,14vw,190px);text-align:center;overflow:hidden}
-#register .kicker{justify-content:center}
-#register .rn{font-size:clamp(30px,5vw,64px)}
-.reg-when{margin-top:18px;font:400 clamp(20px,2.2vw,28px) var(--hand);color:#D8D2C6}
+#register{position:relative;padding:clamp(110px,14vw,190px) 0 clamp(110px,14vw,170px);text-align:center;overflow:hidden}
+#register .kicker .rn{font-size:clamp(28px,4.6vw,60px)}
+.amt{margin-top:10px;font:400 clamp(70px,10vw,140px)/1 var(--disp);color:var(--orange)}
+.amt small{font:700 clamp(22px,2.4vw,32px) var(--scrap);color:var(--cream);margin-left:6px}
+.reg-when{font:400 clamp(20px,2.2vw,28px) var(--hand);color:#D8D2C6}
 .puppet{position:relative;height:clamp(300px,34vw,380px);margin-top:10px;cursor:none}
 .puppet.idle{cursor:auto}
 .puppet .home{position:absolute;left:50%;top:62%}
-.marion{position:absolute;left:0;top:0;translate:-50% -50%;display:inline-flex;align-items:center;gap:12px;min-height:72px;padding:14px 34px;border-radius:999px;background:var(--paper);color:var(--ink);font:800 clamp(20px,2.4vw,28px) var(--scrap);text-decoration:none;white-space:nowrap;box-shadow:0 10px 0 #000,0 18px 30px #0008;will-change:transform;cursor:pointer}
-.marion::before{content:"";position:absolute;inset:7px;border:2px dashed #1a1a1a33;border-radius:inherit;pointer-events:none}
+.marion{position:absolute;left:0;top:0;translate:-50% -50%;display:inline-flex;align-items:center;gap:12px;min-height:80px;padding:16px 46px 20px;background:url(img/h/strip-orange.webp) center/100% 100%;color:var(--ink);font:800 clamp(20px,2.4vw,28px) var(--scrap);text-decoration:none;white-space:nowrap;filter:drop-shadow(0 10px 0 #000a);will-change:transform;cursor:pointer}
 .marion svg{width:26px;height:26px}
 .strings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .strings path{fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:round;opacity:.9}
 .handimg{position:absolute;left:0;top:0;width:clamp(150px,15vw,200px);pointer-events:none;transform-origin:50% 100%;opacity:0;will-change:transform,opacity}
 .reg-help{margin-top:6px;font-size:16px;color:#D8D2C6}
-.reg-help a{color:var(--orange)}
+#register .peeker{position:absolute;top:-4px;width:clamp(90px,10vw,140px);z-index:4}
 </style>
 <section class="dark seam" id="register" aria-labelledby="reg-title">
+  <img class="stk peeker" style="left:12%;--r:-4deg;rotate:-4deg" src="img/h/st-peek.webp" alt="" width="195" height="166" aria-hidden="true">
+  <img class="stk peeker" style="right:14%;--r:5deg;rotate:5deg;width:clamp(70px,8vw,110px)" src="img/h/st-grey.webp" alt="" width="262" height="238" aria-hidden="true">
   <div class="wrap">
-    <h2 class="sr" id="reg-title">เจอกันในค่าย AI KICKSTARTER 3</h2>
+    <h2 class="sr" id="reg-title">เจอกันใน AI KICKSTARTER 3</h2>
     <p class="kicker" data-ransom aria-hidden="true">เจอกันในค่าย</p>
+    <p class="amt">3<small>วัน</small></p>
     <p class="reg-when">11–13 ธ.ค. 2569 สายเกมและสายเว็บ</p>
     <div class="puppet" id="puppet">
-      <svg class="strings" id="strings" aria-hidden="true"><path/><path/><path/></svg>
+      <svg class="strings" aria-hidden="true"><path/><path/><path/></svg>
       <img class="handimg" id="handImg" src="img/c/hand-top.webp" alt="" width="545" height="392" aria-hidden="true">
       <div class="home" id="home">
         <a class="marion" id="marion" href="https://page.line.me/jkm4247u?openQrModal=true">สมัคร / ทักไลน์ทีมงาน<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -591,236 +575,186 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
+<!-- ============ FAQ ============ -->
 <style>
-#faq{padding:clamp(90px,12vw,150px) 0}
-.faq{display:grid;gap:12px;max-width:860px;margin-top:clamp(30px,4vw,50px)}
-.fq{background:var(--paper);box-shadow:3px 5px 0 #1a1a1a1f}
+#faq{padding:clamp(100px,13vw,160px) 0}
+.faq{display:grid;gap:12px;max-width:860px;margin:clamp(30px,4vw,50px) auto 0}
+.fq{background:#fff url(img/c/paper.webp) center/400px;box-shadow:3px 5px 0 #1a1a1a1f}
 .fq:nth-child(odd){rotate:-.35deg}.fq:nth-child(even){rotate:.35deg}
 .fq button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:58px;padding:14px 18px;border:0;background:none;text-align:left;font:700 clamp(16px,1.6vw,19px)/1.4 var(--scrap);cursor:pointer}
-.fq button i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);font-style:normal;font-size:20px;transition:rotate .25s steps(3)}
+.fq button i{flex:none;display:grid;place-items:center;width:44px;height:30px;background:url(img/h/strip-orange.webp) center/100% 100%;font-style:normal;font-size:20px;transition:rotate .25s steps(3)}
 .fq button[aria-expanded=true] i{rotate:45deg}
 .fq .a{padding:0 18px 18px;font-size:16px}
 footer{padding:40px 0 110px;background:var(--ink);color:#D8D2C6;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--paper)}
-.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:var(--paper);box-shadow:4px 5px 0 var(--ink);translate:0 140%;transition:translate .3s steps(4,end)}
+.bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:var(--paper) url(img/c/paper.webp) center/400px;box-shadow:4px 5px 0 var(--ink);translate:0 140%;transition:translate .3s steps(4,end)}
 .bar b{display:block;font:800 15px var(--scrap)}.bar small{font-size:13px}
+.bar .pbtn{min-height:46px;padding:6px 22px 8px;font-size:16px}
 .past .bar{translate:0 0}.reg-in .bar{translate:0 140%}
 @media (max-width:760px){.bar{display:flex}}
 </style>
 <section class="paper seam" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <h2 class="h2" id="faq-title">คำถามที่พบบ่อย</h2>
+    <h2 class="h2 c" id="faq-title">คำถามที่พบบ่อย</h2>
     <div class="faq" id="faqList"></div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>ภาพประกอบในหน้านี้สร้างด้วย AI</p>
-    <p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p>
-  </div>
-</footer>
-<div class="bar"><div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. 2569</small></div><a class="pill" href="#register">สมัคร</a></div>
+<footer><div class="wrap"><p>ภาพประกอบในหน้านี้ทำจากมาสคอต Hamster Hub และภาพที่สร้างด้วย AI</p><p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p></div></footer>
+<div class="bar"><div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. 2569</small></div><a class="pbtn ink" href="#register">สมัคร</a></div>
 
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion:reduce)');
-const FINE=matchMedia('(hover:hover) and (pointer:fine)');
+const RM=matchMedia('(prefers-reduced-motion:reduce)'),FINE=matchMedia('(hover:hover) and (pointer:fine)');
 document.documentElement.classList.add('js');
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-
-/* ---------- ransom-note letters (ref: cut-out paper text effect) ---------- */
-const seg=('Segmenter' in Intl)?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
-$$('[data-ransom]').forEach(el=>{
-  const t=el.textContent.trim();const gs=seg?[...seg.segment(t)].map(s=>s.segment):[...t];
-  el.textContent='';let k=0;
-  gs.forEach(g=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');
-    if(g===' '){s.className='rn sp';el.append(s);return;}
-    const r=(rnd()*10-5).toFixed(1);s.className='rn v'+Math.floor(rnd()*6);s.textContent=g;
-    s.style.cssText=`--k:${k++};--r:${r}deg;rotate:${r}deg;translate:0 ${(rnd()*6-3).toFixed(1)}px`;el.append(s);});
-});
-
-/* ---------- hero headline as SVG so the ribbon can invert it (ref: SLICK) ---------- */
-const hero=$('#hero'),svg=$('#hlSvg'),box=$('#hlBox'),ink=$('#hlInk'),inv=$('#hlInv'),rib=$('#rib'),mp=$('#ribMaskPath');
-const LINES=['ทำเกม ทำเว็บ','ให้เพื่อนช็อค'];
 const NS='http://www.w3.org/2000/svg';
-let ribW=90;
-function layoutHeadline(){
-  const H=hero.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${H.width} ${H.height}`);
-  ink.textContent='';inv.textContent='';
+
+/* ransom letters */
+const seg=('Segmenter' in Intl)?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
+$$('[data-ransom]').forEach(el=>{const t=el.textContent.trim();const gs=seg?[...seg.segment(t)].map(s=>s.segment):[...t];el.textContent='';let k=0;
+  gs.forEach(g=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');if(g===' '){s.className='rn sp';el.append(s);return;}
+    const r=(rnd()*10-5).toFixed(1);s.className='rn v'+Math.floor(rnd()*6);s.textContent=g;s.style.cssText=`--k:${k++};rotate:${r}deg;translate:0 ${(rnd()*6-3).toFixed(1)}px`;el.append(s);});});
+
+/* typewriter lead with underscore cursor (ref: collage explainer) */
+$$('[data-type]').forEach(el=>{if(RM.matches)return;const full=el.textContent;const gs=seg?[...seg.segment(full)].map(s=>s.segment):[...full];el.setAttribute('aria-label',full);el.textContent='';
+  const vis=document.createElement('span');vis.setAttribute('aria-hidden','true');const cur=document.createElement('span');cur.textContent='_';cur.setAttribute('aria-hidden','true');cur.style.color='var(--orange)';el.append(vis,cur);
+  const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();let i=0;const t=setInterval(()=>{vis.textContent=gs.slice(0,++i).join('');if(i>=gs.length){clearInterval(t);setTimeout(()=>cur.remove(),1400);}},38);},{threshold:.6});o.observe(el);});
+
+/* hero headline in SVG + orange ribbon that inverts it (ref: SLICK) */
+const hero=$('#hero'),svg=$('#hlSvg'),box=$('#hlBox'),ink=$('#hlInk'),inv=$('#hlInv'),rib=$('#rib'),mp=$('#ribMaskPath');
+let LINES=['ทำผลงาน Game · Web','ให้ช็อคเพื่อน'];
+function layoutHeadline(){LINES=innerWidth<600?['ทำผลงาน','Game · Web','ให้ช็อคเพื่อน']:['ทำผลงาน Game · Web','ให้ช็อคเพื่อน'];const H=hero.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${H.width} ${H.height}`);ink.textContent='';inv.textContent='';
   const probe=LINES.map(l=>{const t=document.createElementNS(NS,'text');t.textContent=l;t.setAttribute('font-size','100');ink.append(t);return t;});
   const maxW=Math.max(...probe.map(t=>t.getComputedTextLength()));probe.forEach(t=>t.remove());
-  const bw=box.parentElement.getBoundingClientRect().width;
-  const fs=Math.max(38,Math.min(150,bw/maxW*100*.98, innerHeight*.13));
-  const lh=fs*1.16;box.style.height=(LINES.length*lh+fs*.12)+'px';hero.style.setProperty('--fs',fs.toFixed(1)+'px');
-  const B=box.getBoundingClientRect();
-  LINES.forEach((l,i)=>{[ink,inv].forEach(g=>{const t=document.createElementNS(NS,'text');t.textContent=l;t.setAttribute('font-size',fs.toFixed(1));
-    t.setAttribute('x',(B.left-H.left).toFixed(1));t.setAttribute('y',(B.top-H.top+fs*1.0+i*lh).toFixed(1));g.append(t);});});
-  ribW=Math.max(56,Math.min(130,fs*.82));rib.setAttribute('stroke-width',ribW);mp.setAttribute('stroke-width',ribW);
-}
-/* ribbon trail */
+  const bw=box.getBoundingClientRect().width;const fs=Math.max(26,Math.min(124,bw/maxW*100*.96,innerHeight*(LINES.length>2?.075:.11)));
+  const lh=fs*1.14;box.style.height=(LINES.length*lh+fs*.12)+'px';hero.style.setProperty('--fs',fs.toFixed(1)+'px');
+  const B=box.getBoundingClientRect();const cx=B.left-H.left+B.width/2;
+  LINES.forEach((l,i)=>{[ink,inv].forEach(g=>{const t=document.createElementNS(NS,'text');t.textContent=l;t.setAttribute('font-size',fs.toFixed(1));t.setAttribute('x',cx.toFixed(1));t.setAttribute('y',(B.top-H.top+fs+i*lh).toFixed(1));g.append(t);});});
+  const w=Math.max(54,Math.min(120,fs*.8));rib.setAttribute('stroke-width',w);mp.setAttribute('stroke-width',w);}
 const pts=[];let head=null,target=null,lastMove=0,auto=true;
-hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const H=hero.getBoundingClientRect();target={x:e.clientX-H.left,y:e.clientY-H.top};lastMove=performance.now();auto=false;});
+hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const H=hero.getBoundingClientRect();target={x:e.clientX-H.left,y:e.clientY-H.top};lastMove=performance.now();auto=false;
+  hero.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));hero.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3));});
 hero.addEventListener('pointerleave',()=>{target=null;});
-function ribPath(){
-  if(pts.length<2)return'';let d=`M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+function ribPath(){if(pts.length<2)return'';let d=`M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
   for(let i=1;i<pts.length-1;i++){const m={x:(pts[i].x+pts[i+1].x)/2,y:(pts[i].y+pts[i+1].y)/2};d+=` Q${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${m.x.toFixed(1)} ${m.y.toFixed(1)}`;}
-  const l=pts[pts.length-1];return d+` L${l.x.toFixed(1)} ${l.y.toFixed(1)}`;
-}
-function tickRibbon(now){
-  const H=hero.getBoundingClientRect(),B=box.getBoundingClientRect();
-  if(auto||RM.matches){const t=now/1000,cx=B.left-H.left+B.width*.5,cy=B.top-H.top+B.height*.5;
-    target={x:cx+Math.sin(t*.9)*B.width*.48,y:cy+Math.sin(t*1.7)*B.height*.42};}
-  if(target){head=head?{x:lerp(head.x,target.x,.28),y:lerp(head.y,target.y,.28)}:{...target};
-    const last=pts[pts.length-1];if(!last||Math.hypot(head.x-last.x,head.y-last.y)>6)pts.push({...head});}
-  const idle=!auto&&(now-lastMove>500||!target);
-  let len=0;for(let i=pts.length-1;i>0;i--){len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);if(len>(auto?900:1100)){pts.splice(0,i);break;}}
-  if(idle&&pts.length>1)pts.splice(0,Math.max(1,Math.ceil(pts.length*.06)));
-  const d=ribPath();rib.setAttribute('d',d);mp.setAttribute('d',d);
-}
+  const l=pts[pts.length-1];return d+` L${l.x.toFixed(1)} ${l.y.toFixed(1)}`;}
+function tickRibbon(now){const H=hero.getBoundingClientRect(),B=box.getBoundingClientRect();
+  if(auto||RM.matches){const t=now/1000,cx=B.left-H.left+B.width*.5,cy=B.top-H.top+B.height*.5;target={x:cx+Math.sin(t*.9)*B.width*.46,y:cy+Math.sin(t*1.7)*B.height*.4};}
+  if(target){head=head?{x:lerp(head.x,target.x,.28),y:lerp(head.y,target.y,.28)}:{...target};const last=pts[pts.length-1];if(!last||Math.hypot(head.x-last.x,head.y-last.y)>6)pts.push({...head});}
+  const idle=!auto&&(now-lastMove>500||!target);let len=0;
+  for(let i=pts.length-1;i>0;i--){len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);if(len>(auto?850:1050)){pts.splice(0,i);break;}}
+  if(idle&&pts.length>1)pts.splice(0,Math.max(1,Math.ceil(pts.length*.06)));const d=ribPath();rib.setAttribute('d',d);mp.setAttribute('d',d);}
 
-/* ---------- hero collage depth (ref: 3D object reacting to cursor) ---------- */
-const rig=$('#rig');let tx=0,ty=0,rx=0,ry=0;
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);});
+/* rip the hero away with a real torn-paper edge (ref: Niccolò Miranda) */
+const rip=$('#top'),edge=$('#ripEdge'),strip=$('#vsStrip');
+function ripFrame(){const r=rip.getBoundingClientRect(),span=r.height-innerHeight;const p=RM.matches?0:clamp(-r.top/span);
+  const e=clamp((p-.16)/.6),s=clamp((p-.6)/.32);const Hh=innerHeight;
+  if(e<=0){hero.style.clipPath='none';edge.style.display='none';}
+  else{const y=Hh*(1-e*1.12);hero.style.clipPath=`inset(0 0 ${Math.max(0,Hh-y-6).toFixed(1)}px 0)`;edge.style.display='block';const eh=edge.offsetHeight;edge.style.top=(y-eh*.55).toFixed(1)+'px';edge.style.rotate=((1-e)*-1.5).toFixed(2)+'deg';}
+  strip.style.setProperty('--sp',RM.matches?1:(1-Math.pow(1-s,3)).toFixed(3));}
 
-/* ---------- RIP (ref: torn page transition) ---------- */
-const rip=$('#top'),fiber=$('#fiber'),fp=$('#fiberPath'),fs2=$('#fiberShade'),strip=$('#vsStrip');
-const N=46,tear=[],core=[];for(let i=0;i<=N;i++){tear.push((rnd()-.5)*18+(i%2?6:-6)*rnd());core.push(6+rnd()*16);}
-function ripFrame(){
-  const r=rip.getBoundingClientRect(),span=r.height-innerHeight;
-  const p=RM.matches?0:clamp(-r.top/span);const e=clamp((p-.18)/.6),s=clamp((p-.62)/.3);
-  const W=innerWidth,Hh=innerHeight;
-  if(e<=0){hero.style.clipPath='none';fiber.style.display='none';}
-  else{
-    const base=Hh*(1-e*1.08)+40*(1-e);const tilt=Hh*.06;
-    const ys=tear.map((d,i)=>base+d+tilt*(i/N-.5)*(1-e*.3));
-    let poly='0 0,100% 0';for(let i=N;i>=0;i--)poly+=`,${(i/N*100).toFixed(2)}% ${ys[i].toFixed(1)}px`;
-    hero.style.clipPath=`polygon(${poly})`;
-    fiber.style.display='block';fiber.style.top='0';fiber.setAttribute('viewBox',`0 0 ${W} ${Hh}`);fiber.style.height=Hh+'px';
-    let a='',b='';for(let i=0;i<=N;i++){const x=i/N*W;a+=`${i?'L':'M'}${x.toFixed(1)} ${(ys[i]-core[i]).toFixed(1)}`;}
-    for(let i=N;i>=0;i--){const x=i/N*W;a+=`L${x.toFixed(1)} ${ys[i].toFixed(1)}`;}
-    for(let i=0;i<=N;i++){const x=i/N*W;b+=`${i?'L':'M'}${x.toFixed(1)} ${(ys[i]-core[i]*.35).toFixed(1)}`;}
-    for(let i=N;i>=0;i--){const x=i/N*W;b+=`L${x.toFixed(1)} ${ys[i].toFixed(1)}`;}
-    fp.setAttribute('d',a+'Z');fs2.setAttribute('d',b+'Z');
-  }
-  strip.style.setProperty('--sp',RM.matches?1:(1-Math.pow(1-s,3)).toFixed(3));
-}
-
-/* ---------- BURST (ref: paper tear hole zoom) ---------- */
+/* burst hole (ref: paper rip hole zoom) */
 const burst=$('#burst'),over=$('#use-intro'),flaps=$('#flaps');
-const K=22,star=[];for(let i=0;i<K*2;i++){star.push((i%2?.58:1)*(0.82+rnd()*.36));}
-const rings=[{c:'#FF6B00',k:1.18,rot:.35},{c:'#2340D9',k:1.07,rot:-.25},{c:'#F4EEE2',k:1.0,rot:.12}];
-const ringEls=rings.map(rg=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill',rg.c);flaps.append(p);
-  rg.j=star.map(()=>0.9+rnd()*.25);return p;});
-function starPath(R,k,rot,j){let d='';for(let i=0;i<K*2;i++){const a=i/(K*2)*Math.PI*2+rot;const r=R*k*star[i]*(j?j[i]:1);d+=`${i?'L':'M'}${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}`;}return d+'Z';}
-function burstFrame(){
-  const r=burst.getBoundingClientRect(),span=r.height-innerHeight;
-  const p=RM.matches?1:clamp((-r.top)/span);const e=clamp((p-.1)/.75);
+const K=22,star=[];for(let i=0;i<K*2;i++)star.push((i%2?.58:1)*(0.82+rnd()*.36));
+const rings=[{c:'#FF6B00',k:1.18,rot:.35},{c:'#2340D9',k:1.07,rot:-.25},{c:'#F6F0E4',k:1.0,rot:.12}];
+const ringEls=rings.map(rg=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill',rg.c);flaps.append(p);rg.j=star.map(()=>0.9+rnd()*.25);return p;});
+function starPath(R,k,rot,j){let d='';for(let i=0;i<K*2;i++){const a=i/(K*2)*Math.PI*2+rot;const r=R*k*star[i]*j[i];d+=`${i?'L':'M'}${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}`;}return d+'Z';}
+function burstFrame(){const r=burst.getBoundingClientRect(),span=r.height-innerHeight;const p=RM.matches?1:clamp(-r.top/span);const e=clamp((p-.1)/.75);
   const R=Math.pow(e,2.1)*Math.hypot(innerWidth,innerHeight)*.95;
-  if(e>=1||RM.matches){over.style.clipPath='none';flaps.style.display='none';return;}
-  flaps.style.display='block';
+  if(e>=1||RM.matches){over.style.clipPath='none';flaps.style.display='none';return;}flaps.style.display='block';
   let poly='';for(let i=0;i<K*2;i++){const a=i/(K*2)*Math.PI*2+e*.12;const rr=R*star[i];poly+=`${i?',':''}calc(50% + ${(Math.cos(a)*rr).toFixed(1)}px) calc(50% + ${(Math.sin(a)*rr).toFixed(1)}px)`;}
-  over.style.clipPath=R<1?'circle(0)':`polygon(${poly})`;
-  ringEls.forEach((el,i)=>{const rg=rings[i];el.setAttribute('d',R<1?'':starPath(R,rg.k,e*rg.rot*3+.12*e,rg.j));});
-}
+  over.style.clipPath=R<1?'circle(0)':`polygon(${poly})`;ringEls.forEach((el,i)=>{const rg=rings[i];el.setAttribute('d',R<1?'':starPath(R,rg.k,e*rg.rot*3+.12*e,rg.j));});}
 
-/* ---------- pop-up book (ref: pop-up castle) ---------- */
-const stands=$$('.stand');
-function popFrame(){stands.forEach(s=>{const r=s.parentElement.getBoundingClientRect();
-  const p=RM.matches?1:clamp((innerHeight*.92-r.top)/(innerHeight*.55));const f=1-Math.pow(1-p,3);
-  const over=p<1?Math.sin(p*Math.PI)*8:0;s.style.setProperty('--fold',(-88*(1-f)+over).toFixed(1)+'deg');});}
+/* pop-up book headers (ref: pop-up castle) */
+const pops=$$('.popup');
+function popFrame(){pops.forEach(pp=>{const r=pp.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.95-r.top)/(innerHeight*.5));const f=1-Math.pow(1-p,3);
+  pp.style.setProperty('--fold',(-80*(1-f)+(p<1?Math.sin(p*Math.PI)*6:0)).toFixed(1)+'deg');pp.style.setProperty('--fold2',(-88*(1-clamp(f*1.25-.25))).toFixed(1)+'deg');});}
 
-/* ---------- level ladder ---------- */
-const levels=$$('#levels .lv'),ladder=$('#levels');
-function ladderFrame(){const r=ladder.getBoundingClientRect();const p=clamp((innerHeight*.8-r.top)/r.height);const on=Math.ceil(p*levels.length);levels.forEach((l,i)=>l.classList.toggle('on',i<on));}
+/* ladder + climbing hamster */
+const levels=$$('#levels .lv'),ladder=$('#levels'),climber=$('#climber'),lad=$('#ladder');
+function ladderFrame(){const r=ladder.getBoundingClientRect();const p=clamp((innerHeight*.8-r.top)/r.height);const on=Math.ceil(p*levels.length);
+  levels.forEach((l,i)=>l.classList.toggle('on',i<on));const t=levels[Math.max(0,on-1)];const L=lad.getBoundingClientRect(),T=t.getBoundingClientRect();
+  climber.style.left=(T.right-L.left-climber.offsetWidth*.6)+'px';climber.style.top=(T.top-L.top-climber.offsetHeight*.82)+'px';}
 
-/* ---------- master frame loop ---------- */
-let ticking=false;function frame(now){
-  tickRibbon(now);
-  rx=lerp(rx,tx,.08);ry=lerp(ry,ty,.08);if(!RM.matches)rig.style.transform=`rotateY(${(rx*16).toFixed(2)}deg) rotateX(${(-ry*12).toFixed(2)}deg)`;
-  ripFrame();burstFrame();popFrame();ladderFrame();
-  requestAnimationFrame(frame);
-}
-document.fonts.ready.then(()=>{layoutHeadline();requestAnimationFrame(frame);});
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{layoutHeadline();pts.length=0;},120);});
+/* road dotted path, drawn by scroll */
+const rd=$('#rd'),rdPath=$('#rdPath');
+function drawRoad(){const R=rd.getBoundingClientRect();const ps=$$('.pol',rd).map(p=>{const b=p.getBoundingClientRect();return[b.left-R.left+b.width/2,b.top-R.top+b.height/2];});
+  const g=$('.goal',rd).getBoundingClientRect();ps.push([R.width/2,g.top-R.top+30]);let d=`M${ps[0][0]} 0 L${ps[0][0]} ${ps[0][1]}`;
+  for(let i=1;i<ps.length;i++){const[a,b]=ps[i-1],[c,e]=ps[i];const mid=(b+e)/2;d+=` C${a} ${mid},${c} ${mid},${c} ${e}`;}
+  rd.querySelector('svg').setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);rdPath.setAttribute('d',d);}
+function roadFrame(){const r=rd.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.7-r.top)/r.height);rd.style.setProperty('--rdp',(100-p*100).toFixed(1)+'%');}
 
-/* ---------- reveal once + pen draw-on ---------- */
+/* conspiracy-board thread through the pushpins (ref: red-string board) */
+const net=$('#net'),thr=$('#threads');
+function drawThreads(){const N=net.getBoundingClientRect();const pins=$$('.power .pin',net).map(p=>{const b=p.getBoundingClientRect();return[b.left-N.left+b.width*.3,b.top-N.top+b.height*.4];});
+  if(pins.length<2){thr.innerHTML='';return;}thr.setAttribute('viewBox',`0 0 ${N.width} ${N.height}`);let d=`M${pins[0][0]} ${pins[0][1]}`;
+  for(let i=1;i<pins.length;i++){const[a,b]=pins[i-1],[c,e]=pins[i];d+=` Q${(a+c)/2} ${Math.max(b,e)+40} ${c} ${e}`;}thr.innerHTML=`<path d="${d}"/>`;}
+
+let started=false;function frame(now){tickRibbon(now);ripFrame();burstFrame();popFrame();ladderFrame();roadFrame();requestAnimationFrame(frame);}
+const layout=()=>{layoutHeadline();drawRoad();drawThreads();};
+document.fonts.ready.then(()=>{layout();if(!started){started=true;requestAnimationFrame(frame);}});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{layout();pts.length=0;},120);});
+$$('img').forEach(i=>i.complete||i.addEventListener('load',()=>{drawRoad();drawThreads();},{once:true}));
+
+/* reveal + pen draw-on */
 $$('.scribble.draw').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=RM.matches?0:L;p.style.transition='stroke-dashoffset .9s steps(9,end)';});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('is-in');
-  $$('.scribble.draw',t).forEach((p,i)=>{p.style.transitionDelay=(i*.18)+'s';p.style.strokeDashoffset=0;});io.unobserve(t);}),{rootMargin:'0px 0px -15% 0px'});
-$$('[data-io],.board,.when').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('is-in');$$('.scribble.draw',t).forEach((p,i)=>{p.style.transitionDelay=(i*.18)+'s';p.style.strokeDashoffset=0;});io.unobserve(t);}),{rootMargin:'0px 0px -15% 0px'});
+$$('[data-io],.meta').forEach(el=>io.observe(el));
 
-/* ---------- comparison slots: put a clip or picture path in data-video ---------- */
+/* comparison slots: put a clip or picture path in data-video */
 $$('.slot[data-video]').forEach(s=>{const src=s.dataset.video.trim();if(!src)return;
   const m=/\.(mp4|webm)$/i.test(src)?Object.assign(document.createElement('video'),{src,muted:true,loop:true,playsInline:true,autoplay:true,preload:'metadata'}):Object.assign(document.createElement('img'),{src,alt:'',loading:'lazy'});
   s.classList.add('has-media');s.replaceChildren(m);});
 
-/* ---------- draggable polaroids (ref: paper archive desk) ---------- */
-$$('.pol').forEach(el=>{let sx=0,sy=0,ox=0,oy=0,dx=0,dy=0,id=null;
-  el.addEventListener('pointerdown',e=>{if(e.button!==0)return;id=e.pointerId;el.setPointerCapture(id);sx=e.clientX;sy=e.clientY;ox=dx;oy=dy;el.classList.add('dragging');el.style.zIndex=5;el.style.transition='none';});
-  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;dx=ox+e.clientX-sx;dy=oy+e.clientY-sy;el.style.translate=`${dx}px ${dy}px`;el.style.rotate=`${clamp((e.movementX||0)*.6,-8,8)}deg`;});
-  const up=e=>{if(e.pointerId!==id)return;id=null;el.classList.remove('dragging');el.style.transition='rotate .4s steps(4)';el.style.rotate=`${(rnd()*6-3).toFixed(1)}deg`;};
-  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);});
+/* detail sheets */
+{let opener=null;$$('[data-sheet]').forEach(b=>{const d=document.getElementById(b.dataset.sheet);b.addEventListener('click',()=>{opener=b;d.showModal();$('.x',d).focus();});});
+ $$('dialog.sheet').forEach(d=>{$('.x',d).addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close();});d.addEventListener('close',()=>{if(opener){opener.focus({preventScroll:true});opener=null;}});});}
 
-/* ---------- routes ---------- */
+/* routes with slice-glitch tab swap */
 const ROUTES=[{"kind":"web","label":"ออกแบบเว็บ","title":"Ragnarok ฝั่งเทพเจ้า (UX/UI)","outcome":"เว็บที่วางหน้าจอและเส้นทางการใช้งาน พร้อมทดสอบบนหลายขนาดจอ","steps":"\n<li><strong>Idea</strong><p>คิดไอเดีย จัดลำดับ Must–Nice–Cut และกำหนด UI Style</p></li>\n<li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>\n<li><strong>Design Web</strong><p>วาง Layout, Theme, Design และ Flow</p></li>\n<li><strong>Build</strong><p>ทำ Animation, Interaction และ Responsive</p></li>\n<li><strong>Test &amp; Polish</strong><p>Deploy และทดสอบเว็บ</p></li>\n"},{"kind":"web","label":"สร้างเว็บแอป","title":"Ragnarok ฝั่งมนุษย์ (Project to the World)","outcome":"เว็บแอป MVP ที่มีระบบเข้าสู่ระบบและฐานข้อมูล พร้อมเดโมและพิตช์","steps":"\n<li><strong>Idea</strong><p>ตั้งโจทย์ เลือก UI Style แยก Good UI กับ AI Slop และวาง Flow ของเว็บแอป</p></li>\n<li><strong>Set up AI</strong><p>ติดตั้ง AI Agent และ Node.js เชื่อมต่อ MCP และติดตั้ง Skill</p></li>\n<li><strong>Pre-Dev</strong><p>เขียน Prompt กำหนด Scope และ MVP ใช้ Plan mode เตรียม Skill.md วาง Blocking Design และโครง Backend</p></li>\n<li><strong>Dev</strong><p>ใช้ Git และ GitHub ทำ Auth กับ Database, Deploy และ Pitch</p></li>\n<li><strong>Test &amp; Polish</strong><p>ประเมินข้อดีข้อเสีย ตรวจงานด้วย MCP และทดสอบ</p></li>\n"},{"kind":"web","label":"เล่าและนำเสนอผลงาน","title":"Website: Production Route","outcome":"เว็บนำเสนอผลิตภัณฑ์ที่เล่าแนวคิดและจุดเด่นของผลงาน","steps":"\n<li><strong>Pitching</strong><p>วิเคราะห์การพิตช์ เตรียม Intro, Gameplay และ Business แล้วนำเสนอ</p></li>\n<li><strong>Design Web</strong><p>กำหนด Layout, Theme และ Design</p></li>\n<li><strong>Story Telling</strong><p>เล่าเรื่องผลิตภัณฑ์ นำเสนอ เผยแพร่ และจัดข้อมูลติดต่อ</p></li>\n<li><strong>Polish Work</strong><p>ปรับ Animation, Interaction และ Responsive</p></li>\n"},{"kind":"game","label":"ทำเกม 3D","title":"3D Unity Beginner","outcome":"เดโมเกม 3D ที่รวมระบบหลัก แผนที่ แสง และเสียง","steps":"\n<li><strong>Setup</strong><p>ดาวน์โหลด Unity และ Antigravity แล้วตั้งค่า MCP Unity</p></li>\n<li><strong>Design</strong><p>วางไอเดีย Storyboard การพิตช์ และรายการระบบ</p></li>\n<li><strong>Working</strong><p>ทำระบบ MVP และขึ้นโครงแผนที่</p></li>\n<li><strong>Polish</strong><p>เก็บรายละเอียดแผนที่ จัดแสง และใส่เสียง</p></li>\n<li><strong>Demo &amp; Presentation</strong><p>รวมงาน Build เกม และนำเสนอ</p></li>\n"},{"kind":"game","label":"ทำเกม 2D","title":"Medieval 2D Unity","outcome":"เดโมเกม 2D จากระบบหลักไปถึงขั้นเผยแพร่บน itch.io","steps":"\n<li><strong>Rank E · Setup</strong><p>เตรียมเครื่องมือและตั้งค่า MCP Unity</p></li>\n<li><strong>Rank D · Idea</strong><p>รวบรวม Reference ทำ Storyboard และวางภาพสุดท้าย</p></li>\n<li><strong>Rank C · Prototype</strong><p>ทำระบบ MVP และเช็กความคืบหน้า</p></li>\n<li><strong>Rank B · Polish</strong><p>เก็บแสงและเสียง</p></li>\n<li><strong>Rank A · Demo</strong><p>รวมงานและนำเสนอ</p></li>\n<li><strong>Rank S · Publish</strong><p>Build เกม ตั้งค่า itch.io และเผยแพร่</p></li>\n"},{"kind":"game","label":"ทำต้นแบบใน Roblox","title":"Roblox Class","outcome":"ต้นแบบ Roblox ที่ผ่านการทดสอบและนำเสนอได้","steps":"\n<li><strong>Setup</strong><p>ทำความรู้จัก Agent และเตรียม MCP Server</p></li>\n<li><strong>Concept</strong><p>หาเกมอ้างอิง คิดไอเดีย ทำ Storyboard และนำเสนอคอนเซปต์</p></li>\n<li><strong>Prototype</strong><p>ทำต้นแบบ ทดสอบ เผยแพร่ และนำเสนอ</p></li>\n"},{"kind":"game","label":"ออกแบบระบบและประสบการณ์เล่น","title":"Game Design","outcome":"ต้นแบบที่ใช้ทดสอบกลไกหลักและวงจรการเล่น","steps":"\n<li><strong>Game Design</strong><p>หาแรงบันดาลใจ ตั้งไอเดียและเป้าหมาย แล้วนำเสนอ</p></li>\n<li><strong>Prototype</strong><p>ออกแบบ Core Mechanic และ Game Loop แล้ว Playtest</p></li>\n<li><strong>Polish &amp; Publish</strong><p>เก็บ Level Design, UI และ Game Feel ก่อน Showcase หรือ Publish</p></li>\n"}];
 const TABS=[['all','ทั้งหมด'],['web','สายเว็บ'],['game','สายเกม']];
-{const tabs=$('#tabs'),panel=$('#panel');
- tabs.innerHTML=TABS.map(([k,n],i)=>`<button type="button" role="tab" id="t${i}" aria-controls="panel">${n}</button>`).join('');
- const bs=$$('button',tabs);
- const show=i=>{const [kind,name]=TABS[i];bs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;});panel.setAttribute('aria-labelledby','t'+i);
-  const list=ROUTES.filter(r=>kind==='all'||r.kind===kind);
-  panel.innerHTML=`<h3>${name}<small>${list.length} Routes</small></h3><div class="cards">`+list.map(r=>`<details class="route ${r.kind}"><summary><span class="k">${r.kind==='web'?'เว็บ':'เกม'}</span><strong>${r.title}</strong><span class="o">${r.outcome}</span><i aria-hidden="true">+</i></summary><ol>${r.steps}</ol></details>`).join('')+'</div>';};
+{const tabs=$('#tabs'),panel=$('#panel');tabs.innerHTML=TABS.map(([k,n],i)=>`<button type="button" role="tab" id="t${i}" aria-controls="panel">${n}</button>`).join('');
+ const bs=$$('button',tabs);let first=true;
+ const render=i=>{const [kind,name]=TABS[i];const list=ROUTES.filter(r=>kind==='all'||r.kind===kind);
+   panel.innerHTML=`<div class="slices" aria-hidden="true">${'<i></i>'.repeat(7)}</div><img class="stk" src="img/h/${kind==='game'?'st-gamer2':kind==='web'?'st-cheer':'st-logo'}.webp" alt="" aria-hidden="true" style="--r:6deg;rotate:6deg"><h3>${name}<small>${list.length} Routes</small></h3><div class="cards">`+list.map(r=>`<details class="route ${r.kind}"><summary><span class="k">${r.kind==='web'?'เว็บ':'เกม'}</span><strong>${r.title}</strong><span class="o">${r.outcome}</span><i aria-hidden="true">+</i></summary><ol>${r.steps}</ol></details>`).join('')+'</div>';};
+ const show=i=>{bs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;});panel.setAttribute('aria-labelledby','t'+i);
+   if(first||RM.matches){render(i);first=false;return;}const sl=$('.slices',panel);sl.classList.add('go');setTimeout(()=>{render(i);const s2=$('.slices',panel);s2.classList.add('go');s2.querySelectorAll('i').forEach(x=>x.style.animationDelay='-.25s');},250);};
  tabs.addEventListener('click',e=>{const i=bs.indexOf(e.target.closest('button'));if(i>=0)show(i);});
- tabs.addEventListener('keydown',e=>{const c=bs.indexOf(e.target);const n={ArrowLeft:(c+2)%3,ArrowRight:(c+1)%3,Home:0,End:2}[e.key];if(n===undefined)return;e.preventDefault();show(n);bs[n].focus();});
- show(0);}
+ tabs.addEventListener('keydown',e=>{const c=bs.indexOf(e.target);const n={ArrowLeft:(c+2)%3,ArrowRight:(c+1)%3,Home:0,End:2}[e.key];if(n===undefined)return;e.preventDefault();show(n);bs[n].focus();});show(0);}
 
-/* ---------- faq ---------- */
-const FAQ=[
- ['AI KICKSTARTER 3 จัดวันไหน?','วันที่ 11–13 ธันวาคม 2569 ตารางเวลาละเอียดจะประกาศอีกครั้ง'],
+/* faq */
+const FAQ=[['AI KICKSTARTER 3 จัดวันไหน?','วันที่ 11–13 ธันวาคม 2569 ตารางเวลาละเอียดจะประกาศอีกครั้ง'],
  ['มีสายอะไรให้เลือกบ้าง?','สายเว็บมี UX/UI, Web App และ Website Production ส่วนสายเกมมี Unity 3D, Unity 2D, Roblox และ Game Design รวม 7 Routes'],
  ['ไม่เคยเขียนโค้ดมาก่อน เรียนได้ไหม?','ได้ ทุก Route เริ่มจากติดตั้งเครื่องมือและตั้งค่า AI ก่อน แล้วค่อยลงมือทำผลงาน'],
  ['อยากเริ่มจากเกม 3D ดู Route ไหน?','3D Unity Beginner มีขั้นตอนตั้งแต่เตรียมเครื่องมือจนถึง Build เกมและนำเสนอ'],
  ['อยากทำเว็บแอปที่มีฐานข้อมูล ดู Route ไหน?','Ragnarok ฝั่งมนุษย์ (Project to the World) มีหัวข้อ Auth, Database และ Deploy'],
- ['ผลงานท็อปได้อะไร?','ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub'],
- ['ค่าสมัครเท่าไหร่ สมัครที่ไหน?','สอบถามค่าสมัครและรอบเรียนกับทีมงานทาง LINE ได้เลย']
-];
+ ['ผลงานท็อปได้อะไร?','ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub'],['ค่าสมัครเท่าไหร่ สมัครที่ไหน?','สอบถามค่าสมัครและรอบเรียนกับทีมงานทาง LINE ได้เลย']];
 $('#faqList').innerHTML=FAQ.map(([q,a],i)=>`<div class="fq"><h3><button aria-expanded="false" aria-controls="fa${i}" id="fq${i}"><span>${q}</span><i aria-hidden="true">+</i></button></h3><div class="a" id="fa${i}" role="region" aria-labelledby="fq${i}" hidden>${a}</div></div>`).join('');
 $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);document.getElementById(b.getAttribute('aria-controls')).hidden=o;});
 
-/* ---------- marionette button (ref: hand pulling "let's collaborate") ---------- */
-{const pup=$('#puppet'),home=$('#home'),btn=$('#marion'),hand=$('#handImg'),sp=$$('#strings path');
- const TIPS=[.114,.361,.56];let cur=null,inside=false,b={x:0,y:0},v={x:0,y:0},hp={x:0,y:-160},hv=0,grab=0,t0=performance.now();
+/* marionette hand pulls the sign-up button (ref: let's collaborate) */
+{const pup=$('#puppet'),home=$('#home'),btn=$('#marion'),hand=$('#handImg'),sp=$$('.strings path',pup);
+ const TIPS=[.114,.361,.56];let cur=null,inside=false,b={x:0,y:0},v={x:0,y:0},hp={x:0,y:-160},grab=0,t0=performance.now();
  pup.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const P=pup.getBoundingClientRect();cur={x:e.clientX-P.left,y:e.clientY-P.top};inside=true;});
- pup.addEventListener('pointerleave',()=>{inside=false;});
- if(!FINE.matches)pup.classList.add('idle');
- function step(now){
-  const P=pup.getBoundingClientRect(),Hm=home.getBoundingClientRect();const hx=Hm.left-P.left,hy=Hm.top-P.top;
-  const hw=hand.offsetWidth,hh=hand.offsetHeight;
-  let aim;
-  if(inside&&cur&&FINE.matches&&!RM.matches){grab=lerp(grab,1,.15);aim={x:cur.x,y:cur.y};}
-  else{grab=lerp(grab,FINE.matches?0:1,.08);const t=(now-t0)/1000;aim={x:hx+Math.sin(t*1.3)*22,y:hy-150+Math.sin(t*2.1)*10};}
-  hp.x=lerp(hp.x,aim.x,.25);hp.y=lerp(hp.y,aim.y,.25);
-  // button wants to hang ~140px under the hand, but stays tied to home
-  const want={x:clamp(hp.x-hx,-160,160)*grab,y:clamp(hp.y+140-hy,-120,90)*grab};
+ pup.addEventListener('pointerleave',()=>{inside=false;});if(!FINE.matches)pup.classList.add('idle');
+ function step(now){const P=pup.getBoundingClientRect(),Hm=home.getBoundingClientRect();const hx=Hm.left-P.left,hy=Hm.top-P.top;const hw=hand.offsetWidth,hh=hand.offsetHeight;let aim;
+  if(inside&&cur&&FINE.matches&&!RM.matches){grab=lerp(grab,1,.15);aim={x:cur.x,y:cur.y};}else{grab=lerp(grab,FINE.matches?0:1,.08);const t=(now-t0)/1000;aim={x:hx+Math.sin(t*1.3)*22,y:hy-150+Math.sin(t*2.1)*10};}
+  hp.x=lerp(hp.x,aim.x,.25);hp.y=lerp(hp.y,aim.y,.25);const want={x:clamp(hp.x-hx,-160,160)*grab,y:clamp(hp.y+140-hy,-120,90)*grab};
   if(RM.matches){b.x=b.y=0;}else{v.x=(v.x+(want.x-b.x)*.09)*.82;v.y=(v.y+(want.y-b.y)*.09)*.82;b.x+=v.x;b.y+=v.y;}
-  const rot=clamp(-v.x*1.4+(hp.x-hx-b.x)*.03,-14,14);
-  btn.style.transform=`translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
-  const hl=hp.x-hw*.36,ht=hp.y-hh;
-  hand.style.opacity=grab.toFixed(3);hand.style.transform=`translate(${hl.toFixed(1)}px,${ht.toFixed(1)}px) rotate(${clamp(v.x*.6,-10,10).toFixed(2)}deg) scale(${(.85+grab*.15).toFixed(3)})`;
-  const bw=btn.offsetWidth,bh=btn.offsetHeight,cx=hx+b.x,cy=hy+b.y;
-  const ang=rot*Math.PI/180,att=[-.32,0,.32].map(f=>{const ax=f*bw,ay=-bh/2+4;return{x:cx+ax*Math.cos(ang)-ay*Math.sin(ang),y:cy+ax*Math.sin(ang)+ay*Math.cos(ang)};});
+  const rot=clamp(-v.x*1.4+(hp.x-hx-b.x)*.03,-14,14);btn.style.transform=`translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
+  const hl=hp.x-hw*.36,ht=hp.y-hh;hand.style.opacity=grab.toFixed(3);hand.style.transform=`translate(${hl.toFixed(1)}px,${ht.toFixed(1)}px) rotate(${clamp(v.x*.6,-10,10).toFixed(2)}deg) scale(${(.85+grab*.15).toFixed(3)})`;
+  const bw=btn.offsetWidth,bh=btn.offsetHeight,cx=hx+b.x,cy=hy+b.y,ang=rot*Math.PI/180;
+  const att=[-.32,0,.32].map(f=>{const ax=f*bw,ay=-bh/2+8;return{x:cx+ax*Math.cos(ang)-ay*Math.sin(ang),y:cy+ax*Math.sin(ang)+ay*Math.cos(ang)};});
   sp.forEach((p,i)=>{const fx=hl+TIPS[i]*hw,fy=ht+hh-4,a=att[i];const dist=Math.hypot(a.x-fx,a.y-fy);const sag=Math.max(0,170-dist)*.35;
     p.setAttribute('d',grab<.05?'':`M${fx.toFixed(1)} ${fy.toFixed(1)} Q${((fx+a.x)/2).toFixed(1)} ${((fy+a.y)/2+sag).toFixed(1)} ${a.x.toFixed(1)} ${a.y.toFixed(1)}`);p.style.opacity=grab;});
-  requestAnimationFrame(step);}
- requestAnimationFrame(step);}
+  requestAnimationFrame(step);}requestAnimationFrame(step);}
 
-/* ---------- sticky apply bar ---------- */
+/* sticky apply bar */
 new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting&&e.boundingClientRect.top<0),{threshold:0}).observe($('#top'));
 new IntersectionObserver(([e])=>document.body.classList.toggle('reg-in',e.isIntersecting),{threshold:.2}).observe($('#register'));
 }
