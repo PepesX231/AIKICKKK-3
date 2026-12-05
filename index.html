@@ -173,7 +173,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   .hside.gt{right:4vw;top:auto;bottom:calc(100lvh - 100svh + 10px);width:min(21vw,100px)}
   .hside .hlab{font-size:16px}.hside.web .hlab{bottom:4%}.hside.game .hlab{bottom:0}}
 @media (max-width:860px){.hside.wp,.hside.gc{display:none}}
-@media (max-width:860px){.hero-copy{margin-top:0;min-height:calc(100svh - 150px);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}.hero-copy>*{flex:none}.hero-copy .hl-box{width:100%}.hero-copy .hook,.hero-copy .meta,.hero-copy .pbtn{margin-top:0}}
+@media (max-width:860px){.hero{align-content:start;padding-top:max(76px,9svh)}.hero-copy{margin-top:0;min-height:calc(100svh - 76px - 9svh - 40px);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}.hero-copy>*{flex:none}.hero-copy .hl-box{width:100%}.hero-copy .hook,.hero-copy .meta,.hero-copy .pbtn{margin-top:0}}
 @media (max-width:860px){.hside.wu,.hside.gt{display:none}}
 @media (max-width:860px) and (max-height:740px){.hside.wu,.hside.gt{display:none}.hside.wp{width:min(40vw,170px)}.hside.gc{width:min(42vw,180px)}}
 /* the hero tears in two along a ragged line with white paper fibres (ref: torn poster reveal) */
@@ -712,7 +712,7 @@ let BX={l:0,t:0,w:1,h:1};function tickRibbon(now){if(!auto&&now-lastMove>2600)au
   if(idle&&pts.length>1)pts.splice(0,Math.max(1,Math.ceil(pts.length*.06)));const d=ribPath();rib.setAttribute('d',d);fib.setAttribute('d',d);mp.setAttribute('d',d);}
 
 /* rip the hero away: the page is masked by a real torn edge, white fibres on top (ref: Niccolò Miranda) */
-const rip=$('#top'),strip=$('#vsStrip'),stage=$('.stage',rip),under=$('.under',rip);let tearO=[0,0],lastRip=-1,torn=false,heroB=null,fibT=null,fibB=null,shT=null,shB=null;
+const rip=$('#top'),strip=$('#vsStrip'),stage=$('.stage',rip),under=$('.under',rip);let lastRip=-1,torn=false,heroB=null,fibT=null,fibB=null,shT=null,shB=null;
 /* the bottom half of the torn page is a copy of the hero; each half is clipped along the same ragged line and gets a band of white fibres */
 const noID=el=>{el.removeAttribute('id');$$('[id]',el).forEach(x=>x.removeAttribute('id'));return el;};
 function fibSvg(W,H,band,top){const f=mk('svg',{class:'tearfib',viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none','aria-hidden':'true'});
@@ -721,28 +721,24 @@ function fibSvg(W,H,band,top){const f=mk('svg',{class:'tearfib',viewBox:`0 0 ${W
 function layoutTear(){if(RM.matches)return;fibT&&fibT.remove();heroB&&heroB.remove();
   const H=hero.getBoundingClientRect(),W=H.width,Ht=H.height,hk=$('.hook',hero).getBoundingClientRect(),hb=box.getBoundingClientRect();
   const y0=Math.min(hk.top-H.top-Math.max(24,(hk.top-hb.bottom)*.55),Ht*.8);let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
-  const n=Math.max(80,Math.round(W/5)),line=[];let wy=0,wv=0;for(let i=0;i<=n;i++){const x=W*i/n;wv=(wv+(r()-.5)*1.5)*.9;wy+=wv;if(wy<-18){wy=-18;wv=Math.abs(wv)*.5;}if(wy>5){wy=5;wv=-Math.abs(wv)*.5;}line.push([x,y0+wy+(r()-.5)*2.6-(i/n)*Math.min(22,Ht*.024)]);}
-  tearO=[W,line[n][1]];
+  const n=Math.max(40,Math.round(W/11)),line=[];let tongue=0;for(let i=0;i<=n;i++){const x=W*i/n,t=r(),u=r();if(tongue<=0&&t<.07)tongue=3+Math.floor(u*5);const tg=tongue>0?-Math.sin(Math.PI*tongue/6)*(8+u*10):0;tongue--;line.push([x,y0+Math.sin(i*.19+1)*7+Math.sin(i*.61)*3.5+(r()-.5)*7+tg-(i/n)*Math.min(26,Ht*.028)]);}
   const L=line.map(q=>`${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`);
   hero.style.setProperty('--clipT',`polygon(-200px -3000px,${W+200}px -3000px,${W+200}px ${line[n][1].toFixed(1)}px,${L.slice().reverse().join(',')},-200px ${line[0][1].toFixed(1)}px)`);
   const clipB=`polygon(-200px ${line[0][1].toFixed(1)}px,${L.join(',')},${W+200}px ${line[n][1].toFixed(1)}px,${W+200}px ${Ht+3000}px,-200px ${Ht+3000}px)`;
-  let bw=12,bv=0;const bws=line.map(()=>{bv=(bv+(r()-.5)*2.2)*.86;bw=Math.max(5,Math.min(26,bw+bv));return bw+(r()-.5)*3;});
-  const bandT='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.map((q,i)=>`${q[0].toFixed(1)} ${(q[1]-bws[i]).toFixed(1)}`).reverse().join(' L')+'Z';
-  const bandB='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.slice().reverse().map(q=>`${q[0].toFixed(1)} ${(q[1]+1.6+r()*1.6).toFixed(1)}`).join(' L')+'Z';
+  const bandT='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.slice().reverse().map(q=>`${q[0].toFixed(1)} ${(q[1]-8-r()*20).toFixed(1)}`).join(' L')+'Z';
+  const bandB='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.slice().reverse().map(q=>`${q[0].toFixed(1)} ${(q[1]+5+r()*10).toFixed(1)}`).join(' L')+'Z';
   heroB=noID(hero.cloneNode(true));heroB.classList.add('heroB');heroB.removeAttribute('aria-labelledby');heroB.setAttribute('aria-hidden','true');heroB.style.cssText=`--clipB:${clipB}`;
   $$('.sr',heroB).forEach(x=>x.remove());{const d=$('.hl-svg defs',heroB);d&&d.remove();}$$('a',heroB).forEach(a=>a.tabIndex=-1);$$('.scribble',heroB).forEach(q=>{q.style.strokeDashoffset=0;});
-  fibT=fibSvg(W,Ht,bandT,true);fibB=mk('svg',{class:'tearfib',viewBox:`0 0 ${W} ${Ht}`,preserveAspectRatio:'none','aria-hidden':'true'});fibB.append(mk('path',{d:bandB,fill:'#5b4a35',opacity:'.55'}));hero.append(fibT);heroB.append(fibB);hero.after(heroB);
+  fibT=fibSvg(W,Ht,bandT,true);fibB=fibSvg(W,Ht,bandB,false);hero.append(fibT);heroB.append(fibB);hero.after(heroB);
   shT&&shT.remove();shB&&shB.remove();const ptsT=line.map(q=>`${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
   shT=mk('svg',{class:'tearsh',viewBox:`0 0 ${W} ${Ht}`,'aria-hidden':'true'});shT.append(mk('polygon',{points:`-60,-400 ${W+60},-400 ${W+60},${line[n][1]} ${line.slice().reverse().map(q=>`${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ')} -60,${line[0][1]}`,fill:'#000',opacity:'.6',transform:'translate(0 14)',style:'filter:blur(12px)'}));
   shB=mk('svg',{class:'tearsh',viewBox:`0 0 ${W} ${Ht}`,'aria-hidden':'true'});shB.append(mk('polygon',{points:`-60,${line[0][1]} ${ptsT} ${W+60},${line[n][1]} ${W+60},${Ht+400} -60,${Ht+400}`,fill:'#000',opacity:'.45',transform:'translate(0 -6)',style:'filter:blur(10px)'}));
-  const og=`${tearO[0].toFixed(0)}px ${tearO[1].toFixed(0)}px`;[hero,heroB,shT,shB].forEach(el=>el.style.transformOrigin=og);
   under.after(shT,shB);torn=false;hero.style.clipPath='';lastRip=-1;}
 function setTorn(on){if(on===torn||!heroB)return;torn=on;if(on){const c=$$('.hl-svg>path',heroB),d=rib.getAttribute('d')||'';c.forEach(x=>x.setAttribute('d',d));const m=$('.hl-svg mask path',heroB);m&&m.setAttribute('d',d);}hero.style.clipPath=on?'var(--clipT)':'';}
 function ripFrame(){const span=Y.ripH-innerHeight;const p=RM.matches?0:clamp((scrollY-Y.rip)/span);if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
   const e=clamp((p-.12)/.5),s=clamp((p-.2)/.4);const ee=e*e*(3-2*e);setTorn(e>0);
   if(e<=0){hero.style.transform='none';if(heroB)heroB.style.transform='none';if(shT){shT.style.transform=shB.style.transform='none';}}
-  else{const w=clamp(e/.38),ww=w*w*(3-2*w),q=clamp((e-.3)/.7),qq=q*q*(3-2*q),open=Math.min(10,Math.atan2(innerHeight*.16,innerWidth)*57.3);
-    const tT=`translate3d(${(-qq*18).toFixed(1)}px,${(-qq*innerHeight*.92).toFixed(1)}px,0) rotate(${(ww*open*(1-qq*.55)).toFixed(2)}deg)`,tB=`translate3d(${(qq*12).toFixed(1)}px,${(qq*innerHeight*1.05).toFixed(1)}px,0) rotate(${(-ww*open*.35*(1-qq*.4)).toFixed(2)}deg)`;
+  else{const d=ee*innerHeight*.78,tT=`translate3d(${(-ee*14).toFixed(1)}px,${(-d-ee*30).toFixed(1)}px,0) rotate(${(-ee*4.2).toFixed(2)}deg)`,tB=`translate3d(${(ee*10).toFixed(1)}px,${(d+ee*innerHeight*.3).toFixed(1)}px,0) rotate(${(ee*3).toFixed(2)}deg)`;
     hero.style.transform=tT;if(heroB)heroB.style.transform=tB;if(shT){shT.style.transform=tT;shB.style.transform=tB;}}
   const fo=clamp(e*25).toFixed(2);if(fibT&&fibT._o!==fo){fibT.style.opacity=fibB.style.opacity=fibT._o=fo;}
   const sp=RM.matches?1:(1-Math.pow(1-s,3)).toFixed(3);under.style.setProperty('--sp',sp);}
