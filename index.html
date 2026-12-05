@@ -740,7 +740,7 @@ $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if
 
 /* marionette: the hand always holds the button on strings; on hover the button leans toward the cursor so it is easier to press (ref: let's collaborate) */
 {const pup=$('#puppet'),home=$('#home'),btn=$('#marion'),hand=$('#handImg'),sp=$$('.strings path',pup);
- const TIPS=[.117,.363,.559];let cur=null,b={x:0,y:0},v={x:0,y:0},hp=null,t0=performance.now(),near=0;
+ const TIPS=[[64/545,382/413],[198/545,400/413],[303/545,388/413]];let cur=null,b={x:0,y:0},v={x:0,y:0},hp=null,t0=performance.now(),near=0;
  pup.addEventListener('pointermove',e=>{const P=pup.getBoundingClientRect();cur={x:e.clientX-P.left,y:e.clientY-P.top};});
  pup.addEventListener('pointerleave',()=>{cur=null;});
  function step(now){const P=pup.getBoundingClientRect(),Hm=home.getBoundingClientRect();const hx=Hm.left-P.left,hy=Hm.top-P.top;const hw=hand.offsetWidth,hh=hand.offsetHeight;const t=(now-t0)/1000;
@@ -749,10 +749,11 @@ $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if
   if(RM.matches){b.x=b.y=0;}else{v.x=(v.x+(want.x-b.x)*.12)*.8;v.y=(v.y+(want.y-b.y)*.12)*.8;b.x+=v.x;b.y+=v.y;}
   const rot=clamp(v.x*1.2+b.x*.05,-8,8);btn.style.transform=`translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
   const aim={x:hx+b.x*1.1+Math.sin(t*1.3)*10,y:hy+b.y-clamp(125-near*15,100,130)+Math.sin(t*2.1)*6};hp=hp?{x:lerp(hp.x,aim.x,.2),y:lerp(hp.y,aim.y,.2)}:aim;
-  const hl=hp.x-hw*.36,ht=hp.y-hh;hand.style.transform=`translate(${hl.toFixed(1)}px,${ht.toFixed(1)}px) rotate(${clamp(v.x*.8,-8,8).toFixed(2)}deg)`;
+  const hl=hp.x-hw*.36,ht=hp.y-hh,hr=clamp(v.x*.8,-8,8);hand.style.transform=`translate(${hl.toFixed(1)}px,${ht.toFixed(1)}px) rotate(${hr.toFixed(2)}deg)`;
+  const ox=hl+hw/2,oy=ht+hh,ca=Math.cos(hr*Math.PI/180),sa=Math.sin(hr*Math.PI/180);
   const bw=btn.offsetWidth,bh=btn.offsetHeight,cx=hx+b.x,cy=hy+b.y,ang=rot*Math.PI/180;
   const att=[-.3,0,.3].map(f=>{const ax=f*bw,ay=-bh/2+10;return{x:cx+ax*Math.cos(ang)-ay*Math.sin(ang),y:cy+ax*Math.sin(ang)+ay*Math.cos(ang)};});
-  sp.forEach((p,i)=>{const fx=hl+TIPS[i]*hw,fy=ht+hh-6,a=att[i];const dist=Math.hypot(a.x-fx,a.y-fy);const sag=Math.max(0,150-dist)*.3;
+  sp.forEach((p,i)=>{const lx=hl+TIPS[i][0]*hw-ox,ly=ht+TIPS[i][1]*hh-oy,fx=ox+lx*ca-ly*sa,fy=oy+lx*sa+ly*ca,a=att[i];const dist=Math.hypot(a.x-fx,a.y-fy);const sag=Math.max(0,150-dist)*.3;
     p.setAttribute('d',`M${fx.toFixed(1)} ${fy.toFixed(1)} Q${((fx+a.x)/2).toFixed(1)} ${((fy+a.y)/2+sag).toFixed(1)} ${a.x.toFixed(1)} ${a.y.toFixed(1)}`);});
   requestAnimationFrame(step);}requestAnimationFrame(step);}
 
