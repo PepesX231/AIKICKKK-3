@@ -281,14 +281,13 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 </style>
 <section class="dark" id="vs" aria-label="เปรียบเทียบผลงาน ไม่ใช้ AI กับใช้ AI">
   <div class="wrap">
-    <div class="fold" id="fold">
-      <div class="fold-papers">
-        <figure class="frame one" id="foldPaper">
-          <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
-          <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
-        </figure>
-      </div>
-      <img class="fst pc" src="img/h/st-pc.webp" alt="" width="420" height="416">
+    <div class="fold tvset" id="fold">
+      <figure class="tv">
+        <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
+        <img class="tvimg" src="img/h/tv.webp" alt="" width="542" height="349">
+        <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
+        <img class="tvhand" src="img/h/hand-lift.webp" alt="" width="316" height="410">
+      </figure>
     </div>
     <div class="vs-after"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
   </div>
@@ -298,22 +297,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <style>
 #level{padding:clamp(100px,13vw,170px) 0}
 .ladder{position:relative;max-width:920px;margin:clamp(40px,6vw,70px) auto 0}
-/* a halftone hand balances one shape per level (ref: balancing-hand intro) */
-@media (min-width:900px){.ladder{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:clamp(20px,3vw,48px)}}
-.bal{--hw:118px;position:relative;height:clamp(420px,62vh,560px);pointer-events:none}
-@media (min-width:900px){.bal{position:sticky;top:18vh;align-self:start}}
-@media (max-width:899px){.bal{--hw:96px;height:450px;margin:24px auto 0;width:240px}}
-.bal .hand{position:absolute;bottom:0;left:calc(50% - var(--hw) * .448);width:var(--hw);height:auto;filter:drop-shadow(3px 6px 0 #0006)}
-.bal .bstk{position:absolute;left:50%;bottom:calc(var(--hw) * 2.4 - 3px);width:0;height:0;transform-origin:0 0}
-.bal .bstk.done{animation:balance 3.2s ease-in-out infinite}
-@keyframes balance{0%,100%{rotate:-2.5deg}50%{rotate:2.5deg}}
-.bal i{position:absolute;display:block;background:var(--c) url(img/c/paper.webp) center/220px;background-blend-mode:multiply;filter:drop-shadow(2px 4px 0 #0005);opacity:0;translate:0 -160px;transition:opacity .15s steps(2),translate .5s steps(6,end)}
-.bal i.on{opacity:1;translate:0 0}
-.bal .s1{--c:var(--orange);width:54px;height:54px;border-radius:50%;left:-27px;bottom:0}
-.bal .s2{--c:#EFE6D2;width:190px;height:14px;left:-95px;bottom:52px;rotate:-4deg}
-.bal .s3{--c:var(--blue);width:52px;height:46px;left:-30px;bottom:64px;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.bal .s4{--c:#EFE6D2;width:44px;height:44px;left:-24px;bottom:106px;rotate:9deg}
-.bal .s5{width:56px;height:56px;left:-26px;bottom:146px;border-radius:50%;background:none;border:13px solid var(--orange);border-top-color:transparent;rotate:200deg}
 .levels{display:grid;gap:12px;list-style:none;padding:0}
 .lv{position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.4vw,30px);align-items:center;width:calc(100% - 4 * clamp(0px,5vw,60px));margin-left:calc(var(--i) * clamp(0px,5vw,60px));padding:clamp(16px,1.8vw,24px) clamp(22px,2.6vw,36px);background:url(img/h/strip-black.webp) center/100% 100%;color:#8f877e;transition:color .3s steps(3),rotate .35s steps(4,end),translate .35s steps(4,end)}
 .lv .n{font:400 clamp(26px,3.2vw,44px)/1 var(--disp);white-space:nowrap}
@@ -339,7 +322,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   <div class="wrap c">
     <h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
     <p class="lead" data-type>สิ่งที่ทำให้แตกต่างจากคนใช้ AI ปกติ คือ Level การใช้ AI</p>
-    <div class="ladder" id="ladder" style="text-align:left">
+    <div class="ladder" id="ladder" style="text-align:left"><div class="lad-pin">
       <ol class="levels" id="levels">
         <li class="lv" style="--i:0"><span class="n">Lv.1</span><div><b>ถาม–ตอบ</b><span>ใช้ AI แทนการค้นหา ถามทีละเรื่อง</span></div></li>
         <li class="lv" style="--i:1"><span class="n">Lv.2</span><div><b>สั่งงานเป็น</b><span>บอกบริบท เป้าหมาย และตัวอย่าง ได้งานตรงใจตั้งแต่รอบแรก</span></div></li>
@@ -349,7 +332,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <li class="lv peak" style="--i:4"><span class="n">Lv.5</span><div><b>ปล่อยผลงานจริง</b><span>ตรวจ แก้ และเผยแพร่ ให้คนอื่นเล่นหรือใช้งานได้</span></div></li>
         <li class="mk fin"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>ค่ายนี้พาไปถึง Lv.5</span></li>
       </ol>
-      <div class="bal" id="bal" aria-hidden="true"><div class="bstk" id="stk"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div><img class="hand" src="img/h/hand-up.webp" alt="" width="300" height="722" loading="lazy"></div>
+      <img class="climb" id="climb" src="img/h/climb.webp" alt="" width="262" height="488" aria-hidden="true">
+    </div>
     </div>
   </div>
 </section>
@@ -394,8 +378,8 @@ th.w .rider{right:2%}th.g .rider{left:2%}
     <h2 class="h2" id="tracks-title">สายไหนเหมาะกับเรา?</h2>
     <table class="tt" aria-labelledby="tracks-title">
       <thead><tr>
-        <th class="w" id="tw" scope="col"><div class="popup"><img class="base" src="img/h/wx-layers.webp" alt="ภาพร่างออกแบบหน้าเว็บ แยกเป็นชั้น พร้อมหน้าจอมือถือ" width="600" height="610" loading="lazy"></div><h3>สายเว็บ</h3></th>
-        <th class="g" id="tg" scope="col"><div class="popup"><img class="base" src="img/h/gx-level.webp" alt="ภาพร่างออกแบบด่านเกม มุมมองสามมิติ พร้อมแผนผังด่าน" width="600" height="824" loading="lazy"></div><h3>สายเกม</h3></th>
+        <th class="w" id="tw" scope="col"><div class="popup hw"><img class="hold mag" src="img/h/hand-mag.webp" alt="" width="700" height="510" loading="lazy"><img class="base" src="img/h/wx-layers.webp" alt="ภาพร่างออกแบบหน้าเว็บ แยกเป็นชั้น พร้อมหน้าจอมือถือ" width="600" height="610" loading="lazy"></div><h3>สายเว็บ</h3></th>
+        <th class="g" id="tg" scope="col"><div class="popup hg"><img class="hold tray" src="img/h/hand-tray.webp" alt="" width="700" height="417" loading="lazy"><img class="base" src="img/h/gx-level.webp" alt="ภาพร่างออกแบบด่านเกม มุมมองสามมิติ พร้อมแผนผังด่าน" width="600" height="824" loading="lazy"></div><h3>สายเกม</h3></th>
       </tr></thead>
       <tbody>
         <tr class="hd" data-io><th colspan="2" id="h1"><span>เหมาะกับใคร<small>ดูว่าเราเป็นคนแบบไหน</small></span><svg class="arw l" viewBox="0 0 100 70" aria-hidden="true"><path class="scribble draw" d="M98 6 C 60 4, 22 14, 14 62 M3 48 L14 64 L27 50"/></svg><svg class="arw r" viewBox="0 0 100 70" aria-hidden="true"><path class="scribble draw" d="M98 6 C 60 4, 22 14, 14 62 M3 48 L14 64 L27 50"/></svg></th></tr>
@@ -416,7 +400,7 @@ th.w .rider{right:2%}th.g .rider{left:2%}
 #incamp{padding:clamp(100px,13vw,170px) 0 clamp(90px,12vw,150px);overflow-x:clip}
 .rd{position:relative;max-width:1000px;margin:clamp(40px,6vw,70px) auto 0}
 .rd-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4}
-.rd-line .pin{opacity:0;transform-box:fill-box;transform-origin:62% 22%;transform:scale(1.8);transition:opacity .15s steps(2),transform .35s steps(4,end);filter:drop-shadow(3px 5px 2px #0006)}.rd-line .pin.on{opacity:1;transform:none}
+.rd-line .pin{opacity:0;transform-box:fill-box;transform-origin:50% 50%;transform:scale(1.7);transition:opacity .12s steps(2),transform .3s steps(4,end);filter:drop-shadow(1px 2px 1px #000a) drop-shadow(2px 4px 3px #0005)}.rd-line .pin.on{opacity:1;transform:none}
 .rd-line path{fill:none;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
 .rd-line .ghost{display:none}
 .rd-line .fib{stroke:#000;stroke-opacity:.4;stroke-width:3;stroke-linecap:round;transform:translate(2px,5px)}
@@ -471,17 +455,14 @@ th.w .rider{right:2%}th.g .rider{left:2%}
     <div class="rd" id="rd">
       <svg class="rd-line" aria-hidden="true"><defs><pattern id="pRoad" patternUnits="userSpaceOnUse" width="300" height="70"><image href="img/h/strip-orange.webp" x="-20" y="-10" width="340" height="90" preserveAspectRatio="none"/></pattern></defs><path class="ghost" id="rdGhost"/><path class="fib" id="rdFib"/><path class="ink" id="rdPath"/></svg>
       <article class="stop" data-io>
-        <img class="scrap" src="img/h/bd-news.webp" alt="" width="410" height="407" loading="lazy">
         <button class="pol" type="button" data-sheet="sh-1" aria-label="วันที่ 1 ดูรายละเอียด"><img class="clip" src="img/h/bd-pin.webp" alt="" width="242" height="348"><figure><div class="scene"><img src="img/h/cork.webp" alt="" width="760" height="934" style="width:70%;left:15%;top:5%"></div><figcaption>บอร์ดไอเดียวันแรก</figcaption></figure></button>
         <div class="tx"><p class="d"><span class="brush">11</span><small>ธ.ค.<br>วันที่ 1 ศุกร์</small></p><h3>เลือก Route แล้ววางไอเดีย</h3><p>ตั้งเป้าผลงานชิ้นแรก แล้วเตรียม AI Agent กับเครื่องมือของ Route นั้น</p><button class="pbtn" type="button" data-sheet="sh-1" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
       <article class="stop" data-io>
-        <img class="scrap" src="img/h/bd-ticket.webp" alt="" width="420" height="235" loading="lazy">
         <button class="pol" type="button" data-sheet="sh-2" aria-label="วันที่ 2 ดูรายละเอียด"><img class="clip" src="img/h/bd-pin.webp" alt="" width="242" height="348"><figure><div class="scene"><img src="img/h/ham-laptop.webp" alt="" width="820" height="836" style="width:84%;left:8%;top:8%"></div><figcaption>ลงมือสร้างจริง</figcaption></figure></button>
         <div class="tx"><p class="d"><span class="brush">12</span><small>ธ.ค.<br>วันที่ 2 เสาร์</small></p><h3>ลงมือทำต้นแบบ</h3><p>ใช้ AI ช่วยสร้างฟีเจอร์หลัก ให้ใช้หรือเล่นได้จริง</p><button class="pbtn" type="button" data-sheet="sh-2" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
       <article class="stop" data-io>
-        <img class="scrap" src="img/h/bd-note.webp" alt="" width="387" height="379" loading="lazy">
         <button class="pol" type="button" data-sheet="sh-3" aria-label="วันที่ 3 ดูรายละเอียด"><img class="clip" src="img/h/bd-pin.webp" alt="" width="242" height="348"><figure><div class="scene"><img src="img/h/stage.webp" alt="" width="760" height="690" style="width:88%;left:6%;top:6%"><img src="img/h/st-point.webp" alt="" width="307" height="517" style="width:30%;right:32%;bottom:8%"></div><figcaption>โชว์ผลงานบนเวที</figcaption></figure></button>
         <div class="tx"><p class="d"><span class="brush">13</span><small>ธ.ค.<br>วันที่ 3 อาทิตย์</small></p><h3>ปรับและโชว์ผลงาน</h3><p>เก็บรายละเอียด ทำเดโม แล้วเผยแพร่ตาม Route</p><button class="pbtn" type="button" data-sheet="sh-3" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
@@ -646,6 +627,36 @@ footer a{color:var(--paper)}
 .mk.fin span{--sb:url(img/h/strip-orange.webp) center/100% 100%;--ds:4px 6px 0 #0007}
 .marion{--sb:url(img/h/strip-black.webp) center/100% 100%;--ds:0 10px 0 #0006}.marion:hover{--ds:0 14px 0 #0006}
 .tt .hd span{--sb:url(img/h/strip-black.webp) center/100% 100%;--ds:4px 6px 0 #1a1a1a40}
+
+/* the comparison clip plays on an old TV held up by a halftone hand (ref: halftone collage cut-outs) */
+.tvset{max-width:780px;padding-bottom:30%}
+.tv{position:relative;margin:0 auto;width:100%;aspect-ratio:542/349;z-index:2}
+.tv .slot{position:absolute;left:14.2%;top:11.2%;right:25.2%;bottom:18.7%;aspect-ratio:auto;z-index:1;border-radius:6%/9%}
+.tv .tvimg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(5px 9px 0 #0007)}
+.tv figcaption{position:absolute;z-index:4;left:5%;top:-20px;padding:.3em 1.1em .4em;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:700 clamp(15px,1.7vw,21px) var(--scrap);rotate:-4deg;white-space:nowrap}
+.tv .tvhand{position:absolute;z-index:3;left:50%;top:83%;width:34%;height:auto;translate:-46% 0;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006)}
+.js .tvset .tv{translate:0 70px;rotate:-3deg;transition:translate .6s steps(6,end),rotate .6s steps(6,end)}
+.js .tvset.open .tv{translate:0 0;rotate:-1deg}
+@media (max-width:640px){.tvset{padding-bottom:36%}.tv .tvhand{width:40%}.tv .slot{font-size:11px;gap:4px}.tv .slot::before{width:34px;height:34px}}
+
+/* skills as a staircase: Lv.1 at the bottom, a halftone man climbs one step per level while the stairs stay pinned (ref: staircase) */
+.ladder{height:calc(var(--lph,640px) + 560px)}
+.lad-pin{position:sticky;top:min(max(64px,9vh),calc(100vh - var(--lph,640px) - 12px));padding-top:96px}
+#levels .lv{padding-top:12px;padding-bottom:12px}
+#levels{display:flex;flex-direction:column-reverse}
+#levels .lv{box-shadow:0 14px 0 -4px #0005}
+.climb{position:absolute;left:0;top:0;width:clamp(62px,6.4vw,88px);height:auto;opacity:0;pointer-events:none;z-index:5;filter:drop-shadow(3px 5px 0 #0007);transition:left .5s steps(5,end),top .5s steps(5,end),opacity .2s}
+.climb.on{opacity:1}
+@media (max-width:640px){#levels .lv{width:calc(100% - 26vw);margin-left:calc(var(--i) * 4vw)}.lad-pin{top:min(56px,calc(100vh - var(--lph,640px) - 92px));padding-top:96px}.climb{width:44px}#levels .lv{padding:10px 14px}.ladder{height:calc(var(--lph,640px) + 420px)}}
+
+/* tracks: halftone hands present each sketch (ref: hand with tray, hand with magnifier) */
+.popup .hold{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(3px 6px 0 #1a1a1a33);transition:translate .55s steps(6,end),opacity .2s steps(2);opacity:0}
+.popup.held .hold{opacity:1;translate:0 0}
+.hw .mag{z-index:3;width:78%;left:-30%;bottom:6%;translate:-40px 30px}
+.hg .base{height:70%;bottom:31%}
+.hg .tray{z-index:0;width:92%;left:12%;top:64%;translate:60px 0}
+@media (max-width:640px){.hw .mag{width:86%;left:-34%}.hg .tray{width:104%;left:4%}}
+.tt thead h3{position:relative;z-index:4}
 </style>
 <section class="paper seam" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
@@ -813,23 +824,26 @@ function foldFrame(){const p=RM.matches?1:clamp((innerHeight*.86-(Y.fold-scrollY
 /* pop-up book headers (ref: pop-up castle) */
 const pops=$$('.popup');
 function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeight*.95-(Y.pops[i]-scrollY))/(innerHeight*.5));const f=1-Math.pow(1-p,3);
-  pp.style.setProperty('--fold',(-80*(1-f)+(p<1?Math.sin(p*Math.PI)*6:0)).toFixed(1)+'deg');pp.style.setProperty('--fold2',(-88*(1-clamp(f*1.25-.25))).toFixed(1)+'deg');});}
+  pp.classList.toggle('held',f>.7);pp.style.setProperty('--fold',(-80*(1-f)+(p<1?Math.sin(p*Math.PI)*6:0)).toFixed(1)+'deg');pp.style.setProperty('--fold2',(-88*(1-clamp(f*1.25-.25))).toFixed(1)+'deg');});}
 
 /* ladder + climbing hamster */
-const levels=$$('#levels .lv'),ladder=$('#levels'),lad=$('#ladder'),balI=$$('#stk i'),stk=$('#stk');
-function ladderFrame(){const r=ladder.getBoundingClientRect();const p=clamp((innerHeight*.8-r.top)/r.height);const on=Math.ceil(p*levels.length);
-  levels.forEach((l,i)=>l.classList.toggle('on',i<on));$('#levels .mk.norm').classList.toggle('on',on>=2);$('#levels .mk.fin').classList.toggle('on',on>=levels.length);balI.forEach((b,k)=>{const v=k<on;if(b._on!==v){b._on=v;b.classList.toggle('on',v);}});stk.classList.toggle('done',on>=levels.length);}
+const levels=$$('#levels .lv'),ladder=$('#levels'),lad=$('#ladder'),climb=$('#climb'),ladPin=$('.lad-pin');let lastOn=-2;
+new ResizeObserver(()=>{lad.style.setProperty('--lph',ladPin.offsetHeight+'px');lastOn=-2;}).observe(document.querySelector('.lad-pin')||document.body);
+function ladderFrame(){const r=lad.getBoundingClientRect(),span=Math.max(1,r.height-ladPin.offsetHeight);const p=RM.matches?1:clamp((-r.top+innerHeight*.12)/span);const on=p<=0?0:Math.min(levels.length,1+Math.floor(p*levels.length));
+  if(on===lastOn)return;lastOn=on;levels.forEach((l,i)=>l.classList.toggle('on',i<on));$('#levels .mk.norm').classList.toggle('on',on>=2);$('#levels .mk.fin').classList.toggle('on',on>=levels.length);
+  const t=levels[Math.max(0,on-1)],P=ladPin.getBoundingClientRect(),T=t.getBoundingClientRect();
+  climb.style.left=(T.right-P.left+(innerWidth<=640?-climb.offsetWidth*.45:4)).toFixed(0)+'px';climb.style.top=(T.top-P.top-climb.offsetHeight+8).toFixed(0)+'px';climb.classList.toggle('on',on>0);}
 
 /* 3 days road: dotted path drawn by scroll, a hamster walks the tip, scraps pop when a day lands */
 const rd=$('#rd'),rdPath=$('#rdPath'),rdGhost=$('#rdGhost'),rdFibP=$('#rdFib');let rdLen=0;
-function drawRoad(){const R=rd.getBoundingClientRect();const hd=el=>{if(el.classList.contains('goal')){const b=el.getBoundingClientRect();return[b.left-R.left+b.width/2,b.top-R.top+6];}const st=el.parentElement.getBoundingClientRect();return[st.left-R.left+el.offsetLeft+el.offsetWidth/2,st.top-R.top+el.offsetTop+10];};const ps=$$('.pol',rd).map(hd);
+function drawRoad(){const R=rd.getBoundingClientRect();const hd=el=>{if(el.classList.contains('goal')){const b=el.getBoundingClientRect();return[b.left-R.left+b.width*.16,b.top-R.top+b.height*.62];}const st=el.parentElement.getBoundingClientRect();return[st.left-R.left+el.offsetLeft+el.offsetWidth/2,st.top-R.top+el.offsetTop+16];};const ps=$$('.pol',rd).map(hd);
   ps.push(hd($('.goal',rd)));let d=`M${ps[0][0].toFixed(1)} ${ps[0][1].toFixed(1)}`;
   const narrow=R.width<560;for(let i=1;i<ps.length;i++){const[a,b]=ps[i-1],[c,e]=ps[i];if(narrow){const sx=i%2?R.width+34:-34;d+=` C${sx} ${(b+20).toFixed(1)},${sx} ${(e-20).toFixed(1)},${c.toFixed(1)} ${e.toFixed(1)}`;}else{const sag=Math.hypot(c-a,e-b)*.12;d+=` Q${((a+c)/2).toFixed(1)} ${(Math.max(b,e)+sag).toFixed(1)},${c.toFixed(1)} ${e.toFixed(1)}`;}}
-  rd.querySelector('svg').setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);rdPath.setAttribute('d',d);rdGhost.setAttribute('d',d);$('#rdFib').setAttribute('d',d);rdLen=rdPath.getTotalLength();rdPins.forEach(x=>x.remove());rdPins=ps.map(q=>{const im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('href','img/h/bd-pin.webp');im.setAttribute('width','44');im.setAttribute('height','63');im.setAttribute('x',(q[0]-44*.62).toFixed(1));im.setAttribute('y',(q[1]-63*.22).toFixed(1));im.setAttribute('class','pin');rdSvg.append(im);return im;});rdPath.style.strokeDasharray=rdFibP.style.strokeDasharray=rdLen.toFixed(1);lastRd=-1;rdPinT=[];rdLUT=[];for(let i=0;i<=240;i++){const q=rdPath.getPointAtLength(rdLen*i/240);rdLUT.push([q.x,q.y]);}}
+  rd.querySelector('svg').setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);rdPath.setAttribute('d',d);rdGhost.setAttribute('d',d);$('#rdFib').setAttribute('d',d);rdLen=rdPath.getTotalLength();rdPins.forEach(x=>x.remove());rdPins=ps.map(q=>{const im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('href','img/h/pinhead.webp');im.setAttribute('width','26');im.setAttribute('height','26');im.setAttribute('x',(q[0]-13).toFixed(1));im.setAttribute('y',(q[1]-13).toFixed(1));im.setAttribute('class','pin');rdSvg.append(im);return im;});rdPath.style.strokeDasharray=rdFibP.style.strokeDasharray=rdLen.toFixed(1);lastRd=-1;rdPinT=[];rdLUT=[];for(let i=0;i<=240;i++){const q=rdPath.getPointAtLength(rdLen*i/240);rdLUT.push([q.x,q.y]);}}
 let rdLUT=[],rdPins=[],rdPinT=[];
 let lastWx=0;
 let lastRd=-1;const rdSvg=rd.querySelector('svg');
-function roadFrame(){const p=RM.matches?1:clamp((innerHeight*.62-(Y.rd-scrollY))/Y.rdH);if(Math.abs(p-lastRd)<.0008)return;lastRd=p;{const o=(rdLen*(1-p)).toFixed(1);rdPath.style.strokeDashoffset=o;rdFibP.style.strokeDashoffset=o;if(!rdPinT.length&&rdLUT.length){rdPinT=rdPins.map(im=>{const x=+im.getAttribute('x')+44*.62,y=+im.getAttribute('y')+63*.22;let bi=0,bd=1e9;rdLUT.forEach((q,i)=>{const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;bi=i;}});return bi/240;});}rdPins.forEach((im,i)=>{const on=p>0&&p>=(rdPinT[i]||0)-.004;if(im._on!==on){im._on=on;im.classList.toggle('on',on);}});}
+function roadFrame(){const p=RM.matches?1:clamp((innerHeight*.62-(Y.rd-scrollY))/Y.rdH);if(Math.abs(p-lastRd)<.0008)return;lastRd=p;{const o=(rdLen*(1-p)).toFixed(1);rdPath.style.strokeDashoffset=o;rdFibP.style.strokeDashoffset=o;if(!rdPinT.length&&rdLUT.length){rdPinT=rdPins.map(im=>{const x=+im.getAttribute('x')+13,y=+im.getAttribute('y')+13;let bi=0,bd=1e9;rdLUT.forEach((q,i)=>{const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;bi=i;}});return bi/240;});}rdPins.forEach((im,i)=>{const on=p>0&&p>=(rdPinT[i]||0)-.004;if(im._on!==on){im._on=on;im.classList.toggle('on',on);}});}
 }
 
 /* conspiracy-board thread through the pushpins (ref: red-string board) */
