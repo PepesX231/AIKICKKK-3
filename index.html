@@ -180,7 +180,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
     <section class="layer under dark" aria-labelledby="vs-title">
       <div class="strip" id="vsStrip">
         <h2 id="vs-title">ไม่ใช้ AI <span class="vs">vs</span> ใช้ AI</h2>
-        <p>งานแบบเดียวกัน ใช้เวลาต่างกันแค่ไหน ดูกันเลย</p>
       </div>
     </section>
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
@@ -278,69 +277,14 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
     <figure class="frame one" data-io>
       <img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177">
       <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
-      <figcaption>ไม่ใช้ AI vs ใช้ AI<span>เกม เว็บ และคลิป ในคลิปเดียว</span></figcaption>
+      <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
     </figure>
     <div class="edge-note">
       <p class="big">ใช้ AI = ได้เปรียบในรอบพอร์ต</p>
-      <p>เวลาที่ประหยัดได้ เอาไปทำชิ้นงานเพิ่ม เก็บรายละเอียด และเล่าเรื่องผลงานให้กรรมการจำได้</p>
+      
     </div>
   </div>
 </section>
-
-<!-- ============ BURST into USE ============ -->
-<style>
-.burst{position:relative;height:220svh}
-.burst .stage{background:#1d1b19}
-.b-under{z-index:1;display:grid;place-items:center;padding:0 var(--pad);text-align:center;color:var(--cream)}
-.b-under p{font:700 clamp(36px,6vw,86px)/1.25 var(--tech);max-width:18ch}
-.b-over{z-index:3;display:grid;place-items:center;align-content:center;padding:90px var(--pad) 40px;text-align:center}
-.b-over .h2{max-width:14ch;margin-inline:auto}
-.flaps{position:absolute;left:50%;top:50%;z-index:2;width:10px;height:10px;overflow:visible;pointer-events:none}
-.b-over{padding:clamp(76px,10vh,100px) var(--pad) clamp(16px,3vh,30px)!important}
-.u-wrap{position:relative;z-index:2;width:min(100%,1040px);margin:0 auto}
-.u-wrap .h2{font-size:clamp(36px,5vw,70px);max-width:none!important}
-.u-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,40px);margin-top:clamp(10px,2.4vh,26px)}
-.u-col h3{display:inline-block;padding:4px 22px 7px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:400 clamp(20px,2.3vw,30px) var(--brush);rotate:-2deg}
-.u-col.life h3{background-image:url(img/h/strip-orange.webp);color:var(--ink);rotate:1.5deg}
-.chips,.u-chain ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);margin-top:10px;padding:0;list-style:none}
-.chips li,.u-chain li{display:grid;justify-items:center;gap:4px;padding:clamp(8px,1.6vh,16px) 4px clamp(7px,1.2vh,12px);background:#fffefb;border:2px solid #1a1a1a;box-shadow:3px 4px 0 #1a1a1a;font:600 clamp(12px,1.25vw,16px)/1.25 var(--body);rotate:calc((var(--i) - 1.5) * .9deg)}
-.chips svg,.u-chain svg{width:clamp(26px,3vw,40px);height:auto;fill:none;stroke:var(--orange);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.life .chips svg{stroke:var(--blue)}
-.u-chain{margin-top:clamp(14px,3vh,32px)}
-.u-chain p{font:400 clamp(16px,1.7vw,21px) var(--hand)}.u-chain b{font-weight:400;background:linear-gradient(transparent 55%,#ff6b0080 55%)}
-.u-chain ol{counter-reset:c}
-.u-chain li{position:relative;background-color:#FFE7CF}
-.u-chain li+li::before{content:"";position:absolute;left:calc(-1 * clamp(6px,1.2vw,14px) - 2px);top:50%;width:clamp(8px,1.4vw,16px);height:3px;background:var(--ink);translate:-30% -50%}
-.b-over .stk{width:clamp(70px,9vw,140px)}
-.u-st1{left:3%;top:14%}.u-st2{right:3%;bottom:6%}
-.js .b-over .chips li,.js .b-over .u-chain li{opacity:0;scale:.6;transition:opacity .2s steps(2),scale .35s steps(4,end);transition-delay:calc(var(--i) * 55ms)}
-.b-over.shown .chips li,.b-over.shown .u-chain li{opacity:1;scale:1}
-@media (max-width:760px){.u-cols{grid-template-columns:1fr}.u-st1,.u-st2{display:none}}
-@media (prefers-reduced-motion:reduce){.js .b-over .chips li,.js .b-over .u-chain li{opacity:1;scale:1}}
-.b-cue{color:var(--ink);z-index:4}
-.touch .b-over{will-change:transform}
-.touch .b-over::before{content:"";position:absolute;left:0;right:0;top:-46px;height:48px;background:inherit;-webkit-mask:url(img/h/edge-up.webp) bottom/1600px 100% repeat-x;mask:url(img/h/edge-up.webp) bottom/1600px 100% repeat-x;filter:drop-shadow(0 -6px 6px #0006)}
-@media (max-width:760px){.b-cue{bottom:96px;bottom:calc(100lvh - 100svh + 96px)}}
-</style>
-<div class="burst" id="burst">
-  <div class="stage">
-    <div class="layer b-under dark" aria-hidden="true"><p class="brush"><span class="pw" data-t="นอกจาก" style="--r:-2deg">นอกจาก</span><span class="pw o" data-t="ทำผลงาน" style="--r:2deg">ทำผลงาน</span><br><span class="pw" data-t="AI" style="--r:-1deg">AI</span> <span class="pw" data-t="ช่วยอะไรได้อีก?" style="--r:1.5deg">ช่วยอะไรได้อีก?</span></p></div>
-    <svg class="flaps" id="flaps" aria-hidden="true"><defs><filter id="fSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs></svg>
-    <div class="scroll-cue b-cue" id="bCue" aria-hidden="true"><svg viewBox="0 0 40 64"><path class="ar" d="M20 4v44M7 36l13 15 13-15"/></svg></div>
-    <section class="layer b-over paper" id="use-intro" aria-labelledby="use-title">
-      <div class="u-wrap">
-        <h2 class="h2" id="use-title">ใช้ได้ทั้งเรื่องเรียนและเรื่องชีวิต</h2>
-        <div class="u-cols">
-          <div class="u-col"><h3>ในโรงเรียน</h3><ul class="chips"><li style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h6M8 11h6"/></svg>สรุปบทเรียน</li><li style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 8l1.5 1.5L13 6.5M8.5 14l1.5 1.5 3-3M15 8h1M15 14h1"/></svg>ติวข้อสอบ</li><li style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 8.5a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.6M12 14h.01"/></svg>อธิบายโจทย์</li><li style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg>ทำสไลด์</li></ul></div>
-          <div class="u-col life"><h3>ในชีวิตประจำวัน</h3><ul class="chips"><li style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9v6l5-3z"/></svg>ตัดต่อคลิป</li><li style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg>หาข้อมูลเรื่องที่สนใจ</li><li style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>วางแผนเที่ยว</li><li style="--i:7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h10v8H7l-4 3zM11 13v2h6l4 3V10h-8"/></svg>ฝึกภาษา</li></ul></div>
-        </div>
-        <div class="u-chain"><p><b>ใช้ให้คุ้ม</b> คือต่อหลายอย่างเป็นงานเดียว</p><ol><li style="--i:8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/></svg>คิดและวางแผน</li><li style="--i:9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>เขียนโค้ด</li><li style="--i:10"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>สร้างภาพ</li><li style="--i:11"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9v6l5-3z"/></svg>ทำคลิป</li></ol></div>
-      </div>
-      <img class="stk boil u-st1" style="--r:-8deg;rotate:-8deg" src="img/h/st-grad.webp" alt="" width="486" height="718" aria-hidden="true">
-      <img class="stk boil u-st2" style="--r:7deg;rotate:7deg" src="img/h/st-cheer.webp" alt="" width="499" height="713" aria-hidden="true">
-    </section>
-  </div>
-</div>
 
 <!-- ============ LEVELS (ladder as before) ============ -->
 <style>
@@ -640,7 +584,6 @@ dialog.sheet::after{content:"";position:absolute;left:30px;top:0;bottom:0;width:
         <a class="marion" id="marion" href="https://page.line.me/jkm4247u?openQrModal=true">สมัครเลย ทัก LINE ทีมงาน<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <p class="reg-help">ยังไม่แน่ใจว่าเหมาะไหม ทักถามค่าสมัครและรายละเอียดก่อนได้</p>
   </div>
 </section>
 
@@ -765,22 +708,6 @@ function ripFrame(){const r=rip.getBoundingClientRect(),span=r.height-innerHeigh
   hero.style.transform=e<=0?'none':`translate3d(0,${(-ee*(innerHeight*1.12)).toFixed(1)}px,0) rotate(${(-ee*2.2).toFixed(2)}deg)`;
   strip.style.setProperty('--sp',RM.matches?1:(1-Math.pow(1-s,3)).toFixed(3));}
 
-/* burst hole (ref: paper rip hole zoom) */
-const burst=$('#burst'),over=$('#use-intro'),flaps=$('#flaps');
-const K=64,star=[];{let w=0;for(let i=0;i<K;i++){w+=(rnd()-.5)*.05;w*=.92;star.push(1+w+(i%2?.018:-.018)*(rnd()+.3));}}
-const rings=[{c:'#0b0a09',k:1.045,blur:0},{c:'#FBF8F1',k:1.02,blur:0}];
-const ringEls=rings.map(rg=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill',rg.c);if(rg.blur)p.setAttribute('filter','url(#fSoft)');flaps.append(p);rg.j=star.map(()=>0.985+rnd()*.03);return p;});
-function holePath(R,k,j,sx,sy){let d='';for(let i=0;i<K;i++){const a=i/K*Math.PI*2;const r=R*k*star[i]*j[i];d+=`${i?'L':'M'}${(Math.cos(a)*r*sx).toFixed(1)} ${(Math.sin(a)*r*sy).toFixed(1)}`;}return d+'Z';}
-const bCue=$('#bCue');
-function burstFrame(){const r=burst.getBoundingClientRect(),span=r.height-innerHeight;const p=RM.matches?1:clamp(-r.top/span);const e=clamp((p-.12)/.72);
-  if(!FINE.matches){if(bCue)bCue.style.opacity=(1-clamp(e*6)).toFixed(2);const ee=1-Math.pow(1-e,3);over.style.clipPath='none';flaps.style.display='none';
-    over.style.transform=RM.matches?'none':`translate3d(0,${((1-ee)*112).toFixed(2)}%,0)`;over.classList.toggle('shown',e>.8||RM.matches);return;}
-  if(bCue)bCue.style.opacity=(1-clamp(e*6)).toFixed(2);
-  const ee=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;const R=ee*Math.hypot(innerWidth,innerHeight)*.62;const sx=1.12,sy=.92;
-  over.classList.toggle('shown',e>.82||RM.matches);if(e>=1||RM.matches){over.style.clipPath='none';flaps.style.display='none';return;}flaps.style.display='block';
-  let poly='';for(let i=0;i<K;i++){const a=i/K*Math.PI*2;const rr=R*star[i];poly+=`${i?',':''}calc(50% + ${(Math.cos(a)*rr*sx).toFixed(1)}px) calc(50% + ${(Math.sin(a)*rr*sy).toFixed(1)}px)`;}
-  over.style.clipPath=R<14?'circle(0)':`polygon(${poly})`;ringEls.forEach((el,i)=>{const rg=rings[i];el.setAttribute('d',R<14?'':holePath(R,rg.k,rg.j,sx,sy));});}
-
 /* pop-up book headers (ref: pop-up castle) */
 const pops=$$('.popup');
 function popFrame(){pops.forEach(pp=>{const r=pp.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.95-r.top)/(innerHeight*.5));const f=1-Math.pow(1-p,3);
@@ -808,10 +735,10 @@ function roadFrame(){const r=rd.getBoundingClientRect();const p=RM.matches?1:cla
 /* conspiracy-board thread through the pushpins (ref: red-string board) */
 /* only animate what is on screen (smooth scrolling on phones) */
 const vis={top:true};const vio=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.dataset.v]=e.isIntersecting;}),{rootMargin:'150px 0px'});
-[[rip,'top'],[burst,'burst'],[rd,'rd'],[lad,'lad'],[$('#tracks'),'pop']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
+[[rip,'top'],[rd,'rd'],[lad,'lad'],[$('#tracks'),'pop']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
 if(!FINE.matches){$('#ragNoise').setAttribute('numOctaves','1');document.documentElement.classList.add('touch');}
 let ribTick=0;
-let started=false;function frame(now){if(vis.top){if(lastRip<.15){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);}ripFrame();}if(vis.burst)burstFrame();if(vis.pop)popFrame();if(vis.lad)ladderFrame();if(vis.rd&&innerWidth>720)roadFrame();requestAnimationFrame(frame);}
+let started=false;function frame(now){if(vis.top){if(lastRip<.15){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.lad)ladderFrame();if(vis.rd&&innerWidth>720)roadFrame();requestAnimationFrame(frame);}
 const layout=()=>{layoutHeadline();drawRoad();};
 document.fonts.load('400 100px Sriracha','ทำผลงานเกมเว็บ').then(()=>layout());document.fonts.ready.then(()=>{layout();if(!started){started=true;requestAnimationFrame(frame);}});
 let rt,lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{layout();pts.length=0;},150);});
