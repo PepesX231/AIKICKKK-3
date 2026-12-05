@@ -784,7 +784,11 @@ const vis={top:true};const vio=new IntersectionObserver(es=>es.forEach(e=>{vis[e
 if(!FINE.matches){$('#ragNoise').setAttribute('numOctaves','1');document.documentElement.classList.add('touch');}
 let ribTick=0;
 let started=false;function frame(now){if(vis.top){if(!torn&&lastRip<.15){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.lad)ladderFrame();if(vis.rd&&innerWidth>720)roadFrame();requestAnimationFrame(frame);}
-const layout=()=>{layoutHeadline();layoutTear();layoutFold();drawRoad();measureY();};
+/* phones: the title block sits exactly midway between the kicker and the details */
+function centerHead(){box.style.marginTop=box.style.marginBottom='';layoutHeadline();if(innerWidth>860)return;
+  const k=$('.kicker',hero).getBoundingClientRect(),tp=tapeG.getBoundingClientRect(),tx=ink.getBoundingClientRect(),sw=swap.getBoundingClientRect(),hk=$('.hook',hero).getBoundingClientRect();
+  const sh=((Math.min(tp.top,tx.top)-k.bottom)-(hk.top-sw.bottom))/2;if(Math.abs(sh)>1){box.style.marginTop=(-sh).toFixed(1)+'px';box.style.marginBottom=sh.toFixed(1)+'px';layoutHeadline();}}
+const layout=()=>{centerHead();layoutTear();layoutFold();drawRoad();measureY();};
 document.fonts.load('400 100px Sriracha','ทำผลงานเกมเว็บ').then(()=>layout());document.fonts.ready.then(()=>{layout();if(!started){started=true;requestAnimationFrame(frame);}});
 let rt,lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{layout();pts.length=0;},150);});
 $$('img').forEach(i=>i.complete||i.addEventListener('load',()=>{drawRoad();},{once:true}));
