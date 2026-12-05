@@ -304,8 +304,8 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @media (min-width:900px){.bal{position:sticky;top:18vh;align-self:start}}
 @media (max-width:899px){.bal{--hw:96px;height:450px;margin:24px auto 0;width:240px}}
 .bal .hand{position:absolute;bottom:0;left:calc(50% - var(--hw) * .448);width:var(--hw);height:auto;filter:drop-shadow(3px 6px 0 #0006)}
-.bal .stk{position:absolute;left:50%;bottom:calc(var(--hw) * 2.4 - 3px);width:0;height:0;transform-origin:0 0}
-.bal .stk.done{animation:balance 3.2s ease-in-out infinite}
+.bal .bstk{position:absolute;left:50%;bottom:calc(var(--hw) * 2.4 - 3px);width:0;height:0;transform-origin:0 0}
+.bal .bstk.done{animation:balance 3.2s ease-in-out infinite}
 @keyframes balance{0%,100%{rotate:-2.5deg}50%{rotate:2.5deg}}
 .bal i{position:absolute;display:block;background:var(--c) url(img/c/paper.webp) center/220px;background-blend-mode:multiply;filter:drop-shadow(2px 4px 0 #0005);opacity:0;translate:0 -160px;transition:opacity .15s steps(2),translate .5s steps(6,end)}
 .bal i.on{opacity:1;translate:0 0}
@@ -349,7 +349,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <li class="lv peak" style="--i:4"><span class="n">Lv.5</span><div><b>ปล่อยผลงานจริง</b><span>ตรวจ แก้ และเผยแพร่ ให้คนอื่นเล่นหรือใช้งานได้</span></div></li>
         <li class="mk fin"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>ค่ายนี้พาไปถึง Lv.5</span></li>
       </ol>
-      <div class="bal" id="bal" aria-hidden="true"><div class="stk" id="stk"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div><img class="hand" src="img/h/hand-up.webp" alt="" width="300" height="722" loading="lazy"></div>
+      <div class="bal" id="bal" aria-hidden="true"><div class="bstk" id="stk"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div><img class="hand" src="img/h/hand-up.webp" alt="" width="300" height="722" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -633,6 +633,19 @@ footer a{color:var(--paper)}
 .bar .pbtn{min-height:46px;padding:6px 22px 8px;font-size:16px}
 .past .bar{translate:0 0}.reg-in .bar{translate:0 140%}
 @media (max-width:760px){.bar{display:flex}}
+
+/* Edge on Windows drops the text inside an element whose filter is added or changed on hover/state.
+   So text-bearing strips carry no filter: the strip and its shadow live on a ::before layer behind the text. */
+.pbtn:not(.cream),.lv.on.peak,.tt .hd span,.goal,.mk.fin span,.marion{isolation:isolate;filter:none!important;background:none!important}
+.pbtn:not(.cream)::before,.lv.on.peak::before,.goal::before,.mk.fin span::before,.marion::before,.tt .hd span::after{content:"";display:block;position:absolute;inset:0;z-index:-1;background:var(--sb);filter:drop-shadow(var(--ds));transition:filter .18s steps(3);pointer-events:none;top:0;left:0;width:auto;height:auto;transform:none;rotate:none;translate:none}
+.pbtn:not(.cream){--sb:url(img/h/strip-orange.webp) center/100% 100%;--ds:2px 4px 0 #0005}
+.pbtn:not(.cream):hover{--ds:4px 7px 0 #0005}.pbtn:not(.cream):active{--ds:1px 1px 0 #0005}
+.pbtn.cream:hover,.pbtn.cream:active{filter:none}
+.lv.on.peak{--sb:url(img/h/strip-orange.webp) center/100% 100%;--ds:3px 5px 0 #0006}
+.goal{--sb:url(img/h/strip-orange.webp) center/100% 100%;--ds:4px 7px 0 #0006}
+.mk.fin span{--sb:url(img/h/strip-orange.webp) center/100% 100%;--ds:4px 6px 0 #0007}
+.marion{--sb:url(img/h/strip-black.webp) center/100% 100%;--ds:0 10px 0 #0006}.marion:hover{--ds:0 14px 0 #0006}
+.tt .hd span{--sb:url(img/h/strip-black.webp) center/100% 100%;--ds:4px 6px 0 #1a1a1a40}
 </style>
 <section class="paper seam" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
