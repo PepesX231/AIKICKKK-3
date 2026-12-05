@@ -664,8 +664,7 @@ footer a{color:var(--paper)}
 .spl{position:relative;max-width:1060px;margin:clamp(30px,5vw,60px) auto 0;height:clamp(1100px,118vw,1320px);text-align:left}
 .spl .spiral{position:absolute;left:50%;top:0;height:calc(100% - 140px);width:auto;translate:-50% 0;filter:drop-shadow(6px 10px 0 #0006);pointer-events:none}
 .spl .spiral{z-index:1}
-.spl .walker{position:absolute;left:0;top:0;width:var(--ww,60px);aspect-ratio:120/204;z-index:2;pointer-events:none;background:url(img/h/walk4.webp) 0 0/400% 100% no-repeat;filter:drop-shadow(3px 5px 0 #0007);will-change:transform}
-.spl .walker.back{z-index:0}
+.spl .walker{position:absolute;left:0;top:0;width:var(--ww,60px);aspect-ratio:120/204;z-index:3;pointer-events:none;background:url(img/h/walk4.webp) 0 0/400% 100% no-repeat;filter:drop-shadow(3px 5px 0 #0007);will-change:transform}
 .sl{list-style:none;margin:0;padding:0}
 .sl li{position:absolute;top:var(--t);width:min(40%,400px)}
 .sl li:nth-child(odd){right:calc(50% + 130px)}.sl li:nth-child(even){left:calc(50% + 130px)}
@@ -871,10 +870,11 @@ const levels=$$('#levels .lv'),lad=$('#ladder'),walker=$('#walker'),spiralImg=$(
 function ladderFrame(){const r=lad.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.6-r.top)/(r.height*.86));if(Math.abs(p-lastLad)<.0006)return;lastLad=p;
   /* the spiral image swings right at 12% of its height and repeats every 25%: x follows that, so the man stays on the steps.
      On the left-to-right runs the stairs pass behind the column, so he goes behind the spiral there instead of through it */
-  const S=spiralImg.getBoundingClientRect(),H=S.height,y=.012*H+p*H*.94,ph=2*Math.PI*(y/H-.12)/.25,x=S.left-r.left+S.width/2+Math.cos(ph)*S.width*.27,dx=-Math.sin(ph);
+  /* he only ever walks the front runs (right to left, treads facing us); between runs the cut is instant, like stop-motion, so he never passes behind or through the column */
+  const S=spiralImg.getBoundingClientRect(),H=S.height,q=Math.min(p*4,3.999),k=Math.floor(q),u=q-k,yr=.12+.25*k+u*.125,y=yr*H,ph=Math.PI*u,x=S.left-r.left+S.width/2+Math.cos(ph)*S.width*.27,dx=-1;
   const ww=walker.offsetWidth,wh=walker.offsetHeight,fr=Math.floor(y/14)%4;
   walker.style.transform=`translate3d(${(x-ww/2).toFixed(1)}px,${(S.top-r.top+y-wh*.96).toFixed(1)}px,0) scaleX(${dx>0?-1:1})`;
-  walker.style.backgroundPosition=(fr*33.333).toFixed(3)+'% 0';walker.classList.toggle('back',dx>0);
+  walker.style.backgroundPosition=(fr*33.333).toFixed(3)+'% 0';
   levels.forEach(l=>{const on=p*100>=parseFloat(l.style.getPropertyValue('--t'))-3;if(l._on!==on){l._on=on;l.classList.toggle('on',on);}});
   $('#levels .mk.norm').classList.toggle('on',p>=.37);$('#ladder .spl-end').classList.toggle('on',p>=.9);}
 
