@@ -286,7 +286,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
         <img class="tvimg" src="img/h/tv.webp" alt="" width="542" height="349">
         <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
-        <img class="tvhand" src="img/h/hand-lift.webp" alt="" width="316" height="410">
+        <img class="tvhand" src="img/h/arm-flat.webp" alt="" width="957" height="824">
       </figure>
     </div>
     <div class="vs-after"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
@@ -321,19 +321,19 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <section class="dark seam" id="level" aria-labelledby="level-title">
   <div class="wrap c">
     <h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
-    <p class="lead" data-type>สิ่งที่ทำให้แตกต่างจากคนใช้ AI ปกติ คือ Level การใช้ AI</p>
-    <div class="ladder" id="ladder" style="text-align:left"><div class="lad-pin">
-      <ol class="levels" id="levels">
-        <li class="lv" style="--i:0"><span class="n">Lv.1</span><div><b>ถาม–ตอบ</b><span>ใช้ AI แทนการค้นหา ถามทีละเรื่อง</span></div></li>
-        <li class="lv" style="--i:1"><span class="n">Lv.2</span><div><b>สั่งงานเป็น</b><span>บอกบริบท เป้าหมาย และตัวอย่าง ได้งานตรงใจตั้งแต่รอบแรก</span></div></li>
-        <li class="mk norm"><span>คนใช้ AI ส่วนใหญ่หยุดอยู่ตรงนี้</span></li>
-        <li class="lv" style="--i:2"><span class="n">Lv.3</span><div><b>คุมงานหลายขั้น</b><span>วางแผนก่อน แตกงานใหญ่เป็นขั้น แล้วให้ AI ทำทีละส่วน</span></div></li>
-        <li class="lv peak" style="--i:3"><span class="n">Lv.4</span><div><b>ต่อเครื่องมือจริง</b><span>ใช้ AI Agent, MCP และ Skill ให้ AI ลงมือใน Unity, Roblox และเว็บ</span></div></li>
-        <li class="lv peak" style="--i:4"><span class="n">Lv.5</span><div><b>ปล่อยผลงานจริง</b><span>ตรวจ แก้ และเผยแพร่ ให้คนอื่นเล่นหรือใช้งานได้</span></div></li>
-        <li class="mk fin"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>ค่ายนี้พาไปถึง Lv.5</span></li>
+    <p class="lead">คนส่วนใหญ่ใช้ AI แค่ชั้นบน ๆ เลื่อนลงไปดูว่าลึกสุดทำอะไรได้</p>
+    <div class="spl" id="ladder">
+      <img class="spiral" src="img/h/spiral.webp" alt="" width="282" height="1496" aria-hidden="true">
+      <img class="walker" id="walker" src="img/h/walker.webp" alt="" width="240" height="481" aria-hidden="true">
+      <ol class="sl" id="levels">
+        <li class="lv" style="--t:4%"><b class="n">LV.1</b><b class="t">ถาม–ตอบ</b><span>ใช้ AI แทนการค้นหา ถามทีละเรื่อง</span></li>
+        <li class="lv" style="--t:22%"><b class="n">LV.2</b><b class="t">สั่งงานเป็น</b><span>บอกบริบท เป้าหมาย และตัวอย่าง ได้งานตรงใจตั้งแต่รอบแรก</span></li>
+        <li class="mk norm" style="--t:37%"><span>คนใช้ AI ส่วนใหญ่หยุดอยู่ตรงนี้</span></li>
+        <li class="lv deep" style="--t:46%"><b class="n">LV.3</b><b class="t">คุมงานหลายขั้น</b><span>วางแผนก่อน แตกงานใหญ่เป็นขั้น แล้วให้ AI ทำทีละส่วน</span></li>
+        <li class="lv deep" style="--t:64%"><b class="n">LV.4</b><b class="t">ต่อเครื่องมือจริง</b><span>ใช้ AI Agent, MCP และ Skill ให้ AI ลงมือใน Unity, Roblox และเว็บ</span></li>
+        <li class="lv deep" style="--t:82%"><b class="n">LV.5</b><b class="t">ปล่อยผลงานจริง</b><span>ตรวจ แก้ และเผยแพร่ ให้คนอื่นเล่นหรือใช้งานได้</span></li>
       </ol>
-      <img class="climb" id="climb" src="img/h/climb.webp" alt="" width="262" height="488" aria-hidden="true">
-    </div>
+      <p class="spl-end">ยิ่งลงลึก ยิ่งเก่งจริง<br><em>ค่ายนี้พาไปถึง LV.5</em></p>
     </div>
   </div>
 </section>
@@ -439,8 +439,8 @@ th.w .rider{right:2%}th.g .rider{left:2%}
 .goal img{width:clamp(160px,20vw,250px);margin-top:-80px}
 
 /* stop-motion landing: polaroid drops in tumbling,text slides after */
-.js .stop .pol{opacity:0;translate:0 -140px;rotate:-24deg;transition:opacity .2s steps(2),translate .7s steps(7,end),rotate .7s steps(7,end)}
-.js .stop:nth-of-type(even) .pol{rotate:24deg}
+.js .stop .pol{transition:none}
+.js .stop:nth-of-type(even) .pol{rotate:3deg}
 .js .stop.is-in .pol{opacity:1;translate:0 0;rotate:-3deg}.js .stop.is-in:nth-of-type(even) .pol{rotate:3deg}
 .js .stop .tx{opacity:0;translate:40px 0;transition:opacity .3s steps(2) .35s,translate .6s steps(6,end) .35s}
 .js .stop:nth-of-type(even) .tx{translate:-40px 0}
@@ -629,25 +629,16 @@ footer a{color:var(--paper)}
 .tt .hd span{--sb:url(img/h/strip-black.webp) center/100% 100%;--ds:4px 6px 0 #1a1a1a40}
 
 /* the comparison clip plays on an old TV held up by a halftone hand (ref: halftone collage cut-outs) */
-.tvset{max-width:780px;padding-bottom:30%}
+.tvset{max-width:780px;padding-bottom:50%}
 .tv{position:relative;margin:0 auto;width:100%;aspect-ratio:542/349;z-index:2}
 .tv .slot{position:absolute;left:14.2%;top:11.2%;right:25.2%;bottom:18.7%;aspect-ratio:auto;z-index:1;border-radius:6%/9%}
 .tv .tvimg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(5px 9px 0 #0007)}
 .tv figcaption{position:absolute;z-index:4;left:5%;top:-20px;padding:.3em 1.1em .4em;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:700 clamp(15px,1.7vw,21px) var(--scrap);rotate:-4deg;white-space:nowrap}
-.tv .tvhand{position:absolute;z-index:3;left:50%;top:83%;width:34%;height:auto;translate:-46% 0;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006)}
-.js .tvset .tv{translate:0 70px;rotate:-3deg;transition:translate .6s steps(6,end),rotate .6s steps(6,end)}
-.js .tvset.open .tv{translate:0 0;rotate:-1deg}
-@media (max-width:640px){.tvset{padding-bottom:36%}.tv .tvhand{width:40%}.tv .slot{font-size:11px;gap:4px}.tv .slot::before{width:34px;height:34px}}
+.tv .tvhand{position:absolute;z-index:1;left:6%;top:90.5%;width:62%;height:auto;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.js .tvset .tv{translate:0 70px;rotate:0deg;transition:translate .6s steps(6,end),rotate .6s steps(6,end)}
+.js .tvset.open .tv{translate:0 0;rotate:0deg}
+@media (max-width:640px){.tvset{padding-bottom:50%}.tv .slot{font-size:11px;gap:4px}.tv .slot::before{width:34px;height:34px}}
 
-/* skills as a staircase: Lv.1 at the bottom, a halftone man climbs one step per level while the stairs stay pinned (ref: staircase) */
-.ladder{height:calc(var(--lph,640px) + 560px)}
-.lad-pin{position:sticky;top:min(max(64px,9vh),calc(100vh - var(--lph,640px) - 12px));padding-top:96px}
-#levels .lv{padding-top:12px;padding-bottom:12px}
-#levels{display:flex;flex-direction:column-reverse}
-#levels .lv{box-shadow:0 14px 0 -4px #0005}
-.climb{position:absolute;left:0;top:0;width:clamp(62px,6.4vw,88px);height:auto;opacity:0;pointer-events:none;z-index:5;filter:drop-shadow(3px 5px 0 #0007);transition:left .5s steps(5,end),top .5s steps(5,end),opacity .2s}
-.climb.on{opacity:1}
-@media (max-width:640px){#levels .lv{width:calc(100% - 26vw);margin-left:calc(var(--i) * 4vw)}.lad-pin{top:min(56px,calc(100vh - var(--lph,640px) - 92px));padding-top:96px}.climb{width:44px}#levels .lv{padding:10px 14px}.ladder{height:calc(var(--lph,640px) + 420px)}}
 
 /* tracks: halftone hands present each sketch (ref: hand with tray, hand with magnifier) */
 .popup .hold{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(3px 6px 0 #1a1a1a33);transition:translate .55s steps(6,end),opacity .2s steps(2);opacity:0}
@@ -657,6 +648,48 @@ footer a{color:var(--paper)}
 .hg .tray{z-index:0;width:92%;left:12%;top:64%;translate:60px 0}
 @media (max-width:640px){.hw .mag{width:86%;left:-34%}.hg .tray{width:104%;left:4%}}
 .tt thead h3{position:relative;z-index:4}
+.tt .hd:nth-of-type(4n+3) span{--sb:url(img/h/strip-orange.webp) center/100% 100%}
+.pbtn.ink{--sb:url(img/h/strip-black.webp) center/100% 100%}
+/* track cards stand off the cream page: brighter paper, deeper shadow, a slight tilt each */
+.tt tbody tr:not(.hd):not(.res) td{background:linear-gradient(#FFFEFBe0,#FFFEFBe0),url(img/c/paper.webp) center/360px;box-shadow:4px 7px 0 #1a1a1a38,0 0 0 1px #1a1a1a14;rotate:-.6deg}
+.tt tbody tr:not(.hd):not(.res) td:last-child{rotate:.6deg}
+.tt .res td div{border-top:0;background:linear-gradient(#FFE6D2ea,#FFE6D2ea),url(img/c/paper.webp) center/360px;box-shadow:4px 7px 0 #1a1a1a38,0 0 0 1px #1a1a1a14}
+/* 3 days: everything is on the board from the start */
+.js .stop .tx,.js .stop:nth-of-type(even) .tx{opacity:1;translate:none;transition:none}
+.js .stop .pol .scene{filter:none}
+.rd-line .pin{transition:none}
+
+/* skills: a spiral staircase; Lv.1 at the top, deeper = better; a man walks down it with the scroll (ref: spiral staircase) */
+.spl{position:relative;max-width:1060px;margin:clamp(30px,5vw,60px) auto 0;height:clamp(1100px,118vw,1320px);text-align:left}
+.spl .spiral{position:absolute;left:50%;top:0;height:calc(100% - 140px);width:auto;translate:-50% 0;filter:drop-shadow(6px 10px 0 #0006);pointer-events:none}
+.spl .walker{position:absolute;left:0;top:0;width:clamp(54px,5vw,72px);height:auto;z-index:3;pointer-events:none;filter:drop-shadow(3px 5px 0 #0007);will-change:transform}
+.sl{list-style:none;margin:0;padding:0}
+.sl li{position:absolute;top:var(--t);width:min(40%,400px)}
+.sl li:nth-child(odd){right:calc(50% + 130px)}.sl li:nth-child(even){left:calc(50% + 130px)}
+.sl .lv{display:grid;grid-template-columns:none;align-items:start;margin:0;gap:4px;padding:18px 24px 20px;background:#F6F0E4 url(img/c/paper.webp) center/400px;color:var(--ink);box-shadow:5px 8px 0 #0007;rotate:-1.5deg;position:absolute;z-index:4;filter:grayscale(1) brightness(.42);transition:filter .3s steps(3)}
+.sl li:nth-child(even).lv{rotate:1.5deg}
+.sl .lv.on{filter:none}
+.sl .mk::before,.sl .mk::after{display:none!important}
+.sl .lv .n{font:800 clamp(30px,3.4vw,44px)/1 var(--scrap);letter-spacing:.02em;color:var(--blue)}
+.sl .lv .t{font:800 clamp(20px,2vw,26px)/1.25 var(--scrap)}
+.sl .lv span{font-size:clamp(15px,1.4vw,17px);line-height:1.55;color:#3b3530}
+.sl .lv.deep{background:var(--orange) url(img/c/paper.webp) center/400px;background-blend-mode:multiply}
+.sl .lv.deep .n{color:var(--ink)}.sl .lv.deep span{color:#2a1d12}
+.sl .mk{left:50%!important;right:auto!important;width:auto;translate:-50% 0;z-index:4;white-space:nowrap;opacity:0;transition:opacity .3s steps(3)}
+.sl .mk.on{opacity:1}
+.sl .mk span{position:static;display:inline-block;translate:none;padding:8px 22px;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:400 clamp(17px,1.8vw,22px) var(--hand);rotate:-3deg}
+.spl-end{position:absolute;left:50%;bottom:0;translate:-50% 0;margin:0;text-align:center;font:800 clamp(18px,2vw,24px)/1.3 var(--scrap);color:var(--paper);opacity:.35;transition:opacity .3s steps(3)}
+.spl-end em{display:inline-block;margin-top:8px;padding:10px 26px 12px;font:400 clamp(26px,3.2vw,40px) var(--brush);font-style:normal;color:var(--ink);background:url(img/h/strip-orange.webp) center/100% 100%}
+.spl-end.on{opacity:1}
+@media (max-width:760px){
+  .spl{height:1500px}
+  .spl .spiral{left:10px;translate:none;width:108px;height:calc(100% - 170px);object-fit:fill}
+  .sl li,.sl li:nth-child(odd),.sl li:nth-child(even){left:128px;right:0;width:auto}
+  .spl .walker{width:46px}
+  .sl .lv{padding:14px 16px 16px}
+  .sl .mk{left:128px!important;translate:none;white-space:normal}
+  .spl-end{left:0;right:0;translate:none}
+}
 </style>
 <section class="paper seam" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
@@ -827,24 +860,25 @@ function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeigh
   pp.classList.toggle('held',f>.7);pp.style.setProperty('--fold',(-80*(1-f)+(p<1?Math.sin(p*Math.PI)*6:0)).toFixed(1)+'deg');pp.style.setProperty('--fold2',(-88*(1-clamp(f*1.25-.25))).toFixed(1)+'deg');});}
 
 /* ladder + climbing hamster */
-const levels=$$('#levels .lv'),ladder=$('#levels'),lad=$('#ladder'),climb=$('#climb'),ladPin=$('.lad-pin');let lastOn=-2;
-new ResizeObserver(()=>{lad.style.setProperty('--lph',ladPin.offsetHeight+'px');lastOn=-2;}).observe(document.querySelector('.lad-pin')||document.body);
-function ladderFrame(){const r=lad.getBoundingClientRect(),span=Math.max(1,r.height-ladPin.offsetHeight);const p=RM.matches?1:clamp((-r.top+innerHeight*.12)/span);const on=p<=0?0:Math.min(levels.length,1+Math.floor(p*levels.length));
-  if(on===lastOn)return;lastOn=on;levels.forEach((l,i)=>l.classList.toggle('on',i<on));$('#levels .mk.norm').classList.toggle('on',on>=2);$('#levels .mk.fin').classList.toggle('on',on>=levels.length);
-  const t=levels[Math.max(0,on-1)],P=ladPin.getBoundingClientRect(),T=t.getBoundingClientRect();
-  climb.style.left=(T.right-P.left+(innerWidth<=640?-climb.offsetWidth*.45:4)).toFixed(0)+'px';climb.style.top=(T.top-P.top-climb.offsetHeight+8).toFixed(0)+'px';climb.classList.toggle('on',on>0);}
+const levels=$$('#levels .lv'),lad=$('#ladder'),walker=$('#walker'),spiralImg=$('#ladder .spiral');let lastLad=-1;
+/* a man walks DOWN the spiral as you scroll; each level he passes turns on */
+function ladderFrame(){const r=lad.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.6-r.top)/(r.height*.86));if(Math.abs(p-lastLad)<.0006)return;lastLad=p;
+  const S=spiralImg.getBoundingClientRect(),y=p*S.height*.92,ph=(y/S.height)*3*2*Math.PI,x=S.left-r.left+S.width/2+Math.sin(ph)*S.width*.3,dir=Math.cos(ph)>=0?1:-1;
+  walker.style.transform=`translate3d(${(x-walker.offsetWidth/2).toFixed(1)}px,${(S.top-r.top+y-walker.offsetHeight*.92).toFixed(1)}px,0) scaleX(${dir})`;
+  levels.forEach(l=>{const on=p*100>=parseFloat(l.style.getPropertyValue('--t'))-3;if(l._on!==on){l._on=on;l.classList.toggle('on',on);}});
+  const n=$('#levels .mk.norm');n.classList.toggle('on',p>=.37);$('#ladder .spl-end').classList.toggle('on',p>=.9);}
 
 /* 3 days road: dotted path drawn by scroll, a hamster walks the tip, scraps pop when a day lands */
 const rd=$('#rd'),rdPath=$('#rdPath'),rdGhost=$('#rdGhost'),rdFibP=$('#rdFib');let rdLen=0;
-function drawRoad(){const R=rd.getBoundingClientRect();const hd=el=>{if(el.classList.contains('goal')){const b=el.getBoundingClientRect();return[b.left-R.left+b.width*.16,b.top-R.top+b.height*.62];}const st=el.parentElement.getBoundingClientRect();return[st.left-R.left+el.offsetLeft+el.offsetWidth/2,st.top-R.top+el.offsetTop+16];};const ps=$$('.pol',rd).map(hd);
+function drawRoad(){const R=rd.getBoundingClientRect();const hd=el=>{if(el.classList.contains('goal')){const b=el.getBoundingClientRect();return[b.left-R.left+b.width*.1,b.top-R.top+14];}const st=el.parentElement.getBoundingClientRect();return[st.left-R.left+el.offsetLeft+el.offsetWidth/2,st.top-R.top+el.offsetTop+16];};const ps=$$('.pol',rd).map(hd);
   ps.push(hd($('.goal',rd)));let d=`M${ps[0][0].toFixed(1)} ${ps[0][1].toFixed(1)}`;
   const narrow=R.width<560;for(let i=1;i<ps.length;i++){const[a,b]=ps[i-1],[c,e]=ps[i];if(narrow){const sx=i%2?R.width+34:-34;d+=` C${sx} ${(b+20).toFixed(1)},${sx} ${(e-20).toFixed(1)},${c.toFixed(1)} ${e.toFixed(1)}`;}else{const sag=Math.hypot(c-a,e-b)*.12;d+=` Q${((a+c)/2).toFixed(1)} ${(Math.max(b,e)+sag).toFixed(1)},${c.toFixed(1)} ${e.toFixed(1)}`;}}
-  rd.querySelector('svg').setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);rdPath.setAttribute('d',d);rdGhost.setAttribute('d',d);$('#rdFib').setAttribute('d',d);rdLen=rdPath.getTotalLength();rdPins.forEach(x=>x.remove());rdPins=ps.map(q=>{const im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('href','img/h/pinhead.webp');im.setAttribute('width','26');im.setAttribute('height','26');im.setAttribute('x',(q[0]-13).toFixed(1));im.setAttribute('y',(q[1]-13).toFixed(1));im.setAttribute('class','pin');rdSvg.append(im);return im;});rdPath.style.strokeDasharray=rdFibP.style.strokeDasharray=rdLen.toFixed(1);lastRd=-1;rdPinT=[];rdLUT=[];for(let i=0;i<=240;i++){const q=rdPath.getPointAtLength(rdLen*i/240);rdLUT.push([q.x,q.y]);}}
+  rd.querySelector('svg').setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);rdPath.setAttribute('d',d);rdGhost.setAttribute('d',d);$('#rdFib').setAttribute('d',d);rdLen=rdPath.getTotalLength();lastRd=-1;rdPins.forEach(x=>x.remove());rdPins=ps.map(q=>{const im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('href','img/h/pinhead.webp');im.setAttribute('width','26');im.setAttribute('height','26');im.setAttribute('x',(q[0]-13).toFixed(1));im.setAttribute('y',(q[1]-13).toFixed(1));im.setAttribute('class','pin');rdSvg.append(im);return im;});rdPath.style.strokeDasharray=rdFibP.style.strokeDasharray=rdLen.toFixed(1);lastRd=-1;rdPinT=[];rdLUT=[];for(let i=0;i<=240;i++){const q=rdPath.getPointAtLength(rdLen*i/240);rdLUT.push([q.x,q.y]);}}
 let rdLUT=[],rdPins=[],rdPinT=[];
 let lastWx=0;
 let lastRd=-1;const rdSvg=rd.querySelector('svg');
-function roadFrame(){const p=RM.matches?1:clamp((innerHeight*.62-(Y.rd-scrollY))/Y.rdH);if(Math.abs(p-lastRd)<.0008)return;lastRd=p;{const o=(rdLen*(1-p)).toFixed(1);rdPath.style.strokeDashoffset=o;rdFibP.style.strokeDashoffset=o;if(!rdPinT.length&&rdLUT.length){rdPinT=rdPins.map(im=>{const x=+im.getAttribute('x')+13,y=+im.getAttribute('y')+13;let bi=0,bd=1e9;rdLUT.forEach((q,i)=>{const d=(q[0]-x)**2+(q[1]-y)**2;if(d<bd){bd=d;bi=i;}});return bi/240;});}rdPins.forEach((im,i)=>{const on=p>0&&p>=(rdPinT[i]||0)-.004;if(im._on!==on){im._on=on;im.classList.toggle('on',on);}});}
-}
+function roadFrame(){if(lastRd===1)return;lastRd=1;rdPath.style.strokeDashoffset=rdFibP.style.strokeDashoffset='0';rdPins.forEach(im=>{im._on=true;im.classList.add('on');});}
+
 
 /* conspiracy-board thread through the pushpins (ref: red-string board) */
 /* only animate what is on screen (smooth scrolling on phones) */
