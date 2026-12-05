@@ -47,9 +47,10 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* real torn-paper seams (generated scans) */
 .seam{position:relative}
-.seam::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px;z-index:3;pointer-events:none;transform:scaleY(-1);background:url(img/h/edge-cream.webp) center top/1600px 100% repeat-x}
-.seam.dark::before{background-image:url(img/h/edge-black.webp)}
-.seam.hot::before{background:var(--orange) url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) center top/1600px 100% repeat-x;mask:url(img/h/edge-cream.webp) center top/1600px 100% repeat-x}
+.seam::before{content:"";position:absolute;left:0;right:0;top:-30px;height:40px;z-index:3;pointer-events:none;transform:scaleY(-1);background:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x}
+.seam::before{-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
+.seam.dark::before{background:url(img/h/edge-fib.webp) -437px top/3200px 100% repeat-x,#222 url(img/c/paper.webp) center/620px;background-blend-mode:normal,multiply;-webkit-mask:url(img/h/edge-black.webp) -437px top/3200px 100% repeat-x;mask:url(img/h/edge-black.webp) -437px top/3200px 100% repeat-x}
+.seam.hot::before{background:var(--orange) url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x,linear-gradient(transparent,#000 25%);-webkit-mask-composite:source-in;mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x,linear-gradient(transparent,#000 25%);mask-composite:intersect}
 /* section type */
 .h2{font:400 clamp(40px,6vw,84px)/1.28 var(--brush);text-wrap:balance;color:var(--ink)}
 .dark .h2{color:var(--paper)}
@@ -105,7 +106,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .stage>.layer{position:absolute;inset:0}
 .hero{z-index:2;display:grid;place-items:center;padding:84px var(--pad) 30px;padding-bottom:calc(100lvh - 100svh + 30px);text-align:center;overflow:visible!important;will-change:transform;backface-visibility:hidden}
-.hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:clamp(40px,5vw,70px);background:inherit;-webkit-mask:url(img/h/edge-cream.webp) top/1600px 100% repeat-x;mask:url(img/h/edge-cream.webp) top/1600px 100% repeat-x;filter:drop-shadow(0 8px 6px #0007);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:clamp(40px,5vw,70px);background:inherit;-webkit-mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;filter:drop-shadow(0 8px 6px #0007);pointer-events:none}
 .hero-copy{position:relative;z-index:4;width:min(100%,900px)}
 .kicker{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 3px;margin-bottom:clamp(8px,1.6vh,18px)}
 .rn{display:inline-block;padding:.06em .2em .1em;font:800 clamp(18px,2vw,28px)/1.15 var(--scrap);box-shadow:1px 2px 0 #0003}
@@ -188,7 +189,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @media (max-width:640px){.under .bst{width:30vw}.under .bst.pt{left:4vw;top:calc(50% + 70px)}.under .bst.mg{right:4vw;top:calc(50% - 190px)}}
 .under{z-index:1;display:grid;place-items:center;align-content:center;padding:90px var(--pad) 40px;text-align:center}
 .strip{position:relative;padding:clamp(20px,3vw,36px) clamp(26px,5vw,70px) clamp(18px,2.6vw,30px);background:var(--paper) url(img/c/paper.webp) center/500px;color:var(--ink);translate:0 calc((1 - var(--sp,1)) * 70vh);rotate:calc((1 - var(--sp,1)) * 6deg - 1.5deg)}
-.strip::before{content:"";position:absolute;left:0;right:0;top:-30px;height:32px;transform:scaleY(-1);background:url(img/h/edge-cream.webp) center top/1600px 100% repeat-x}
+.strip::before{content:"";position:absolute;left:0;right:0;top:-30px;height:32px;transform:scaleY(-1);background:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x}
 .strip h2{font:700 clamp(36px,6.6vw,100px)/1.05 var(--tech)}
 .strip .vs{display:inline-block;margin:0 .12em;padding:.02em .3em .1em;background:url(img/h/strip-orange.webp) center/100% 100%;font-size:.55em;vertical-align:.22em;rotate:-6deg}
 .strip p{margin-top:6px;font:400 clamp(17px,1.8vw,23px) var(--hand)}
@@ -263,38 +264,29 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .frame.one{max-width:920px;margin:clamp(30px,4vw,50px) auto 0;rotate:-.8deg}
 .frame.one .clip{width:150px;top:-40px}
 .frame.one figcaption{font-size:clamp(17px,1.8vw,22px)}
-/* a folder: the clip slides down out of its pocket as you scroll, then the stickers and the note slap on (ref: paper-archive landing page) */
-.fold{--pk:clamp(120px,14vw,170px);--tab:clamp(30px,3.4vw,44px);position:relative;max-width:980px;margin:0 auto}
-.fold-back,.fold-front{position:absolute;left:0;right:0;background:#C99A57 url(img/c/paper.webp) center/520px;background-blend-mode:multiply}
-.fold-back{top:0;height:calc(var(--tab) + var(--pk));z-index:1;filter:brightness(.8);--tw:max(33%,190px);clip-path:polygon(0 var(--tab),10px 6px,18px 0,calc(var(--tw) - 18px) 0,calc(var(--tw) - 10px) 6px,var(--tw) var(--tab),100% var(--tab),100% 100%,0 100%)}
-.fold-back span{position:absolute;left:24px;top:6px;font:700 clamp(12px,1.2vw,15px)/1.6 var(--tech);letter-spacing:.06em;color:#2b2016;filter:brightness(1.25)}
-.fold-front{top:calc(var(--tab) + 14px);height:var(--pk);z-index:3;clip-path:polygon(0 0,40% 0,43% 12px,57% 12px,60% 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 -18px 18px -12px #0004}
-.fold-front .lbl{position:absolute;left:50%;top:55%;translate:-50% -50%;display:grid;padding:.3em 1.2em .45em;background:#F6F0E4 url(img/c/paper.webp) center/300px;box-shadow:2px 3px 0 #0003;font:400 clamp(22px,2.6vw,34px)/1.1 var(--hand);color:var(--ink);text-align:center;rotate:-1.5deg;white-space:nowrap}
-.fold-front .lbl small{font:700 clamp(12px,1.2vw,15px) var(--scrap);color:#6a635b;margin-top:3px}
-.fold-papers{position:relative;z-index:2;padding-top:calc(var(--tab) + var(--pk) - 12px)}
-.fold .frame.one{width:92%;max-width:none;margin:0 auto;rotate:0deg;transform-origin:50% 0;will-change:transform}
+/* the comparison clip, with the note and a sticker slapped on when it comes into view */
+.fold{position:relative;max-width:940px;margin:0 auto}
+.fold .frame.one{width:calc(100% - 14px);max-width:none;margin:0 auto;rotate:-.8deg}
 .fst{position:absolute;height:auto;filter:drop-shadow(3px 6px 0 #0006);pointer-events:none;z-index:4}
-.fst.pc{width:clamp(100px,12vw,170px);right:-1%;bottom:-8%;rotate:6deg}
+.fst.pc{width:clamp(100px,12vw,170px);right:-2%;bottom:-10%;rotate:6deg}
 .fst.ham{width:clamp(80px,9vw,130px);right:1%;top:calc(var(--tab) - 30px);rotate:8deg}
 .slip{position:relative;z-index:2;width:fit-content;max-width:92%;margin:18px auto 0 6%;padding:.4em 1em .5em;background:#F6F0E4 url(img/c/paper.webp) center/300px;color:var(--ink);font:400 clamp(22px,2.8vw,38px)/1.25 var(--hand);rotate:2.5deg;box-shadow:3px 6px 0 #0006}
 .slip::before{content:"";position:absolute;top:-14px;left:50%;width:84px;height:26px;translate:-50% 0;background:url(img/h/tape.webp) center/100% 100%;rotate:-4deg}
 .js .fold .fst,.js .vs-after .slip{opacity:0;scale:1.6;transition:opacity .2s steps(2),scale .45s steps(5,end)}
 .js .fold.open .fst,.js .vs-after.open .slip{opacity:1;scale:1}
 .js .fold.open .fst.pc{transition-delay:.1s}.js .vs-after.open .slip{transition-delay:.2s}
-@media (max-width:640px){.fold{--pk:112px}.slip{margin:36px auto 0 2%;font-size:22px}.fst.pc{width:22vw;bottom:-14%}.fst.ham{width:20vw}}
+@media (max-width:640px){.slip{margin:36px auto 0 2%;font-size:22px}.fst.pc{width:22vw;bottom:-14%}.fst.ham{width:20vw}}
 @media (max-width:640px){.frame figcaption{flex-direction:column;gap:0;font-size:14px}}
 </style>
 <section class="dark" id="vs" aria-label="เปรียบเทียบผลงาน ไม่ใช้ AI กับใช้ AI">
   <div class="wrap">
     <div class="fold" id="fold">
-      <div class="fold-back" aria-hidden="true"><span>AI KICKSTARTER 3</span></div>
       <div class="fold-papers">
         <figure class="frame one" id="foldPaper">
           <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
           <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
         </figure>
       </div>
-      <div class="fold-front" aria-hidden="true"><span class="lbl">คลิปเปรียบเทียบ<small>ไม่ใช้ AI vs ใช้ AI</small></span></div>
       <img class="fst pc" src="img/h/st-pc.webp" alt="" width="420" height="416">
     </div>
     <div class="vs-after"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
@@ -559,7 +551,7 @@ dialog.sheet::after{content:"";position:absolute;left:30px;top:0;bottom:0;width:
 @keyframes breathe{0%,100%{opacity:.55;transform:scaleX(.9)}50%{opacity:1;transform:scaleX(1.08)}}
 .aurora-tear .sp{position:absolute;top:58%;width:5px;height:5px;border-radius:50%;background:radial-gradient(#fffbe8,#ffcf5a 50%,transparent 72%);opacity:0;animation:spark 4s ease-out infinite;will-change:transform,opacity}
 @keyframes spark{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-90px) scale(1.2);opacity:0}}
-#register{z-index:2;-webkit-mask:url(img/h/edge-up.webp) top/1600px 60px repeat-x,linear-gradient(#000,#000) 0 58px/100% calc(100% - 58px) no-repeat;mask:url(img/h/edge-up.webp) top/1600px 60px repeat-x,linear-gradient(#000,#000) 0 58px/100% calc(100% - 58px) no-repeat}
+#register{z-index:2;-webkit-mask:url(img/h/edge-up.webp) -437px top/3200px 60px repeat-x,linear-gradient(#000,#000) 0 58px/100% calc(100% - 58px) no-repeat;mask:url(img/h/edge-up.webp) -437px top/3200px 60px repeat-x,linear-gradient(#000,#000) 0 58px/100% calc(100% - 58px) no-repeat}
 #register::after{content:"";position:absolute;left:0;right:0;top:0;height:160px;background:linear-gradient(#ffcf6a99,#ffb34a33 45%,transparent);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.aurora-tear .glow,.aurora-tear .sp{animation:none}.js .ready i{opacity:1;transform:none}}
 #register .kicker .rn{font-size:clamp(30px,5vw,64px)}
@@ -604,7 +596,7 @@ dialog.sheet::after{content:"";position:absolute;left:30px;top:0;bottom:0;width:
 .fq button i{flex:none;display:grid;place-items:center;width:44px;height:30px;background:url(img/h/strip-orange.webp) center/100% 100%;font-style:normal;font-size:20px;transition:rotate .25s steps(3)}
 .fq button[aria-expanded=true] i{rotate:45deg}
 .fq .a{padding:0 18px 18px;font-size:16px}
-footer{padding:40px 0 110px;background:var(--ink);color:#D8D2C6;font-size:14px}
+footer{padding:52px 0 110px;background:var(--ink);color:#D8D2C6;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--paper)}
 .bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:var(--paper) url(img/c/paper.webp) center/400px;box-shadow:4px 5px 0 var(--ink);translate:0 140%;transition:translate .3s steps(4,end)}
@@ -621,7 +613,7 @@ footer a{color:var(--paper)}
 </section>
 </main>
 
-<footer><div class="wrap"><p>ภาพประกอบในหน้านี้ทำจากมาสคอต Hamster Hub และภาพที่สร้างด้วย AI</p><p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p></div></footer>
+<footer class="seam dark"><div class="wrap"><p>ภาพประกอบในหน้านี้ทำจากมาสคอต Hamster Hub และภาพที่สร้างด้วย AI</p><p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p></div></footer>
 <div class="bar"><div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. 2569</small></div><a class="pbtn ink" href="#register">สมัคร</a></div>
 
 <script>
@@ -743,13 +735,10 @@ function ripFrame(){const span=Y.ripH-innerHeight;const p=RM.matches?0:clamp((sc
   const fo=clamp(e*25).toFixed(2);if(fibT&&fibT._o!==fo){fibT.style.opacity=fibB.style.opacity=fibT._o=fo;}
   const sp=RM.matches?1:(1-Math.pow(1-s,3)).toFixed(3);under.style.setProperty('--sp',sp);}
 
-/* the clip slides down out of the folder pocket: it starts small behind the front, its top never rises above the pocket, so no edge is ever cut */
-const fold=$('#fold'),paper=$('#foldPaper'),front=$('.fold-front',fold),vsAfter=$('.vs-after');let lastFold=-1,fp0={dy:0,s0:.3};
-function layoutFold(){paper.style.transform='none';const F=fold.getBoundingClientRect(),P=paper.getBoundingClientRect(),R=front.getBoundingClientRect();
-  fp0={dy:(R.top+8)-P.top,s0:Math.min(.34,(R.height-18)/P.height)};lastFold=-1;}
-function foldFrame(){const p=RM.matches?1:clamp((innerHeight*.86-(Y.fold-scrollY))/(innerHeight*.62));if(Math.abs(p-lastFold)<.0008)return;lastFold=p;
-  const f=p*p*(3-2*p);paper.style.transform=f>=1?'none':`translate3d(0,${(fp0.dy*(1-f)).toFixed(1)}px,0) scale(${(fp0.s0+(1-fp0.s0)*f).toFixed(4)}) rotate(${(-4*(1-f)).toFixed(2)}deg)`;
-  const op=f>.9;fold.classList.toggle('open',op);vsAfter.classList.toggle('open',op);}
+/* the clip: note and sticker slap on once it is in view */
+const fold=$('#fold'),vsAfter=$('.vs-after');let lastFold=-1;
+function layoutFold(){lastFold=-1;}
+function foldFrame(){const p=RM.matches?1:clamp((innerHeight*.86-(Y.fold-scrollY))/(innerHeight*.5));const op=p>.45;if(op===(lastFold>.45))return;lastFold=p;fold.classList.toggle('open',op);vsAfter.classList.toggle('open',op);}
 
 /* pop-up book headers (ref: pop-up castle) */
 const pops=$$('.popup');
