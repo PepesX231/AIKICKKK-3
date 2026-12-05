@@ -174,12 +174,10 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   .hside .hlab{font-size:16px}.hside.web .hlab{bottom:4%}.hside.game .hlab{bottom:0}}
 @media (max-width:860px) and (max-height:740px){.hside.wu,.hside.gt{display:none}.hside.wp{width:min(40vw,170px)}.hside.gc{width:min(42vw,180px)}}
 /* the hero tears in two along a ragged line with white paper fibres (ref: torn poster reveal) */
-.heroB{visibility:hidden;pointer-events:none}
+.heroB{z-index:1;pointer-events:none;clip-path:var(--clipB)}
 .heroB *{animation:none!important;transition:none!important}
-.torn .heroB{visibility:visible}.heroB .pbtn{pointer-events:auto}
-.torn #hero{clip-path:var(--clipT)}.torn .heroB{clip-path:var(--clipB)}
-.torn .hero::after{display:none}
-.tearsh{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none;visibility:hidden;will-change:transform}.torn .tearsh{visibility:visible}
+.heroB .pbtn{pointer-events:auto}
+.tearsh{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none;will-change:transform}
 .tearfib{position:absolute;left:0;top:0;width:100%;height:100%;z-index:7;overflow:visible;pointer-events:none;opacity:var(--fo,0)}
 .under .bst{position:absolute;width:clamp(110px,13vw,200px);height:auto;filter:drop-shadow(3px 6px 0 #0006);opacity:var(--sp,1);scale:calc(.6 + var(--sp,1) * .4)}
 .under .bst.pt{left:calc(50% - min(44vw,560px));top:calc(50% + clamp(20px,4vw,60px));rotate:-14deg}
@@ -208,9 +206,9 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
       </div>
     </section>
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
-      <figure class="hside web wp" aria-hidden="true"><img src="img/h/wx-laptops.webp" alt="" width="640" height="370"><span class="hlab">สายเว็บ</span></figure>
+      <figure class="hside web wp" aria-hidden="true"><img src="img/h/wx-laptops.webp" alt="" width="640" height="370"></figure>
       <figure class="hside web wu" aria-hidden="true"><img src="img/h/wd-ui.webp" alt="" width="448" height="453"></figure>
-      <figure class="hside game gc" aria-hidden="true"><img src="img/h/gx-build.webp" alt="" width="640" height="404"><span class="hlab">สายเกม</span></figure>
+      <figure class="hside game gc" aria-hidden="true"><img src="img/h/gx-build.webp" alt="" width="640" height="404"></figure>
       <figure class="hside game gt" aria-hidden="true"><img src="img/h/gx-hermit.webp" alt="" width="464" height="632"></figure>
       <div class="hero-copy">
         <p class="kicker" data-ransom aria-label="AI KICKSTARTER 3">AI KICKSTARTER 3</p>
@@ -294,7 +292,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         </figure>
       </div>
       <div class="fold-front" aria-hidden="true"><span class="lbl">คลิปเปรียบเทียบ<small>ไม่ใช้ AI vs ใช้ AI</small></span></div>
-      <img class="fst ham" src="img/h/st-grad.webp" alt="" width="486" height="718">
       <img class="fst pc" src="img/h/st-pc.webp" alt="" width="420" height="416">
     </div>
     <div class="vs-after"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
@@ -385,8 +382,8 @@ th.w .rider{right:2%}th.g .rider{left:2%}
     <h2 class="h2" id="tracks-title">สายไหนเหมาะกับเรา?</h2>
     <table class="tt" aria-labelledby="tracks-title">
       <thead><tr>
-        <th class="w" id="tw" scope="col"><div class="popup"><img class="base" src="img/h/wx-layers.webp" alt="ภาพร่างออกแบบหน้าเว็บ แยกเป็นชั้น พร้อมหน้าจอมือถือ" width="600" height="610" loading="lazy"><img class="rider" src="img/h/st-cheer.webp" alt="" width="499" height="713" loading="lazy"></div><h3>สายเว็บ</h3></th>
-        <th class="g" id="tg" scope="col"><div class="popup"><img class="base" src="img/h/gx-level.webp" alt="ภาพร่างออกแบบด่านเกม มุมมองสามมิติ พร้อมแผนผังด่าน" width="600" height="824" loading="lazy"><img class="rider" src="img/h/st-gamer2.webp" alt="" width="376" height="417" loading="lazy"></div><h3>สายเกม</h3></th>
+        <th class="w" id="tw" scope="col"><div class="popup"><img class="base" src="img/h/wx-layers.webp" alt="ภาพร่างออกแบบหน้าเว็บ แยกเป็นชั้น พร้อมหน้าจอมือถือ" width="600" height="610" loading="lazy"></div><h3>สายเว็บ</h3></th>
+        <th class="g" id="tg" scope="col"><div class="popup"><img class="base" src="img/h/gx-level.webp" alt="ภาพร่างออกแบบด่านเกม มุมมองสามมิติ พร้อมแผนผังด่าน" width="600" height="824" loading="lazy"></div><h3>สายเกม</h3></th>
       </tr></thead>
       <tbody>
         <tr class="hd" data-io><th colspan="2" id="h1"><span>เหมาะกับใคร<small>ดูว่าเราเป็นคนแบบไหน</small></span><svg class="arw l" viewBox="0 0 100 70" aria-hidden="true"><path class="scribble draw" d="M98 6 C 60 4, 22 14, 14 62 M3 48 L14 64 L27 50"/></svg><svg class="arw r" viewBox="0 0 100 70" aria-hidden="true"><path class="scribble draw" d="M98 6 C 60 4, 22 14, 14 62 M3 48 L14 64 L27 50"/></svg></th></tr>
@@ -453,7 +450,7 @@ th.w .rider{right:2%}th.g .rider{left:2%}
     <div class="rd" id="rd">
       <svg class="rd-line" aria-hidden="true"><defs><pattern id="pRoad" patternUnits="userSpaceOnUse" width="300" height="70"><image href="img/h/strip-orange.webp" x="-20" y="-10" width="340" height="90" preserveAspectRatio="none"/></pattern></defs><path class="ghost" id="rdGhost"/><path class="fib" id="rdFib"/><path class="ink" id="rdPath"/></svg>
       <article class="stop" data-io>
-        <button class="pol" type="button" data-sheet="sh-1" aria-label="วันที่ 1 ดูรายละเอียด"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><figure><div class="scene"><img src="img/h/cork.webp" alt="" width="760" height="934" style="width:70%;left:15%;top:5%"><img src="img/h/st-peek.webp" alt="" width="195" height="166" style="width:40%;right:4%;bottom:3%"></div><figcaption>บอร์ดไอเดียวันแรก</figcaption></figure></button>
+        <button class="pol" type="button" data-sheet="sh-1" aria-label="วันที่ 1 ดูรายละเอียด"><img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177"><figure><div class="scene"><img src="img/h/cork.webp" alt="" width="760" height="934" style="width:70%;left:15%;top:5%"></div><figcaption>บอร์ดไอเดียวันแรก</figcaption></figure></button>
         <div class="tx"><p class="d"><span class="brush">11</span><small>ธ.ค.<br>วันที่ 1 ศุกร์</small></p><h3>เลือก Route แล้ววางไอเดีย</h3><p>ตั้งเป้าผลงานชิ้นแรก แล้วเตรียม AI Agent กับเครื่องมือของ Route นั้น</p><button class="pbtn" type="button" data-sheet="sh-1" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
       <article class="stop" data-io>
@@ -496,9 +493,9 @@ dialog.sheet::after{content:"";position:absolute;left:30px;top:0;bottom:0;width:
 @media (max-width:560px){.sheet ol.steps{grid-template-columns:1fr}.sheet .in{padding:28px 14px 24px 40px}dialog.sheet::after{left:24px}}
 @media (prefers-reduced-motion:reduce){dialog.sheet[open],.sheet[open] ol.steps li{animation:none}}
 </style>
-<dialog class="sheet wide" id="sh-1" aria-labelledby="sh-1-t"><img class="peek" src="img/h/st-peek.webp" alt="" aria-hidden="true"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><p class="day"><b>วันที่ 1</b><span>ศุกร์ 11 ธ.ค.</span></p><h3 id="sh-1-t">เลือก Route แล้ววางไอเดีย</h3><ol class="steps"><li>เลือก Route</li><li>หาไอเดีย</li><li>ตั้งค่าเครื่องมือ</li></ol><p>เลือกสายเว็บหรือสายเกม แล้วกำหนดว่าอยากให้ผลงานชิ้นแรกทำอะไรได้ จากนั้นเตรียม AI Agent และเครื่องมือที่ใช้ใน Route นั้น</p><h4 class="rt-h" id="routes-title">เลือก Route ที่อยากทำ</h4><p style="margin-top:4px">กดเปิดแต่ละ Route เพื่อดูขั้นตอนและผลงานที่ได้</p><div class="folder"><div class="tabs" role="tablist" aria-label="เลือกสาย" id="tabs"></div><div class="folder-body" role="tabpanel" id="panel"></div></div><small>ตารางเวลาละเอียดจะประกาศอีกครั้ง</small></div></dialog>
-<dialog class="sheet" id="sh-2" aria-labelledby="sh-2-t"><img class="peek" src="img/h/st-grey.webp" alt="" aria-hidden="true"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><p class="day"><b>วันที่ 2</b><span>เสาร์ 12 ธ.ค.</span></p><h3 id="sh-2-t">ลงมือทำต้นแบบ</h3><ol class="steps"><li>ร่างแบบ</li><li>สร้างต้นแบบ</li><li>ทดสอบ</li></ol><p>สายเว็บวาง Flow แล้วลองใช้หน้าเว็บจริง สายเกมกำหนด Core Mechanic และ Game Loop แล้วทดสอบว่าต้นแบบเล่นได้ตามที่คิดไว้</p><small>ตารางเวลาละเอียดจะประกาศอีกครั้ง</small></div></dialog>
-<dialog class="sheet" id="sh-3" aria-labelledby="sh-3-t"><img class="peek" src="img/h/st-cheer.webp" alt="" aria-hidden="true"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><p class="day"><b>วันที่ 3</b><span>อาทิตย์ 13 ธ.ค.</span></p><h3 id="sh-3-t">ปรับและโชว์ผลงาน</h3><ol class="steps"><li>เก็บรายละเอียด</li><li>เตรียมเดโม</li><li>นำเสนอ</li></ol><p>ทดสอบและแก้จุดที่ยังติดขัด เตรียมเดโมเพื่อเล่าว่าสร้างอะไรและทำงานอย่างไร บาง Route มีขั้นตอน Deploy หรือ Publish ด้วย</p><small>ตารางเวลาละเอียดจะประกาศอีกครั้ง</small></div></dialog>
+<dialog class="sheet wide" id="sh-1" aria-labelledby="sh-1-t"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><p class="day"><b>วันที่ 1</b><span>ศุกร์ 11 ธ.ค.</span></p><h3 id="sh-1-t">เลือก Route แล้ววางไอเดีย</h3><ol class="steps"><li>เลือก Route</li><li>หาไอเดีย</li><li>ตั้งค่าเครื่องมือ</li></ol><p>เลือกสายเว็บหรือสายเกม แล้วกำหนดว่าอยากให้ผลงานชิ้นแรกทำอะไรได้ จากนั้นเตรียม AI Agent และเครื่องมือที่ใช้ใน Route นั้น</p><h4 class="rt-h" id="routes-title">เลือก Route ที่อยากทำ</h4><p style="margin-top:4px">กดเปิดแต่ละ Route เพื่อดูขั้นตอนและผลงานที่ได้</p><div class="folder"><div class="tabs" role="tablist" aria-label="เลือกสาย" id="tabs"></div><div class="folder-body" role="tabpanel" id="panel"></div></div><small>ตารางเวลาละเอียดจะประกาศอีกครั้ง</small></div></dialog>
+<dialog class="sheet" id="sh-2" aria-labelledby="sh-2-t"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><p class="day"><b>วันที่ 2</b><span>เสาร์ 12 ธ.ค.</span></p><h3 id="sh-2-t">ลงมือทำต้นแบบ</h3><ol class="steps"><li>ร่างแบบ</li><li>สร้างต้นแบบ</li><li>ทดสอบ</li></ol><p>สายเว็บวาง Flow แล้วลองใช้หน้าเว็บจริง สายเกมกำหนด Core Mechanic และ Game Loop แล้วทดสอบว่าต้นแบบเล่นได้ตามที่คิดไว้</p><small>ตารางเวลาละเอียดจะประกาศอีกครั้ง</small></div></dialog>
+<dialog class="sheet" id="sh-3" aria-labelledby="sh-3-t"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><p class="day"><b>วันที่ 3</b><span>อาทิตย์ 13 ธ.ค.</span></p><h3 id="sh-3-t">ปรับและโชว์ผลงาน</h3><ol class="steps"><li>เก็บรายละเอียด</li><li>เตรียมเดโม</li><li>นำเสนอ</li></ol><p>ทดสอบและแก้จุดที่ยังติดขัด เตรียมเดโมเพื่อเล่าว่าสร้างอะไรและทำงานอย่างไร บาง Route มีขั้นตอน Deploy หรือ Publish ด้วย</p><small>ตารางเวลาละเอียดจะประกาศอีกครั้ง</small></div></dialog>
 
 <!-- ============ ROUTES ============ -->
 <style>
@@ -581,10 +578,6 @@ dialog.sheet::after{content:"";position:absolute;left:30px;top:0;bottom:0;width:
 </style>
 <div class="aurora-tear" aria-hidden="true"><div class="glow"></div><i class="sp" style="left:14%;animation-delay:0s"></i><i class="sp" style="left:27%;animation-delay:1.6s"></i><i class="sp" style="left:41%;animation-delay:0.7s"></i><i class="sp" style="left:58%;animation-delay:2.3s"></i><i class="sp" style="left:72%;animation-delay:1.1s"></i><i class="sp" style="left:86%;animation-delay:2.8s"></i></div>
 <section class="hot" id="register" aria-labelledby="reg-title">
-  <img class="stk peeker" style="left:12%;--r:-4deg;rotate:-4deg" src="img/h/st-peek.webp" alt="" width="195" height="166" aria-hidden="true">
-  <img class="stk peeker" style="right:14%;--r:5deg;rotate:5deg;width:clamp(70px,8vw,110px)" src="img/h/st-grey.webp" alt="" width="262" height="238" aria-hidden="true">
-  <img class="stk side-st boil" style="left:3%;--r:-6deg;rotate:-6deg" src="img/h/st-cheer.webp" alt="" width="499" height="713" aria-hidden="true">
-  <img class="stk side-st boil" style="right:3%;--r:6deg;rotate:6deg" src="img/h/st-jump.webp" alt="" width="535" height="699" aria-hidden="true">
   <div class="wrap">
     <h2 class="ready" id="reg-title" aria-label="พร้อมหรือยัง?"><span aria-hidden="true">พร้อม</span><span aria-hidden="true">หรือยัง</span><span class="q" aria-hidden="true">?</span></h2>
     <p class="reg-when">3 วัน 11–13 ธ.ค. 2569 สายเกมและสายเว็บ</p>
@@ -678,6 +671,7 @@ function layoutHeadline(){
   const tw=fs*(mob?1.5:1.7),th=fs*(mob?.5:.52),tx=X+W*k-tw*(mob?.8:.62),ty=Y-fs*1.02;const g=mk('g',{transform:`rotate(14 ${(tx+tw/2).toFixed(1)} ${(ty+th/2).toFixed(1)})`});
   g.append(mk('image',{href:'img/h/tape.webp',x:tx.toFixed(1),y:ty.toFixed(1),width:tw.toFixed(1),height:th.toFixed(1),preserveAspectRatio:'none'}));
   g.append(mk('text',{class:'tp',x:(tx+tw/2).toFixed(1),y:(ty+th*.74).toFixed(1),'font-size':(fs*.4).toFixed(1),'text-anchor':'middle',fill:'#1A1A1A'},'ใน 3 วัน'));tapeG.append(g);
+  {const Bb=box.getBoundingClientRect();BX={l:Bb.left-H.left,t:Bb.top-H.top,w:Bb.width,h:Bb.height};}
   {const fr=$('#fRag');fr.setAttribute('width',(H.width+120).toFixed(0));fr.setAttribute('height',(H.height+120).toFixed(0));}
   const w=mob?Math.max(40,fs*.55):Math.max(50,Math.min(110,fs*.62));rib.setAttribute('stroke-width',w);mp.setAttribute('stroke-width',w);fib.setAttribute('stroke-width',(w+Math.max(8,fs*.12)).toFixed(1));}
 
@@ -705,8 +699,8 @@ hero.addEventListener('pointerleave',()=>{target=null;});
 function ribPath(){if(pts.length<2)return'';let d=`M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
   for(let i=1;i<pts.length-1;i++){const m={x:(pts[i].x+pts[i+1].x)/2,y:(pts[i].y+pts[i+1].y)/2};d+=` Q${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${m.x.toFixed(1)} ${m.y.toFixed(1)}`;}
   const l=pts[pts.length-1];return d+` L${l.x.toFixed(1)} ${l.y.toFixed(1)}`;}
-function tickRibbon(now){if(!auto&&now-lastMove>2600)auto=true;const H=hero.getBoundingClientRect(),B=box.getBoundingClientRect();
-  if(auto||RM.matches){const t=now/1000,cx=B.left-H.left+B.width*.5,cy=B.top-H.top+B.height*.55,m=innerWidth<640;target={x:cx+Math.sin(t*.9)*B.width*(m?.4:.46),y:cy+Math.sin(t*1.7)*B.height*(m?.3:.36)};}
+let BX={l:0,t:0,w:1,h:1};function tickRibbon(now){if(!auto&&now-lastMove>2600)auto=true;const B=BX;
+  if(auto||RM.matches){const t=now/1000,cx=B.l+B.w*.5,cy=B.t+B.h*.55,m=innerWidth<640;target={x:cx+Math.sin(t*.9)*B.w*(m?.4:.46),y:cy+Math.sin(t*1.7)*B.h*(m?.3:.36)};}
   if(target){head=head?{x:lerp(head.x,target.x,.28),y:lerp(head.y,target.y,.28)}:{...target};const last=pts[pts.length-1];if(!last||Math.hypot(head.x-last.x,head.y-last.y)>6)pts.push({...head});}
   const idle=!auto&&(now-lastMove>500||!target);let len=0;
   for(let i=pts.length-1;i>0;i--){len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);if(len>(auto?(innerWidth<640?360:780):1050)){pts.splice(0,i);break;}}
@@ -729,32 +723,32 @@ function layoutTear(){if(RM.matches)return;fibT&&fibT.remove();heroB&&heroB.remo
   const bandT='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.slice().reverse().map(q=>`${q[0].toFixed(1)} ${(q[1]-8-r()*20).toFixed(1)}`).join(' L')+'Z';
   const bandB='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.slice().reverse().map(q=>`${q[0].toFixed(1)} ${(q[1]+5+r()*10).toFixed(1)}`).join(' L')+'Z';
   heroB=noID(hero.cloneNode(true));heroB.classList.add('heroB');heroB.removeAttribute('aria-labelledby');heroB.setAttribute('aria-hidden','true');heroB.style.cssText=`--clipB:${clipB}`;
-  $$('.sr,.hl-svg',heroB).forEach(x=>x.remove());$$('a',heroB).forEach(a=>a.tabIndex=-1);$$('.scribble',heroB).forEach(q=>{q.style.strokeDashoffset=0;});
+  $$('.sr',heroB).forEach(x=>x.remove());{const d=$('.hl-svg defs',heroB);d&&d.remove();}$$('a',heroB).forEach(a=>a.tabIndex=-1);$$('.scribble',heroB).forEach(q=>{q.style.strokeDashoffset=0;});
   fibT=fibSvg(W,Ht,bandT,true);fibB=fibSvg(W,Ht,bandB,false);hero.append(fibT);heroB.append(fibB);hero.after(heroB);
   shT&&shT.remove();shB&&shB.remove();const ptsT=line.map(q=>`${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
   shT=mk('svg',{class:'tearsh',viewBox:`0 0 ${W} ${Ht}`,'aria-hidden':'true'});shT.append(mk('polygon',{points:`-60,-400 ${W+60},-400 ${W+60},${line[n][1]} ${line.slice().reverse().map(q=>`${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ')} -60,${line[0][1]}`,fill:'#000',opacity:'.6',transform:'translate(0 14)',style:'filter:blur(12px)'}));
   shB=mk('svg',{class:'tearsh',viewBox:`0 0 ${W} ${Ht}`,'aria-hidden':'true'});shB.append(mk('polygon',{points:`-60,${line[0][1]} ${ptsT} ${W+60},${line[n][1]} ${W+60},${Ht+400} -60,${Ht+400}`,fill:'#000',opacity:'.45',transform:'translate(0 -6)',style:'filter:blur(10px)'}));
-  under.after(shT,shB);torn=false;stage.classList.remove('torn');lastRip=-1;}
-function setTorn(on){if(on===torn||!heroB)return;torn=on;if(on){const o=$('.hl-svg',heroB);o&&o.remove();const c=noID(svg.cloneNode(true));$('defs',c).remove();heroB.insertBefore(c,fibB);}stage.classList.toggle('torn',on);}
-function ripFrame(){const r=rip.getBoundingClientRect(),span=r.height-innerHeight;const p=RM.matches?0:clamp(-r.top/span);if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
+  under.after(shT,shB);torn=false;hero.style.clipPath='';lastRip=-1;}
+function setTorn(on){if(on===torn||!heroB)return;torn=on;if(on){const c=$$('.hl-svg>path',heroB),d=rib.getAttribute('d')||'';c.forEach(x=>x.setAttribute('d',d));const m=$('.hl-svg mask path',heroB);m&&m.setAttribute('d',d);}hero.style.clipPath=on?'var(--clipT)':'';}
+function ripFrame(){const span=Y.ripH-innerHeight;const p=RM.matches?0:clamp((scrollY-Y.rip)/span);if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
   const e=clamp((p-.12)/.5),s=clamp((p-.2)/.4);const ee=e*e*(3-2*e);setTorn(e>0);
   if(e<=0){hero.style.transform='none';if(heroB)heroB.style.transform='none';if(shT){shT.style.transform=shB.style.transform='none';}}
   else{const d=ee*innerHeight*.78,tT=`translate3d(${(-ee*14).toFixed(1)}px,${(-d-ee*30).toFixed(1)}px,0) rotate(${(-ee*4.2).toFixed(2)}deg)`,tB=`translate3d(${(ee*10).toFixed(1)}px,${(d+ee*innerHeight*.3).toFixed(1)}px,0) rotate(${(ee*3).toFixed(2)}deg)`;
     hero.style.transform=tT;if(heroB)heroB.style.transform=tB;if(shT){shT.style.transform=tT;shB.style.transform=tB;}}
-  const fo=clamp(e*25).toFixed(2);hero.style.setProperty('--fo',fo);if(heroB)heroB.style.setProperty('--fo',fo);
-  const sp=RM.matches?1:(1-Math.pow(1-s,3)).toFixed(3);strip.style.setProperty('--sp',sp);under.style.setProperty('--sp',sp);}
+  const fo=clamp(e*25).toFixed(2);if(fibT&&fibT._o!==fo){fibT.style.opacity=fibB.style.opacity=fibT._o=fo;}
+  const sp=RM.matches?1:(1-Math.pow(1-s,3)).toFixed(3);under.style.setProperty('--sp',sp);}
 
 /* the clip slides down out of the folder pocket: it starts small behind the front, its top never rises above the pocket, so no edge is ever cut */
 const fold=$('#fold'),paper=$('#foldPaper'),front=$('.fold-front',fold),vsAfter=$('.vs-after');let lastFold=-1,fp0={dy:0,s0:.3};
 function layoutFold(){paper.style.transform='none';const F=fold.getBoundingClientRect(),P=paper.getBoundingClientRect(),R=front.getBoundingClientRect();
   fp0={dy:(R.top+8)-P.top,s0:Math.min(.34,(R.height-18)/P.height)};lastFold=-1;}
-function foldFrame(){const r=fold.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.86-r.top)/(innerHeight*.62));if(Math.abs(p-lastFold)<.0008)return;lastFold=p;
+function foldFrame(){const p=RM.matches?1:clamp((innerHeight*.86-(Y.fold-scrollY))/(innerHeight*.62));if(Math.abs(p-lastFold)<.0008)return;lastFold=p;
   const f=p*p*(3-2*p);paper.style.transform=f>=1?'none':`translate3d(0,${(fp0.dy*(1-f)).toFixed(1)}px,0) scale(${(fp0.s0+(1-fp0.s0)*f).toFixed(4)}) rotate(${(-4*(1-f)).toFixed(2)}deg)`;
   const op=f>.9;fold.classList.toggle('open',op);vsAfter.classList.toggle('open',op);}
 
 /* pop-up book headers (ref: pop-up castle) */
 const pops=$$('.popup');
-function popFrame(){pops.forEach(pp=>{const r=pp.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.95-r.top)/(innerHeight*.5));const f=1-Math.pow(1-p,3);
+function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeight*.95-(Y.pops[i]-scrollY))/(innerHeight*.5));const f=1-Math.pow(1-p,3);
   pp.style.setProperty('--fold',(-80*(1-f)+(p<1?Math.sin(p*Math.PI)*6:0)).toFixed(1)+'deg');pp.style.setProperty('--fold2',(-88*(1-clamp(f*1.25-.25))).toFixed(1)+'deg');});}
 
 /* ladder + climbing hamster */
@@ -772,17 +766,20 @@ function drawRoad(){const R=rd.getBoundingClientRect();const ps=$$('.pol',rd).ma
 let rdLUT=[];
 let lastWx=0;
 let lastRd=-1;const rdSvg=rd.querySelector('svg');
-function roadFrame(){const r=rd.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.62-r.top)/r.height);if(Math.abs(p-lastRd)<.0008)return;lastRd=p;rdSvg.style.setProperty('--rdp',(100-p*100).toFixed(2)+'%');
+function roadFrame(){const p=RM.matches?1:clamp((innerHeight*.62-(Y.rd-scrollY))/Y.rdH);if(Math.abs(p-lastRd)<.0008)return;lastRd=p;rdSvg.style.setProperty('--rdp',(100-p*100).toFixed(2)+'%');
 }
 
 /* conspiracy-board thread through the pushpins (ref: red-string board) */
 /* only animate what is on screen (smooth scrolling on phones) */
+const Y={};const docTop=el=>el.getBoundingClientRect().top+scrollY;
+function measureY(){Y.rip=docTop(rip);Y.ripH=rip.offsetHeight;Y.fold=docTop(fold);Y.pops=pops.map(docTop);Y.rd=docTop(rd);Y.rdH=rd.offsetHeight;lastRip=lastFold=lastRd=-1;}
+new ResizeObserver(()=>measureY()).observe(document.body);
 const vis={top:true};const vio=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.dataset.v]=e.isIntersecting;}),{rootMargin:'150px 0px'});
 [[rip,'top'],[rd,'rd'],[lad,'lad'],[$('#tracks'),'pop'],[fold,'fold']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
 if(!FINE.matches){$('#ragNoise').setAttribute('numOctaves','1');document.documentElement.classList.add('touch');}
 let ribTick=0;
 let started=false;function frame(now){if(vis.top){if(!torn&&lastRip<.15){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.lad)ladderFrame();if(vis.rd&&innerWidth>720)roadFrame();requestAnimationFrame(frame);}
-const layout=()=>{layoutHeadline();layoutTear();layoutFold();drawRoad();};
+const layout=()=>{layoutHeadline();layoutTear();layoutFold();drawRoad();measureY();};
 document.fonts.load('400 100px Sriracha','ทำผลงานเกมเว็บ').then(()=>layout());document.fonts.ready.then(()=>{layout();if(!started){started=true;requestAnimationFrame(frame);}});
 let rt,lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{layout();pts.length=0;},150);});
 $$('img').forEach(i=>i.complete||i.addEventListener('load',()=>{drawRoad();},{once:true}));
@@ -807,7 +804,7 @@ const TABS=[['all','ทั้งหมด'],['web','สายเว็บ'],['ga
 {const tabs=$('#tabs'),panel=$('#panel');tabs.innerHTML=TABS.map(([k,n],i)=>`<button type="button" role="tab" id="t${i}" aria-controls="panel">${n}</button>`).join('');
  const bs=$$('button',tabs);let first=true;
  const render=i=>{const [kind,name]=TABS[i];const list=ROUTES.filter(r=>kind==='all'||r.kind===kind);
-   panel.innerHTML=`<div class="slices" aria-hidden="true">${'<i></i>'.repeat(7)}</div><img class="stk" src="img/h/${kind==='game'?'st-gamer2':kind==='web'?'st-cheer':'st-logo'}.webp" alt="" aria-hidden="true" style="--r:6deg;rotate:6deg"><h3>${name}<small>${list.length} Routes</small></h3><div class="cards">`+list.map(r=>`<details class="route ${r.kind}"><summary><span class="k">${r.kind==='web'?'เว็บ':'เกม'}</span><strong>${r.title}</strong><span class="o">${r.outcome}</span><i aria-hidden="true">+</i></summary><ol>${r.steps}</ol></details>`).join('')+'</div>';};
+   panel.innerHTML=`<div class="slices" aria-hidden="true">${'<i></i>'.repeat(7)}</div><h3>${name}<small>${list.length} Routes</small></h3><div class="cards">`+list.map(r=>`<details class="route ${r.kind}"><summary><span class="k">${r.kind==='web'?'เว็บ':'เกม'}</span><strong>${r.title}</strong><span class="o">${r.outcome}</span><i aria-hidden="true">+</i></summary><ol>${r.steps}</ol></details>`).join('')+'</div>';};
  const show=i=>{bs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;});panel.setAttribute('aria-labelledby','t'+i);
    if(first||RM.matches){render(i);first=false;return;}const sl=$('.slices',panel);sl.classList.add('go');setTimeout(()=>{render(i);const s2=$('.slices',panel);s2.classList.add('go');s2.querySelectorAll('i').forEach(x=>x.style.animationDelay='-.25s');},250);};
  tabs.addEventListener('click',e=>{const i=bs.indexOf(e.target.closest('button'));if(i>=0)show(i);});
