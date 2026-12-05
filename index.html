@@ -172,15 +172,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   .hside.wu{left:3vw;top:auto;bottom:calc(100lvh - 100svh + 14px);width:min(25vw,120px)}
   .hside.gt{right:4vw;top:auto;bottom:calc(100lvh - 100svh + 10px);width:min(21vw,100px)}
   .hside .hlab{font-size:16px}.hside.web .hlab{bottom:4%}.hside.game .hlab{bottom:0}}
-.hmob{display:none}
-@media (max-width:860px){
-  .hside.wp,.hside.gc{display:none}
-  .hmob{display:block;position:relative;margin:0 auto clamp(6px,1.4svh,14px);width:min(74vw,320px,calc(20svh * 1.584));aspect-ratio:640/404;rotate:-2deg;pointer-events:none}
-  .hmob img{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:0;filter:drop-shadow(3px 6px 0 #1a1a1a33)}
-  .hmob img.on{opacity:1;animation:stages 1.8s steps(4,jump-start) both}
-  @keyframes stages{from{clip-path:inset(-10% 100% -10% -10%)}to{clip-path:inset(-10% -10% -10% -10%)}}
-}
-@media (max-width:860px) and (max-height:680px){.hmob{display:none}}
+@media (max-width:860px){.hside.wp,.hside.gc{display:none}}
 @media (max-width:860px){.hside.wu,.hside.gt{display:none}}
 @media (max-width:860px) and (max-height:740px){.hside.wu,.hside.gt{display:none}.hside.wp{width:min(40vw,170px)}.hside.gc{width:min(42vw,180px)}}
 /* the hero tears in two along a ragged line with white paper fibres (ref: torn poster reveal) */
@@ -221,7 +213,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
       <figure class="hside game gc" aria-hidden="true"><img src="img/h/gx-build.webp" alt="" width="640" height="404"></figure>
       <figure class="hside game gt" aria-hidden="true"><img src="img/h/gx-hermit.webp" alt="" width="464" height="632"></figure>
       <div class="hero-copy">
-  <div class="hmob" id="hmob" aria-hidden="true"><img class="g" src="img/h/gx-build.webp" alt="" width="640" height="404"><img class="w" src="img/h/wx-laptops.webp" alt="" width="640" height="370"></div>
         <p class="kicker" data-ransom aria-label="AI KICKSTARTER 3">AI KICKSTARTER 3</p>
         <h1 class="sr" id="hero-title">ทำผลงานเกมและเว็บ ใน 3 วัน</h1>
         <div class="hl-box" id="hlBox" aria-hidden="true">
@@ -689,11 +680,11 @@ function layoutHeadline(){
   const w=mob?Math.max(40,fs*.55):Math.max(50,Math.min(110,fs*.62));rib.setAttribute('stroke-width',w);mp.setAttribute('stroke-width',w);fib.setAttribute('stroke-width',(w+Math.max(8,fs*.12)).toFixed(1));}
 
 /* GAME card crumples into a paper ball, tumbles, and unfolds as the WEB card (and back) */
-const hmImgs=[$('#hmob .g'),$('#hmob .w')];let hmShow=-1;const swap=$('#swap'),cards=$$('.card',swap),ball=$('.ball',swap),crumD=$('#crumD');const sT0=performance.now();
+const swap=$('#swap'),cards=$$('.card',swap),ball=$('.ball',swap),crumD=$('#crumD');const sT0=performance.now();
 const HOLD=2300,OUT=560,TUM=430,IN=660,CYC=HOLD+OUT+TUM+IN;
 const BALLF=['hue-rotate(205deg) saturate(1.25) brightness(.8) drop-shadow(3px 6px 0 #1a1a1a40)','saturate(0) brightness(1.6) sepia(.22) drop-shadow(3px 6px 0 #1a1a1a40)'];
 function setCard(c,o,sc,r,d){c.style.opacity=o.toFixed(3);c.style.transform=`scale(${sc.toFixed(3)}) rotate(${r.toFixed(1)}deg)`;c.style.filter=(d>.5&&FINE.matches)?'url(#fCrum)':'none';}
-function swapFrame(now){if(RM.matches){document.documentElement.classList.add('rm');cards.forEach(c=>setCard(c,1,1,0,0));ball.style.opacity=0;hmImgs[0].classList.add('on');return;}
+function swapFrame(now){if(RM.matches){document.documentElement.classList.add('rm');cards.forEach(c=>setCard(c,1,1,0,0));ball.style.opacity=0;return;}
   const el=now-sT0,t=el%CYC,cur=Math.floor(el/CYC)%2,C=cards[cur],N=cards[1-cur];let d=0,sh=.22;
   const bs={o:0,s:.3,r:0,y:0,f:cur};
   if(t<HOLD){setCard(C,1,1,Math.sin(now/650)*1.2,0);setCard(N,0,.3,0,0);}
@@ -704,7 +695,6 @@ function swapFrame(now){if(RM.matches){document.documentElement.classList.add('r
   else{const k=(t-HOLD-OUT-TUM)/IN,e=1-Math.pow(1-k,3);d=(1-e)*95;setCard(C,0,.3,0,0);setCard(N,clamp(k/.22),.3+.7*e,(1-e)*24,d);sh=.22*e;
     bs.o=1-clamp(k/.28);bs.s=.52+.25*k;bs.r=410+k*40;bs.f=1-cur;}
   crumD.setAttribute('scale',d.toFixed(1));swap.style.setProperty('--sh',sh.toFixed(3));
-  {const show=t<HOLD+OUT?cur:1-cur;if(show!==hmShow){hmShow=show;hmImgs.forEach((im,i)=>im.classList.toggle('on',i===show));}}
   ball.style.opacity=bs.o.toFixed(3);ball.style.filter=BALLF[bs.f];ball.style.transform=`translateY(${(bs.y*100).toFixed(1)}%) scale(${(bs.s/.52*.75).toFixed(3)}) rotate(${bs.r.toFixed(0)}deg)`;}
 const pts=[];let head=null,target=null,lastMove=0,auto=true;
 hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const H=hero.getBoundingClientRect();target={x:e.clientX-H.left,y:e.clientY-H.top};lastMove=performance.now();auto=false;
