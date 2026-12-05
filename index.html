@@ -201,7 +201,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <defs>
           <pattern id="pInk" patternUnits="userSpaceOnUse" width="600" height="149"><image href="img/h/strip-black.webp" x="-40" y="-20" width="680" height="190" preserveAspectRatio="none"/></pattern>
           <pattern id="pOrg" patternUnits="userSpaceOnUse" width="600" height="130"><image href="img/h/strip-orange.webp" x="-40" y="-20" width="680" height="170" preserveAspectRatio="none"/></pattern>
-          <filter id="fRag" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="9000" height="9000"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter>
+          <filter id="fRag" filterUnits="userSpaceOnUse" x="-60" y="-60" width="2000" height="1200"><feTurbulence id="ragNoise" type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter>
           <filter id="fCut" filterUnits="userSpaceOnUse" x="-3000" y="-3000" width="9000" height="9000"><feDropShadow dx="3" dy="5" stdDeviation="0" flood-color="#1a1a1a" flood-opacity=".28"/></filter>
           <mask id="ribMask" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="9000" height="9000"><path id="ribMaskPath" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" filter="url(#fRag)"/></mask>
           <filter id="fCrum" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap id="crumD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -723,6 +723,7 @@ function layoutHeadline(){
   const tw=fs*(mob?1.5:1.7),th=fs*(mob?.5:.52),tx=X+W*k-tw*(mob?.8:.62),ty=Y-fs*1.02;const g=mk('g',{transform:`rotate(14 ${(tx+tw/2).toFixed(1)} ${(ty+th/2).toFixed(1)})`});
   g.append(mk('image',{href:'img/h/tape.webp',x:tx.toFixed(1),y:ty.toFixed(1),width:tw.toFixed(1),height:th.toFixed(1),preserveAspectRatio:'none'}));
   g.append(mk('text',{class:'tp',x:(tx+tw/2).toFixed(1),y:(ty+th*.74).toFixed(1),'font-size':(fs*.4).toFixed(1),'text-anchor':'middle',fill:'#1A1A1A'},'ใน 3 วัน'));tapeG.append(g);
+  {const fr=$('#fRag');fr.setAttribute('width',(H.width+120).toFixed(0));fr.setAttribute('height',(H.height+120).toFixed(0));}
   const w=mob?Math.max(40,fs*.55):Math.max(50,Math.min(110,fs*.62));rib.setAttribute('stroke-width',w);mp.setAttribute('stroke-width',w);fib.setAttribute('stroke-width',(w+Math.max(8,fs*.12)).toFixed(1));}
 
 /* GAME card crumples into a paper ball, tumbles, and unfolds as the WEB card (and back) */
@@ -809,8 +810,9 @@ function roadFrame(){const r=rd.getBoundingClientRect();const p=RM.matches?1:cla
 /* only animate what is on screen (smooth scrolling on phones) */
 const vis={top:true};const vio=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.dataset.v]=e.isIntersecting;}),{rootMargin:'150px 0px'});
 [[rip,'top'],[burst,'burst'],[rd,'rd'],[lad,'lad'],[$('#tracks'),'pop']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
-if(!FINE.matches){[rib,fib,mp].forEach(e=>e.removeAttribute('filter'));document.documentElement.classList.add('touch');}
-let started=false;function frame(now){if(vis.top){tickRibbon(now);swapFrame(now);ripFrame();}if(vis.burst)burstFrame();if(vis.pop)popFrame();if(vis.lad)ladderFrame();if(vis.rd&&innerWidth>720)roadFrame();requestAnimationFrame(frame);}
+if(!FINE.matches){$('#ragNoise').setAttribute('numOctaves','1');document.documentElement.classList.add('touch');}
+let ribTick=0;
+let started=false;function frame(now){if(vis.top){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);ripFrame();}if(vis.burst)burstFrame();if(vis.pop)popFrame();if(vis.lad)ladderFrame();if(vis.rd&&innerWidth>720)roadFrame();requestAnimationFrame(frame);}
 const layout=()=>{layoutHeadline();drawRoad();};
 document.fonts.load('400 100px Sriracha','ทำผลงานเกมเว็บ').then(()=>layout());document.fonts.ready.then(()=>{layout();if(!started){started=true;requestAnimationFrame(frame);}});
 let rt,lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{layout();pts.length=0;},150);});
