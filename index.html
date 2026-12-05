@@ -152,8 +152,27 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .scroll-cue::before{content:"";position:absolute;inset:6px 4px;background:url(img/h/tape.webp) center/100% 100%;rotate:-6deg;opacity:.9}
 .scroll-cue svg{position:relative;width:30px;height:50px;fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;animation:cue 1.25s cubic-bezier(.5,0,.4,1) infinite}
 @keyframes cue{0%,100%{transform:translateY(-7px)}50%{transform:translateY(9px)}}
-.hook{margin:clamp(16px,2.6vh,26px) auto 0;max-width:40ch;text-wrap:balance;font:400 clamp(17px,1.7vw,21px)/1.5 var(--body)}
+.hook{margin:clamp(34px,4.4vh,44px) auto 0;max-width:40ch;text-wrap:balance;font:400 clamp(17px,1.7vw,21px)/1.5 var(--body)}
 .hook b{font-weight:700;margin:0 .25em;white-space:nowrap;background:linear-gradient(transparent 62%,#ff6b0055 62%)}
+/* halftone die-cut stickers on the hero: a game and a web piece */
+.hst{position:absolute;z-index:3;height:auto;pointer-events:none;filter:drop-shadow(3px 6px 0 #1a1a1a38);translate:calc(var(--mx,0) * var(--px,-16px)) calc(var(--my,0) * var(--px,-16px))}
+.hst.pad{left:clamp(10px,6vw,110px);top:clamp(90px,24vh,260px);width:clamp(130px,15vw,230px);rotate:-9deg;--px:-22px}
+.hst.lap{right:clamp(10px,6vw,120px);top:clamp(380px,64vh,640px);width:clamp(140px,16vw,250px);rotate:7deg;--px:-14px}
+.js .hst{animation:slap .5s steps(5,end) both;animation-delay:.9s}.js .hst.lap{animation-delay:1.15s}
+@keyframes slap{0%{scale:1.7;opacity:0}60%{scale:.94;opacity:1}100%{scale:1}}
+@media (max-width:860px){.hst.pad{left:3vw;top:max(70px,9svh);width:min(32vw,150px)}.hst.lap{right:3vw;top:max(96px,12svh);width:min(34vw,160px)}}
+@media (max-width:860px) and (max-height:700px){.hst{display:none}}
+/* the hero tears in two along a ragged line with white paper fibres (ref: torn poster reveal) */
+.heroB{visibility:hidden;pointer-events:none}
+.heroB *{animation:none!important;transition:none!important}
+.torn .heroB{visibility:visible}.heroB .pbtn{pointer-events:auto}
+.torn #hero{clip-path:var(--clipT)}.torn .heroB{clip-path:var(--clipB)}
+.torn .hero::after{display:none}
+.tearfib{position:absolute;left:0;top:0;width:100%;height:100%;z-index:7;overflow:visible;pointer-events:none;opacity:var(--fo,0)}
+.under .bst{position:absolute;width:clamp(110px,13vw,200px);height:auto;filter:drop-shadow(3px 6px 0 #0006);opacity:var(--sp,1);scale:calc(.6 + var(--sp,1) * .4)}
+.under .bst.pt{left:calc(50% - min(44vw,560px));top:calc(50% + clamp(20px,4vw,60px));rotate:-14deg}
+.under .bst.mg{right:calc(50% - min(44vw,560px));top:calc(50% - clamp(150px,16vw,230px));rotate:10deg}
+@media (max-width:640px){.under .bst{width:30vw}.under .bst.pt{left:4vw;top:calc(50% + 70px)}.under .bst.mg{right:4vw;top:calc(50% - 190px)}}
 .under{z-index:1;display:grid;place-items:center;align-content:center;padding:90px var(--pad) 40px;text-align:center}
 .strip{position:relative;padding:clamp(20px,3vw,36px) clamp(26px,5vw,70px) clamp(18px,2.6vw,30px);background:var(--paper) url(img/c/paper.webp) center/500px;color:var(--ink);translate:0 calc((1 - var(--sp,1)) * 70vh);rotate:calc((1 - var(--sp,1)) * 6deg - 1.5deg)}
 .strip::before{content:"";position:absolute;left:0;right:0;top:-30px;height:32px;transform:scaleY(-1);background:url(img/h/edge-cream.webp) center top/1600px 100% repeat-x}
@@ -170,11 +189,15 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <div class="rip" id="top">
   <div class="stage">
     <section class="layer under dark" aria-labelledby="vs-title">
+      <img class="bst mg" src="img/h/st-mega.webp" alt="" width="420" height="360">
+      <img class="bst pt" src="img/h/st-point2.webp" alt="" width="420" height="372">
       <div class="strip" id="vsStrip">
         <h2 id="vs-title">ไม่ใช้ AI <span class="vs">vs</span> ใช้ AI</h2>
       </div>
     </section>
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
+      <img class="hst pad" src="img/h/st-pad.webp" alt="" width="420" height="312">
+      <img class="hst lap" src="img/h/st-laptop.webp" alt="" width="420" height="398">
       <div class="hero-copy">
         <p class="kicker" data-ransom aria-label="AI KICKSTARTER 3">AI KICKSTARTER 3</p>
         <h1 class="sr" id="hero-title">ทำผลงานเกมและเว็บ ใน 3 วัน</h1>
@@ -225,22 +248,42 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .frame.one{max-width:920px;margin:clamp(30px,4vw,50px) auto 0;rotate:-.8deg}
 .frame.one .clip{width:150px;top:-40px}
 .frame.one figcaption{font-size:clamp(17px,1.8vw,22px)}
-.js .frame.one{opacity:0;scale:.92;rotate:-5deg;transition:opacity .3s steps(2),scale .6s steps(6,end),rotate .6s steps(6,end)}
-.js .frame.one.is-in{opacity:1;scale:1;rotate:-.8deg}
-.edge-note{margin-top:clamp(70px,9vw,110px);text-align:center}
-.edge-note .big{display:inline-block;padding:.25em 1.1em .35em;background:url(img/h/strip-orange.webp) center/100% 100%;font:400 clamp(24px,3.4vw,48px)/1.2 var(--hand);color:var(--ink);rotate:-2deg;filter:drop-shadow(3px 5px 0 #0005)}
-.edge-note p:last-child{max-width:44ch;margin:20px auto 0;color:#D8D2C6}
+/* portfolio folder: the clip, the note and stickers slide out of it at different speeds as you scroll (ref: paper-archive landing page) */
+.fold{--pk:clamp(86px,11vw,150px);--tab:clamp(30px,3.4vw,44px);position:relative;max-width:980px;margin:0 auto}
+.fold-back,.fold-front{position:absolute;left:0;right:0;background:#C99A57 url(img/c/paper.webp) center/520px;background-blend-mode:multiply}
+.fold-back{top:0;height:calc(var(--tab) + var(--pk));z-index:1;filter:brightness(.82);clip-path:polygon(0 var(--tab),3% 6px,4% 0,30% 0,32% 6px,33% var(--tab),100% var(--tab),100% 100%,0 100%)}
+.fold-back span{position:absolute;left:6%;top:4px;font:400 clamp(17px,1.9vw,24px)/1.2 var(--hand);color:var(--ink);filter:brightness(1.22)}
+.fold-front{top:calc(var(--tab) + 14px);height:var(--pk);z-index:3;box-shadow:0 -3px 0 #0002 inset;clip-path:polygon(0 0,40% 0,43% 12px,57% 12px,60% 0,100% 0,100% 100%,0 100%);filter:drop-shadow(0 -2px 0 #0003)}
+.fold-front::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(#0000,#0003)}
+.fold-front .lbl{position:absolute;left:50%;top:52%;translate:-50% -50%;display:grid;padding:.3em 1.2em .45em;background:#F6F0E4 url(img/c/paper.webp) center/300px;box-shadow:2px 3px 0 #0003;font:400 clamp(22px,2.6vw,34px)/1.1 var(--hand);color:var(--ink);text-align:center;rotate:-1.5deg}
+.fold-front .lbl small{font:700 clamp(11px,1vw,13px) var(--tech);letter-spacing:.08em;color:#6a635b;margin-top:2px}
+.fold-front .stamp{position:absolute;right:7%;top:50%;translate:0 -50%;padding:.15em .5em;border:3px solid #C8380F;border-radius:6px;font:800 clamp(15px,1.6vw,22px) var(--scrap);font-style:normal;color:#C8380F;rotate:-12deg;opacity:.85;mix-blend-mode:multiply}
+@media (max-width:640px){.fold-front .stamp{display:none}}
+.fold-papers{position:relative;z-index:2;padding-top:calc(var(--tab) + var(--pk) - 26px)}
+.fp{will-change:transform}
+.frame.one{margin:0 auto;max-width:880px;rotate:-.8deg}
+.slip{position:relative;z-index:2;width:fit-content;max-width:92%;margin:-26px 3% 0 auto;padding:.4em 1em .5em;background:#F6F0E4 url(img/c/paper.webp) center/300px;color:var(--ink);font:400 clamp(22px,2.8vw,38px)/1.25 var(--hand);rotate:3deg;box-shadow:3px 6px 0 #0006}
+.slip::before{content:"";position:absolute;top:-14px;left:50%;width:84px;height:26px;translate:-50% 0;background:url(img/h/tape.webp) center/100% 100%;rotate:-4deg}
+.fst{position:absolute;height:auto;filter:drop-shadow(3px 6px 0 #0006);pointer-events:none}
+.fst.pc{width:clamp(110px,13vw,180px);left:1%;bottom:clamp(-150px,-9vw,-90px);z-index:3;rotate:-6deg}
+.fst.ham{width:clamp(90px,11vw,150px);right:-1%;top:calc(var(--tab) + var(--pk) - 40px);z-index:3;rotate:8deg}
+@media (max-width:640px){.slip{margin:12px auto 0;font-size:22px}.fst.pc{left:0;bottom:-92px;width:23vw}.fst.ham{width:22vw;right:-3%}#vs{padding-bottom:130px}}
 @media (max-width:640px){.frame figcaption{flex-direction:column;gap:0;font-size:14px}}
 </style>
 <section class="dark" id="vs" aria-label="เปรียบเทียบผลงาน ไม่ใช้ AI กับใช้ AI">
   <div class="wrap">
-    <figure class="frame one" data-io>
-      <img class="clip" src="img/h/clothespin.webp" alt="" width="701" height="177">
-      <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
-      <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
-    </figure>
-    <div class="edge-note">
-      <p class="big">ใช้ AI = ได้เปรียบในรอบพอร์ต</p>
+    <div class="fold" id="fold">
+      <div class="fold-back" aria-hidden="true"><span>ผลงาน</span></div>
+      <div class="fold-papers" id="foldPapers">
+        <figure class="frame one fp">
+          <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
+          <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
+        </figure>
+        <p class="slip fp">ใช้ AI = ได้เปรียบในรอบพอร์ต</p>
+        <img class="fst pc fp" src="img/h/st-pc.webp" alt="" width="420" height="416">
+        <img class="fst ham fp" src="img/h/st-grad.webp" alt="" width="486" height="718">
+      </div>
+      <div class="fold-front" aria-hidden="true"><span class="lbl">แฟ้มพอร์ต<small>AI KICKSTARTER 3</small></span><i class="stamp">ใช้ AI</i></div>
     </div>
   </div>
 </section>
@@ -657,11 +700,39 @@ function tickRibbon(now){if(!auto&&now-lastMove>2600)auto=true;const H=hero.getB
   if(idle&&pts.length>1)pts.splice(0,Math.max(1,Math.ceil(pts.length*.06)));const d=ribPath();rib.setAttribute('d',d);fib.setAttribute('d',d);mp.setAttribute('d',d);}
 
 /* rip the hero away: the page is masked by a real torn edge, white fibres on top (ref: Niccolò Miranda) */
-const rip=$('#top'),strip=$('#vsStrip');let lastRip=-1;
+const rip=$('#top'),strip=$('#vsStrip'),stage=$('.stage',rip),under=$('.under',rip);let lastRip=-1,torn=false,heroB=null,fibT=null,fibB=null;
+/* the bottom half of the torn page is a copy of the hero; each half is clipped along the same ragged line and gets a band of white fibres */
+const noID=el=>{el.removeAttribute('id');$$('[id]',el).forEach(x=>x.removeAttribute('id'));return el;};
+function fibSvg(W,H,band,top){const f=mk('svg',{class:'tearfib',viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none','aria-hidden':'true'});
+  if(top)f.append(mk('defs',{})),f.firstChild.append((()=>{const fl=mk('filter',{id:'fFib',x:'-5%',y:'-50%',width:'110%',height:'200%'});fl.append(mk('feTurbulence',{type:'fractalNoise',baseFrequency:'.9 .35',numOctaves:'2',seed:'3',result:'n'}),mk('feDisplacementMap',{in:'SourceGraphic',in2:'n',scale:'11'}));return fl;})());
+  f.append(mk('path',{d:band,fill:'#FBFAF6',filter:'url(#fFib)'}));return f;}
+function layoutTear(){if(RM.matches)return;fibT&&fibT.remove();heroB&&heroB.remove();
+  const H=hero.getBoundingClientRect(),W=H.width,Ht=H.height,hk=$('.hook',hero).getBoundingClientRect(),hb=box.getBoundingClientRect();
+  const y0=Math.min(hk.top-H.top-Math.max(24,(hk.top-hb.bottom)*.68),Ht*.8);let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+  const n=Math.max(18,Math.round(W/26)),line=[];for(let i=0;i<=n;i++){const x=W*i/n;line.push([x,y0+Math.sin(i*.9)*3+(r()-.5)*(i%3?9:15)]);}
+  const L=line.map(q=>`${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`);
+  hero.style.setProperty('--clipT',`polygon(-200px -3000px,${W+200}px -3000px,${W+200}px ${line[n][1].toFixed(1)}px,${L.slice().reverse().join(',')},-200px ${line[0][1].toFixed(1)}px)`);
+  const clipB=`polygon(-200px ${line[0][1].toFixed(1)}px,${L.join(',')},${W+200}px ${line[n][1].toFixed(1)}px,${W+200}px ${Ht+3000}px,-200px ${Ht+3000}px)`;
+  const bandT='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.slice().reverse().map(q=>`${q[0].toFixed(1)} ${(q[1]-7-r()*14).toFixed(1)}`).join(' L')+'Z';
+  const bandB='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.slice().reverse().map(q=>`${q[0].toFixed(1)} ${(q[1]+7+r()*14).toFixed(1)}`).join(' L')+'Z';
+  heroB=noID(hero.cloneNode(true));heroB.classList.add('heroB');heroB.removeAttribute('aria-labelledby');heroB.setAttribute('aria-hidden','true');heroB.style.cssText=`--clipB:${clipB}`;
+  $$('.sr,.hl-svg',heroB).forEach(x=>x.remove());$$('a',heroB).forEach(a=>a.tabIndex=-1);$$('.scribble',heroB).forEach(q=>{q.style.strokeDashoffset=0;});
+  fibT=fibSvg(W,Ht,bandT,true);fibB=fibSvg(W,Ht,bandB,false);hero.append(fibT);heroB.append(fibB);hero.after(heroB);torn=false;stage.classList.remove('torn');lastRip=-1;}
+function setTorn(on){if(on===torn||!heroB)return;torn=on;if(on){const o=$('.hl-svg',heroB);o&&o.remove();const c=noID(svg.cloneNode(true));$('defs',c).remove();heroB.insertBefore(c,fibB);}stage.classList.toggle('torn',on);}
 function ripFrame(){const r=rip.getBoundingClientRect(),span=r.height-innerHeight;const p=RM.matches?0:clamp(-r.top/span);if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
-  const e=clamp((p-.14)/.56),s=clamp((p-.36)/.4);const ee=e*e*(3-2*e);
-  hero.style.transform=e<=0?'none':`translate3d(0,${(-ee*(innerHeight*1.12)).toFixed(1)}px,0) rotate(${(-ee*2.2).toFixed(2)}deg)`;
-  strip.style.setProperty('--sp',RM.matches?1:(1-Math.pow(1-s,3)).toFixed(3));}
+  const e=clamp((p-.12)/.5),s=clamp((p-.3)/.4);const ee=e*e*(3-2*e);setTorn(e>0);
+  if(e<=0){hero.style.transform='none';if(heroB)heroB.style.transform='none';}
+  else{const d=ee*innerHeight*.78;hero.style.transform=`translate3d(0,${(-d-ee*30).toFixed(1)}px,0) rotate(${(-ee*3.2).toFixed(2)}deg)`;if(heroB)heroB.style.transform=`translate3d(0,${(d+ee*innerHeight*.3).toFixed(1)}px,0) rotate(${(ee*2.4).toFixed(2)}deg)`;}
+  const fo=clamp(e*25).toFixed(2);hero.style.setProperty('--fo',fo);if(heroB)heroB.style.setProperty('--fo',fo);
+  const sp=RM.matches?1:(1-Math.pow(1-s,3)).toFixed(3);strip.style.setProperty('--sp',sp);under.style.setProperty('--sp',sp);}
+
+/* portfolio folder: papers slide out at their own pace */
+const fold=$('#fold'),fps=$$('#foldPapers .fp'),FPR=[[-6,0],[7,3],[-14,0],[16,8]];let fpY=[],lastFold=-1;
+function layoutFold(){const fp=$('#foldPapers'),fr=$('.fold-front',fold).getBoundingClientRect(),F=fp.getBoundingClientRect();
+  fp.style.clipPath=`polygon(-60vw ${(fr.top-F.top-14).toFixed(0)}px,160vw ${(fr.top-F.top-14).toFixed(0)}px,160vw 400vh,-60vw 400vh)`;
+  fpY=fps.map(el=>{const t=el.style.transform;el.style.transform='none';const b=el.getBoundingClientRect();el.style.transform=t;return Math.max(0,b.bottom-(fr.bottom-8));});lastFold=-1;}
+function foldFrame(){const r=fold.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.88-r.top)/(innerHeight*.78));if(Math.abs(p-lastFold)<.0008)return;lastFold=p;
+  fps.forEach((el,i)=>{const k=clamp((p-i*.11)/(1-i*.11*1.2));const f=k*k*(3-2*k);const[r0,rf]=FPR[i]||[0,0];el.style.transform=f>=1?'none':`translate3d(0,${(-fpY[i]*(1-f)).toFixed(1)}px,0) rotate(${(r0*(1-f)*(i?1:.3)).toFixed(2)}deg)`;});}
 
 /* pop-up book headers (ref: pop-up castle) */
 const pops=$$('.popup');
@@ -689,11 +760,11 @@ function roadFrame(){const r=rd.getBoundingClientRect();const p=RM.matches?1:cla
 /* conspiracy-board thread through the pushpins (ref: red-string board) */
 /* only animate what is on screen (smooth scrolling on phones) */
 const vis={top:true};const vio=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.dataset.v]=e.isIntersecting;}),{rootMargin:'150px 0px'});
-[[rip,'top'],[rd,'rd'],[lad,'lad'],[$('#tracks'),'pop']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
+[[rip,'top'],[rd,'rd'],[lad,'lad'],[$('#tracks'),'pop'],[fold,'fold']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
 if(!FINE.matches){$('#ragNoise').setAttribute('numOctaves','1');document.documentElement.classList.add('touch');}
 let ribTick=0;
-let started=false;function frame(now){if(vis.top){if(lastRip<.15){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.lad)ladderFrame();if(vis.rd&&innerWidth>720)roadFrame();requestAnimationFrame(frame);}
-const layout=()=>{layoutHeadline();drawRoad();};
+let started=false;function frame(now){if(vis.top){if(!torn&&lastRip<.15){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.lad)ladderFrame();if(vis.rd&&innerWidth>720)roadFrame();requestAnimationFrame(frame);}
+const layout=()=>{layoutHeadline();layoutTear();layoutFold();drawRoad();};
 document.fonts.load('400 100px Sriracha','ทำผลงานเกมเว็บ').then(()=>layout());document.fonts.ready.then(()=>{layout();if(!started){started=true;requestAnimationFrame(frame);}});
 let rt,lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{layout();pts.length=0;},150);});
 $$('img').forEach(i=>i.complete||i.addEventListener('load',()=>{drawRoad();},{once:true}));
