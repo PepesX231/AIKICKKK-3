@@ -324,7 +324,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
     <p class="lead">คนส่วนใหญ่ใช้ AI แค่ชั้นบน ๆ เลื่อนลงไปดูว่าลึกสุดทำอะไรได้</p>
     <div class="spl" id="ladder">
       <img class="spiral" src="img/h/spiral.webp" alt="" width="282" height="1496" aria-hidden="true">
-      <img class="walker" id="walker" src="img/h/walker.webp" alt="" width="240" height="481" aria-hidden="true">
+      <div class="walker" id="walker" aria-hidden="true"></div>
       <ol class="sl" id="levels">
         <li class="lv" style="--t:4%"><b class="n">LV.1</b><b class="t">ถาม–ตอบ</b><span>ใช้ AI แทนการค้นหา ถามทีละเรื่อง</span></li>
         <li class="lv" style="--t:22%"><b class="n">LV.2</b><b class="t">สั่งงานเป็น</b><span>บอกบริบท เป้าหมาย และตัวอย่าง ได้งานตรงใจตั้งแต่รอบแรก</span></li>
@@ -333,7 +333,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <li class="lv deep" style="--t:64%"><b class="n">LV.4</b><b class="t">ต่อเครื่องมือจริง</b><span>ใช้ AI Agent, MCP และ Skill ให้ AI ลงมือใน Unity, Roblox และเว็บ</span></li>
         <li class="lv deep" style="--t:82%"><b class="n">LV.5</b><b class="t">ปล่อยผลงานจริง</b><span>ตรวจ แก้ และเผยแพร่ ให้คนอื่นเล่นหรือใช้งานได้</span></li>
       </ol>
-      <p class="spl-end">ยิ่งลงลึก ยิ่งเก่งจริง<br><em>ค่ายนี้พาไปถึง LV.5</em></p>
+      <p class="spl-end"><em>ค่ายนี้พาไปถึง LV.5</em></p>
     </div>
   </div>
 </section>
@@ -375,6 +375,7 @@ th.w .rider{right:2%}th.g .rider{left:2%}
 </style>
 <section class="paper seam" id="tracks" aria-labelledby="tracks-title">
   <div class="wrap c">
+    <p class="tk-kick" aria-hidden="true">เลือก 1 สาย</p>
     <h2 class="h2" id="tracks-title">สายไหนเหมาะกับเรา?</h2>
     <table class="tt" aria-labelledby="tracks-title">
       <thead><tr>
@@ -629,15 +630,15 @@ footer a{color:var(--paper)}
 .tt .hd span{--sb:url(img/h/strip-black.webp) center/100% 100%;--ds:4px 6px 0 #1a1a1a40}
 
 /* the comparison clip plays on an old TV held up by a halftone hand (ref: halftone collage cut-outs) */
-.tvset{max-width:780px;padding-bottom:50%}
+.tvset{max-width:780px;padding-bottom:26%}
 .tv{position:relative;margin:0 auto;width:100%;aspect-ratio:542/349;z-index:2}
 .tv .slot{position:absolute;left:14.2%;top:11.2%;right:25.2%;bottom:18.7%;aspect-ratio:auto;z-index:1;border-radius:6%/9%}
 .tv .tvimg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(5px 9px 0 #0007)}
 .tv figcaption{position:absolute;z-index:4;left:5%;top:-20px;padding:.3em 1.1em .4em;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:700 clamp(15px,1.7vw,21px) var(--scrap);rotate:-4deg;white-space:nowrap}
-.tv .tvhand{position:absolute;z-index:1;left:6%;top:90.5%;width:62%;height:auto;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.tv .tvhand{position:absolute;z-index:1;left:6%;top:90.5%;width:62%;height:auto;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006);-webkit-mask:linear-gradient(#000 28%,transparent 46%);mask:linear-gradient(#000 28%,transparent 46%)}
 .js .tvset .tv{translate:0 70px;rotate:0deg;transition:translate .6s steps(6,end),rotate .6s steps(6,end)}
 .js .tvset.open .tv{translate:0 0;rotate:0deg}
-@media (max-width:640px){.tvset{padding-bottom:50%}.tv .slot{font-size:11px;gap:4px}.tv .slot::before{width:34px;height:34px}}
+@media (max-width:640px){.tvset{padding-bottom:28%}.tv .slot{font-size:11px;gap:4px}.tv .slot::before{width:34px;height:34px}}
 
 
 /* tracks: halftone hands present each sketch (ref: hand with tray, hand with magnifier) */
@@ -662,7 +663,9 @@ footer a{color:var(--paper)}
 /* skills: a spiral staircase; Lv.1 at the top, deeper = better; a man walks down it with the scroll (ref: spiral staircase) */
 .spl{position:relative;max-width:1060px;margin:clamp(30px,5vw,60px) auto 0;height:clamp(1100px,118vw,1320px);text-align:left}
 .spl .spiral{position:absolute;left:50%;top:0;height:calc(100% - 140px);width:auto;translate:-50% 0;filter:drop-shadow(6px 10px 0 #0006);pointer-events:none}
-.spl .walker{position:absolute;left:0;top:0;width:clamp(54px,5vw,72px);height:auto;z-index:3;pointer-events:none;filter:drop-shadow(3px 5px 0 #0007);will-change:transform}
+.spl .spiral{z-index:1}
+.spl .walker{position:absolute;left:0;top:0;width:var(--ww,60px);aspect-ratio:120/204;z-index:2;pointer-events:none;background:url(img/h/walk4.webp) 0 0/400% 100% no-repeat;filter:drop-shadow(3px 5px 0 #0007);will-change:transform}
+.spl .walker.back{z-index:0}
 .sl{list-style:none;margin:0;padding:0}
 .sl li{position:absolute;top:var(--t);width:min(40%,400px)}
 .sl li:nth-child(odd){right:calc(50% + 130px)}.sl li:nth-child(even){left:calc(50% + 130px)}
@@ -685,11 +688,14 @@ footer a{color:var(--paper)}
   .spl{height:1500px}
   .spl .spiral{left:10px;translate:none;width:108px;height:calc(100% - 170px);object-fit:fill}
   .sl li,.sl li:nth-child(odd),.sl li:nth-child(even){left:128px;right:0;width:auto}
-  .spl .walker{width:46px}
+  .spl .walker{--ww:44px}
   .sl .lv{padding:14px 16px 16px}
   .sl .mk{left:128px!important;translate:none;white-space:normal}
   .spl-end{left:0;right:0;translate:none}
 }
+/* the track question is the big moment of this section */
+#tracks-title{font-size:clamp(54px,9vw,128px);line-height:1.15;margin-top:6px;rotate:-2deg}
+.tk-kick{display:inline-block;margin:0;padding:8px 26px 10px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:800 clamp(17px,1.8vw,22px) var(--scrap);rotate:3deg}
 </style>
 <section class="paper seam" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
@@ -863,10 +869,14 @@ function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeigh
 const levels=$$('#levels .lv'),lad=$('#ladder'),walker=$('#walker'),spiralImg=$('#ladder .spiral');let lastLad=-1;
 /* a man walks DOWN the spiral as you scroll; each level he passes turns on */
 function ladderFrame(){const r=lad.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.6-r.top)/(r.height*.86));if(Math.abs(p-lastLad)<.0006)return;lastLad=p;
-  const S=spiralImg.getBoundingClientRect(),y=p*S.height*.92,ph=(y/S.height)*3*2*Math.PI,x=S.left-r.left+S.width/2+Math.sin(ph)*S.width*.3,dir=Math.cos(ph)>=0?1:-1;
-  walker.style.transform=`translate3d(${(x-walker.offsetWidth/2).toFixed(1)}px,${(S.top-r.top+y-walker.offsetHeight*.92).toFixed(1)}px,0) scaleX(${dir})`;
+  /* the spiral image swings right at 12% of its height and repeats every 25%: x follows that, so the man stays on the steps.
+     On the left-to-right runs the stairs pass behind the column, so he goes behind the spiral there instead of through it */
+  const S=spiralImg.getBoundingClientRect(),H=S.height,y=.012*H+p*H*.94,ph=2*Math.PI*(y/H-.12)/.25,x=S.left-r.left+S.width/2+Math.cos(ph)*S.width*.27,dx=-Math.sin(ph);
+  const ww=walker.offsetWidth,wh=walker.offsetHeight,fr=Math.floor(y/14)%4;
+  walker.style.transform=`translate3d(${(x-ww/2).toFixed(1)}px,${(S.top-r.top+y-wh*.96).toFixed(1)}px,0) scaleX(${dx>0?-1:1})`;
+  walker.style.backgroundPosition=(fr*33.333).toFixed(3)+'% 0';walker.classList.toggle('back',dx>0);
   levels.forEach(l=>{const on=p*100>=parseFloat(l.style.getPropertyValue('--t'))-3;if(l._on!==on){l._on=on;l.classList.toggle('on',on);}});
-  const n=$('#levels .mk.norm');n.classList.toggle('on',p>=.37);$('#ladder .spl-end').classList.toggle('on',p>=.9);}
+  $('#levels .mk.norm').classList.toggle('on',p>=.37);$('#ladder .spl-end').classList.toggle('on',p>=.9);}
 
 /* 3 days road: dotted path drawn by scroll, a hamster walks the tip, scraps pop when a day lands */
 const rd=$('#rd'),rdPath=$('#rdPath'),rdGhost=$('#rdGhost'),rdFibP=$('#rdFib');let rdLen=0;
