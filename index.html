@@ -43,7 +43,7 @@ h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
 .paper{background:var(--cream) url(img/c/paper.webp) center/620px;color:var(--ink)}
 .dark{background:#1d1b19 url(img/c/paper.webp) center/620px;background-blend-mode:multiply;color:var(--cream)}
 .dark{background-color:#222}
-body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.2;mix-blend-mode:multiply;
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.2;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* real torn-paper seams (generated scans) */
 .seam{position:relative}
@@ -84,6 +84,54 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 </style>
 </head>
 <body>
+<style>
+/* ============ LOADER: a short title sequence on paper (refs: dutch-roll / overhead / push-in camera cuts, torn-strip wipes, iris reveal) ============ */
+html.ld{overflow:hidden}
+html.ld .kicker .rn,html.ld .hside,html.ld .scroll-cue svg{animation-play-state:paused!important}
+#loader{position:fixed;inset:0;z-index:200;overflow:hidden;background:#EDE6D9;pointer-events:auto;contain:strict}
+#loader[hidden]{display:none}
+.ld-cam{position:absolute;inset:0;perspective:900px;overflow:hidden}
+.ld-set{position:absolute;inset:-70%;display:grid;place-items:center;transform-origin:50% 50%;will-change:transform;
+  background:radial-gradient(closest-side,transparent 60%,#1a1a1a33),linear-gradient(#2340D914 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,#2340D914 1px,transparent 1px) 0 0/46px 46px,#EDE6D9 url(img/c/paper.webp) center/620px;background-blend-mode:normal,normal,normal,multiply}
+.ld-num{position:relative;z-index:3;display:flex;align-items:flex-start;font:800 clamp(130px,26vw,300px)/1 "Kanit",sans-serif;color:#1a1a1a;letter-spacing:-.02em;text-shadow:.05em 0 0 #FBF8F1,-.05em 0 0 #FBF8F1,0 .05em 0 #FBF8F1,0 -.05em 0 #FBF8F1,.035em .035em 0 #FBF8F1,-.035em .035em 0 #FBF8F1,.035em -.035em 0 #FBF8F1,-.035em -.035em 0 #FBF8F1}
+.ld-num small{margin-top:.18em;font-size:.3em;color:var(--orange)}
+.ld-sh{position:absolute;z-index:2;font:800 clamp(130px,26vw,300px)/1 "Kanit",sans-serif;color:#1a1a1a;opacity:.16;transform-origin:50% 100%;will-change:transform;pointer-events:none}
+.ld-cap{position:absolute;z-index:4;left:50%;top:calc(50% + clamp(80px,14vw,170px));translate:-50% 0;padding:6px 20px 8px;background:url(img/h/strip-black.webp) center/100% 100%;color:#FBF8F1;font:800 clamp(15px,1.8vw,20px) "Kanit",sans-serif;white-space:nowrap;rotate:-2deg}
+.ld-stair{position:absolute;z-index:1;left:-10%;right:-10%;top:58%;height:70%;background:var(--orange) url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) -300px top/2400px 46px repeat-x,linear-gradient(#000,#000) 0 40px/100% 100% no-repeat;mask:url(img/h/edge-cream.webp) -300px top/2400px 46px repeat-x,linear-gradient(#000,#000) 0 40px/100% 100% no-repeat;transform:scaleY(-1) translateY(-30px)}
+.ld-fly{position:absolute;z-index:5;height:clamp(60px,9vw,110px);width:80%;background:url(img/h/strip-black.webp) center/100% 100%;opacity:0;will-change:transform}
+.ld-fly.o{background-image:url(img/h/strip-orange.webp)}
+.ld-wipe{position:absolute;inset:0;z-index:6;pointer-events:none}
+.ld-wipe i{position:absolute;left:-30%;width:160%;height:38%;rotate:-11deg;translate:-120% 0;will-change:translate;background:center/100% 100%}
+.ld-wipe i:nth-child(1){top:-10%;background:#1a1a1a url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) -300px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat;mask:url(img/h/edge-cream.webp) -300px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat}
+.ld-wipe i:nth-child(2){top:20%;background:#2340D9 url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) -900px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat;mask:url(img/h/edge-cream.webp) -900px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat}
+.ld-wipe i:nth-child(3){top:48%;background:#FBF8F1 url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) -500px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat;mask:url(img/h/edge-cream.webp) -500px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat}
+.ld-wipe i:nth-child(4){top:76%;height:44%;background:var(--orange) url(img/c/paper.webp) center/620px;background-blend-mode:multiply}
+.ld-final{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:var(--orange) url(img/c/paper.webp) center/620px;background-blend-mode:multiply;opacity:0}
+.ld-iris{position:absolute;left:50%;top:50%;width:clamp(260px,46vmin,440px);aspect-ratio:1;border-radius:50%;background:#EDE6D9 url(img/c/paper.webp) center/400px;translate:-50% -50%;scale:0;will-change:scale}
+.ld-logo{position:relative;z-index:2;width:clamp(170px,30vmin,280px);height:auto;filter:drop-shadow(6px 10px 0 #0005);will-change:transform;opacity:0}
+.ld-word{position:absolute;left:50%;top:calc(50% + clamp(100px,17vmin,170px));translate:-50% 0;z-index:3;display:flex;gap:2px;margin:0;font:800 clamp(30px,5.4vmin,52px)/1 "Kanit",sans-serif;white-space:nowrap}
+.ld-word span{display:inline-block;padding:.04em .14em .1em;background:#1a1a1a;color:#FBF8F1;opacity:0;will-change:transform}
+.ld-word span:nth-child(3n+2){background:#FBF8F1;color:#1a1a1a}.ld-word span:nth-child(5n+4){background:#2340D9;color:#FBF8F1}
+.ld-word span.sp{background:none;width:.3em}
+#loader.out{-webkit-mask:url(img/h/edge-cream.webp) -300px bottom/2400px 60px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 58px) no-repeat;mask:url(img/h/edge-cream.webp) -300px bottom/2400px 60px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 58px) no-repeat}
+@media (prefers-reduced-motion:reduce){#loader{display:none}}
+</style>
+<div id="loader" aria-hidden="true" hidden>
+  <div class="ld-cam"><div class="ld-set" id="ldSet">
+    <div class="ld-stair"></div>
+    <div class="ld-sh" id="ldSh">00</div>
+    <div class="ld-num"><span id="ldNum">00</span><small>%</small></div>
+    <p class="ld-cap">AI KICKSTARTER 3</p>
+    <i class="ld-fly" style="top:30%;left:-90%"></i><i class="ld-fly o" style="top:64%;left:110%"></i>
+  </div></div>
+  <div class="ld-wipe"><i></i><i></i><i></i><i></i></div>
+  <div class="ld-final"><div class="ld-iris"></div><img class="ld-logo" src="img/h/hh-logo.webp" alt="" width="401" height="358" decoding="sync"><p class="ld-word">Hamster Hub</p></div>
+</div>
+<script>
+/* show the sequence once per visit; later page loads skip it */
+(function(){var d=document.documentElement;try{if(sessionStorage.getItem('hhLd')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;}catch(e){}
+ d.classList.add('ld');document.getElementById('loader').hidden=false;})();
+</script>
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
 
 <style>
@@ -91,11 +139,18 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .topbar>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 16px 8px 8px;background:url(img/h/tape.webp) center/100% 100%;font:700 15px var(--scrap);text-decoration:none;rotate:-1.5deg}
 .brand img{width:30px;height:30px;border-radius:50%}
-.topbar .pbtn{min-height:44px;padding:6px 26px 8px;font-size:16px;rotate:2deg}
+.topbar .pbtn{min-height:46px;padding:6px 24px 8px 26px;font-size:17px;rotate:2deg}
+.topcta{display:inline-flex!important;gap:8px;align-items:center;transition:translate .25s steps(3),opacity .2s steps(2),rotate .18s steps(3)!important}
+.topcta svg{width:18px;height:18px;transition:translate .18s steps(2)}
+.topcta:hover svg{translate:3px 0}
+.topcta.away{opacity:0;translate:0 -90px;pointer-events:none}
+@media (hover:hover){.topcta:not(.away){animation:nudge 4s steps(1) 3s infinite}}
+@media (max-width:760px){.topcta{display:none!important}}
+@keyframes nudge{0%,92%{rotate:2deg}94%{rotate:-3deg}96%{rotate:4deg}98%{rotate:-1deg}}
 </style>
 <header class="topbar">
-  <a class="brand" href="#hero"><img src="img/hamsterhub-logo.png" alt="" width="30" height="30">Hamster Hub</a>
-  <a class="pbtn cream" href="#register">สมัคร</a>
+  <a class="brand" href="#hero"><img decoding="async" src="img/hamsterhub-logo.png" alt="" width="30" height="30">Hamster Hub</a>
+  <a class="pbtn topcta" id="topCta" href="#register">สมัครค่าย<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </header>
 
 <main id="main">
@@ -118,15 +173,15 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @keyframes drop{from{translate:0 -60px;opacity:0}to{translate:0 0;opacity:1}}
 .hl-box{position:relative;width:100%}
 .hl-svg{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;overflow:visible}
-.hl-svg .w{font-family:var(--brush);font-weight:400}
-.hl-svg .tp{font-family:var(--hand)}
+.hl-svg .w{font-family:"Kanit",sans-serif;font-weight:800}
+.hl-svg .tp{font-family:"Kanit",sans-serif;font-weight:700}
 .swap{position:absolute;left:0;top:0;width:var(--cw,300px);height:var(--ch,150px);z-index:5}
 .card{position:absolute;inset:0;display:grid;place-items:center;-webkit-mask:url(img/h/sheet.webp) center/100% 100%;mask:url(img/h/sheet.webp) center/100% 100%;will-change:transform,opacity}
 .card.game{background:linear-gradient(#2a47e0,#2a47e0),url(img/h/sheet.webp) center/100% 100%;background-blend-mode:multiply}
 .card.game .cw{color:#FFF6E8}.card.game .hearts u{background:#FFF6E8}.card.game .start{color:#FFF6E8}
 .card.web{background:url(img/h/sheet.webp) center/100% 100%}
 .swap::before{content:"";position:absolute;inset:6% 2% -4% 4%;background:#1a1a1a;opacity:.22;-webkit-mask:url(img/h/sheet.webp) center/100% 100%;mask:url(img/h/sheet.webp) center/100% 100%;opacity:var(--sh,.22);rotate:var(--sr,0deg);transition:none}
-.cw{font-size:calc(var(--ch) * .62);line-height:1.3;color:var(--ink);translate:0 2%}
+.cw{font:800 calc(var(--ch) * .56)/1.3 "Kanit",sans-serif;color:var(--ink);translate:0 2%}
 .card.web .cw{translate:0 10%;color:#E55A00}
 .swap{rotate:-3deg}
 .card .hearts{position:absolute;left:9%;top:13%;display:flex;gap:calc(var(--ch)*.05)}
@@ -140,7 +195,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .ball{position:absolute;left:50%;top:50%;width:calc(var(--ch)*.95);translate:-50% -50%;opacity:0;pointer-events:none;filter:drop-shadow(3px 6px 0 #1a1a1a40)}
 .rm .swap .card.web{translate:62% 8%;rotate:5deg}.rm .swap .card.game{rotate:-4deg}
 
-.meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;margin-top:10px;font:700 clamp(16px,1.5vw,19px) var(--tech)}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px;margin-top:14px;font:700 clamp(19px,1.9vw,24px) "Kanit",sans-serif}
 .meta time{position:relative}
 .meta time{padding:0 .35em}
 .meta time svg{position:absolute;left:-14px;top:-12px;width:calc(100% + 28px);height:calc(100% + 24px);overflow:visible;pointer-events:none}
@@ -153,7 +208,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .scroll-cue::before{content:"";position:absolute;inset:6px 4px;background:url(img/h/tape.webp) center/100% 100%;rotate:-6deg;opacity:.9}
 .scroll-cue svg{position:relative;width:30px;height:50px;fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;animation:cue 1.25s cubic-bezier(.5,0,.4,1) infinite}
 @keyframes cue{0%,100%{transform:translateY(-7px)}50%{transform:translateY(9px)}}
-.hook{margin:clamp(42px,5.4vh,54px) auto 0;max-width:40ch;text-wrap:balance;font:400 clamp(17px,1.7vw,21px)/1.5 var(--body)}
+.hook{margin:clamp(42px,5.4vh,54px) auto 0;max-width:40ch;text-wrap:balance;font:500 clamp(20px,2.1vw,27px)/1.45 var(--body)}
 .hook b{font-weight:700;margin:0 .25em;white-space:nowrap;background:linear-gradient(transparent 62%,#ff6b0055 62%)}
 /* the two tracks on the hero: web design sketches on the left, game concept art on the right (same order as the track picker) */
 .hside{position:absolute;z-index:3;margin:0;pointer-events:none;translate:calc(var(--mx,0) * var(--px,-16px)) calc(var(--my,0) * var(--px,-16px))}
@@ -204,25 +259,25 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <div class="rip" id="top">
   <div class="stage">
     <section class="layer under dark" aria-labelledby="vs-title">
-      <img class="bst mg" src="img/h/st-mega.webp" alt="" width="420" height="360">
-      <img class="bst pt" src="img/h/st-point2.webp" alt="" width="420" height="372">
+      <img decoding="async" class="bst mg" src="img/h/st-mega.webp" alt="" width="420" height="360">
+      <img decoding="async" class="bst pt" src="img/h/st-point2.webp" alt="" width="420" height="372">
       <div class="strip" id="vsStrip">
         <h2 id="vs-title">ไม่ใช้ AI <span class="vs">vs</span> ใช้ AI</h2>
       </div>
     </section>
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
-      <figure class="hside web wp" aria-hidden="true"><img src="img/h/wx-laptops.webp" alt="" width="640" height="370"></figure>
-      <figure class="hside web wu" aria-hidden="true"><img src="img/h/wd-ui.webp" alt="" width="448" height="453"></figure>
-      <figure class="hside game gc" aria-hidden="true"><img src="img/h/gx-build.webp" alt="" width="640" height="404"></figure>
-      <figure class="hside game gt" aria-hidden="true"><img src="img/h/gx-hermit.webp" alt="" width="464" height="632"></figure>
+      <figure class="hside web wp" aria-hidden="true"><img decoding="async" src="img/h/wx-laptops.webp" alt="" width="640" height="370"></figure>
+      <figure class="hside web wu" aria-hidden="true"><img decoding="async" src="img/h/wd-ui.webp" alt="" width="448" height="453"></figure>
+      <figure class="hside game gc" aria-hidden="true"><img decoding="async" src="img/h/gx-build.webp" alt="" width="640" height="404"></figure>
+      <figure class="hside game gt" aria-hidden="true"><img decoding="async" src="img/h/gx-hermit.webp" alt="" width="464" height="632"></figure>
       <div class="hero-copy">
         <p class="kicker" data-ransom aria-label="AI KICKSTARTER 3">AI KICKSTARTER 3</p>
         <h1 class="sr" id="hero-title">ทำผลงานเกมและเว็บ ใน 3 วัน</h1>
         <div class="hl-box" id="hlBox" aria-hidden="true">
           <div class="swap" id="swap">
-            <div class="card game"><i class="hearts"><u></u><u></u><u></u></i><span class="cw brush">เกม</span><b class="start">START</b></div>
-            <div class="card web"><i class="chrome"><u></u><u></u><u></u><em></em></i><span class="cw brush o">เว็บ</span><svg class="cur" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z"/></svg></div>
-            <img class="ball" src="img/h/ball.webp" alt="" width="420" height="460">
+            <div class="card game"><i class="hearts"><u></u><u></u><u></u></i><span class="cw">เกม</span><b class="start">START</b></div>
+            <div class="card web"><i class="chrome"><u></u><u></u><u></u><em></em></i><span class="cw o">เว็บ</span><svg class="cur" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z"/></svg></div>
+            <img decoding="async" class="ball" src="img/h/ball.webp" alt="" width="420" height="460">
           </div>
         </div>
         <p class="hook">ได้<b>ผลงานยื่นพอร์ต</b> หรือ<b>ผลงานที่ใช้จริง</b></p>
@@ -281,59 +336,109 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 </style>
 <section class="dark" id="vs" aria-label="เปรียบเทียบผลงาน ไม่ใช้ AI กับใช้ AI">
   <div class="wrap">
-    <div class="fold tvset" id="fold">
-      <figure class="tv">
-        <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
-        <img class="tvimg" src="img/h/tv.webp" alt="" width="542" height="349">
-        <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
-        <img class="tvhand" src="img/h/arm-flat.webp" alt="" width="957" height="824">
-      </figure>
+    <div class="vsrow">
+      <div class="fold phset" id="fold">
+        <figure class="ph">
+          <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
+          <img loading="lazy" decoding="async" class="phimg" src="img/h/phone.webp" alt="" width="520" height="1008">
+          <img loading="lazy" decoding="async" class="pharm" src="img/h/arm-flat.webp" alt="" width="957" height="824">
+          <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
+        </figure>
+      </div>
+      <div class="vs-after"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
     </div>
-    <div class="vs-after"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
   </div>
 </section>
 
-<!-- ============ LEVELS (ladder as before) ============ -->
+<!-- ============ LEVELS: point at a level, a paper note unfolds with an example ============ -->
 <style>
-#level{padding:clamp(100px,13vw,170px) 0}
-.ladder{position:relative;max-width:920px;margin:clamp(40px,6vw,70px) auto 0}
-.levels{display:grid;gap:12px;list-style:none;padding:0}
-.lv{position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,2.4vw,30px);align-items:center;width:calc(100% - 4 * clamp(0px,5vw,60px));margin-left:calc(var(--i) * clamp(0px,5vw,60px));padding:clamp(16px,1.8vw,24px) clamp(22px,2.6vw,36px);background:url(img/h/strip-black.webp) center/100% 100%;color:#8f877e;transition:color .3s steps(3),rotate .35s steps(4,end),translate .35s steps(4,end)}
-.lv .n{font:400 clamp(26px,3.2vw,44px)/1 var(--disp);white-space:nowrap}
-.lv b{display:block;font:800 clamp(18px,1.9vw,24px)/1.25 var(--scrap)}
-.lv span{display:block;font-size:clamp(15px,1.4vw,17px);line-height:1.5}
-.lv.on{background:var(--paper) url(img/c/paper.webp) center/400px;color:var(--ink);rotate:calc((var(--i) - 2) * .7deg);box-shadow:3px 5px 0 #0006}
-.lv.on .n{color:var(--blue)}
-.lv.on.peak{background:url(img/h/strip-orange.webp) center/100% 100%;box-shadow:none;filter:drop-shadow(3px 5px 0 #0006)}
-.lv.on.peak .n{color:var(--ink)}
-.climber{position:absolute;z-index:3;width:clamp(64px,7vw,96px);pointer-events:none;transition:top .45s steps(5,end),left .45s steps(5,end);filter:drop-shadow(3px 5px 0 #0006)}
-.mk{position:relative;list-style:none;height:54px}
-.mk::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed #8f877e88}
-.mk span{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:7px 20px 9px;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:400 clamp(16px,1.8vw,21px) var(--hand);white-space:nowrap;rotate:-2deg}
-.mk.fin{height:auto;margin-top:22px;text-align:center}.mk.fin::before{display:none}
-.mk.fin span{position:relative;left:auto;top:auto;translate:none;display:inline-flex;align-items:center;gap:10px;padding:12px 34px 14px;background-image:url(img/h/strip-orange.webp);font:400 clamp(26px,3.4vw,42px) var(--brush);rotate:-3deg;filter:drop-shadow(4px 6px 0 #0007)}
-.mk.fin svg{width:1em;height:1em;fill:var(--ink);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.js .mk span{opacity:0;scale:1.7;transition:opacity .15s steps(2),scale .4s steps(4,end)}
-.js .mk.on span{opacity:1;scale:1}
-
-@media (max-width:640px){.lv{width:100%;margin-left:0}.climber{display:none}}
+#level{padding:clamp(100px,12vw,150px) 0 clamp(80px,10vw,130px)}
+.lv-lead{margin-top:2px;font:500 clamp(16px,1.5vw,19px)/1.4 var(--body);color:#9b938a}
+.meter{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;max-width:1060px;margin:clamp(36px,5vw,60px) auto 0}
+.lv-col{position:relative;display:grid;gap:10px;padding-top:30px}
+.most{position:relative;display:grid;gap:10px;padding:26px 12px 12px;margin:0 -12px;border:2px dashed #8f877e;border-radius:6px}
+.most-t{position:absolute;left:12px;top:-15px;padding:2px 12px 4px;background:#2a2725;color:#cfc7ba;font:400 clamp(16px,1.6vw,19px) var(--hand)}
+.lvb{position:relative;display:flex;align-items:baseline;gap:12px;width:var(--w);min-height:58px;padding:12px 18px;border:0;background:#6f6860 url(img/c/paper.webp) center/400px;background-blend-mode:multiply;color:#1a1a1a;text-align:left;cursor:pointer;clip-path:polygon(0 0,100% 0,97% 22%,100% 45%,96% 66%,100% 86%,98% 100%,0 100%);transition:translate .2s steps(3),background-color .2s steps(2)}
+.lv-col>.lvb{background-color:#D8CFC0}
+.lvb.top{background-color:var(--orange)}
+.lvb b{font:800 clamp(20px,2vw,26px)/1 var(--scrap);color:#1a1a1a;flex:none}
+.lv-col>.lvb b{color:var(--blue)}.lvb.top b{color:#1a1a1a}
+.lvb strong{font:700 clamp(16px,1.6vw,20px)/1.25 var(--scrap)}
+.lvb .camp{position:absolute;left:56%;top:-30px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 18px 9px;background:url(img/h/strip-black.webp) center/100% 100%;color:#FFF6EA;font:800 clamp(16px,1.9vw,23px)/1.1 var(--scrap);font-style:normal;rotate:-3deg;white-space:nowrap;animation:campPulse 1.6s steps(2) infinite}
+.lvb .camp::before{content:"";width:1.1em;height:1.1em;flex:none;background:var(--orange);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes campPulse{50%{transform:scale(1.06)}}
+.lvb.top{clip-path:polygon(0 -60px,180% -60px,180% 0,100% 0,100% 45%,96% 66%,100% 86%,98% 100%,0 100%)}
+.lvb:hover{translate:4px 0}
+.lvb.on{translate:8px 0;box-shadow:inset 0 0 0 3px #1a1a1a}
+.lvb:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.ptr{position:absolute;left:0;top:0;z-index:5;width:clamp(120px,13vw,170px);height:auto;transform-origin:0 0;rotate:-43deg;pointer-events:none;filter:drop-shadow(4px 7px 0 #0007);transition:translate .4s steps(5,end)}
+.note{position:relative;padding:clamp(22px,2.6vw,30px) clamp(18px,2.2vw,26px) clamp(30px,3vw,38px);color:var(--ink);rotate:1deg;transform-origin:50% 0;isolation:isolate}
+.note>.shd{position:absolute;inset:0;z-index:-2;translate:6px 10px;background:#000a;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 22px) no-repeat,url(img/h/edge-cream.webp) -300px bottom/1800px 24px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 22px) no-repeat,url(img/h/edge-cream.webp) -300px bottom/1800px 24px repeat-x}
+/* clean white card stock: nothing behind the words, torn bottom edge */
+.note::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#FFFEF9e8,#FFFEF9e8),url(img/c/paper.webp) center/420px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 22px) no-repeat,url(img/h/edge-cream.webp) -300px bottom/1800px 24px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 22px) no-repeat,url(img/h/edge-cream.webp) -300px bottom/1800px 24px repeat-x}
+.note::before{content:"";position:absolute;top:-14px;left:50%;z-index:2;width:96px;height:28px;translate:-50% 0;background:url(img/h/tape.webp) center/100% 100%;rotate:-4deg}
+.nt{margin-top:4px;font-size:clamp(16px,1.5vw,19px);line-height:1.5}
+.nt b{display:block;font:800 clamp(20px,2vw,26px)/1.3 var(--scrap);color:#1a1a1a}
+.nt span{color:#7a736b}
+.demo{margin-top:14px;box-shadow:3px 4px 0 #0003;padding:14px;background:#1d1b19;border-radius:10px;color:#eee;font-size:14px;line-height:1.45;min-height:170px}
+.demo p{margin:0 0 8px;opacity:0;animation:pop .3s steps(3,end) forwards;animation-delay:calc(var(--d,0) * .55s + .3s)}
+.demo p:nth-child(1){--d:0}.demo p:nth-child(2){--d:1}.demo p:nth-child(3){--d:2}.demo p:nth-child(4){--d:3}.demo p:nth-child(5){--d:4}
+.chat .u{margin-left:auto;width:fit-content;max-width:85%;padding:7px 12px;background:var(--orange);color:#1a1a1a;border-radius:12px 12px 2px 12px;font-weight:600}
+.chat .a{width:fit-content;max-width:85%;padding:7px 12px;background:#3a3633;border-radius:12px 12px 12px 2px}
+.wf{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:150px;margin-top:6px}.wf i{height:22px;background:#F6F0E4;border-radius:3px}.wf i:first-child{grid-column:1/3;height:34px;background:#FF8A3D}.wf .bt{grid-column:1/3;width:60%;height:14px;background:#1a1a1a;outline:2px solid #F6F0E4;justify-self:center}
+.plan .pt{font:700 15px var(--scrap);color:#FFB37A}
+.plan .ok::before,.term .ok::before{content:"✓ ";color:#6BD66B;font-weight:700}
+.plan .go::before{content:"… ";color:#FFB37A}.plan .go{color:#cfc7ba}
+.term{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.term img,.web img{display:block;width:100%;height:auto;margin-top:6px;border-radius:4px;opacity:0;animation:pop .3s steps(3,end) 2.4s forwards}
+.web{padding:0;overflow:hidden;min-height:0}
+.web .wbar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#3a3633;font-size:12px;color:#cfc7ba}
+.web .wbar i{width:9px;height:9px;border-radius:50%;background:#8f877e}.web .wbar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.web img{margin:0;border-radius:0;animation-delay:.25s}
+.web .wrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 12px;opacity:0;animation:pop .3s steps(3,end) .8s forwards}
+.web .wrow b{display:block;font:800 16px var(--scrap);color:#fff}.web .wrow small{font-size:12px;color:#b7afa3}
+.web .dl{flex:none;padding:7px 14px;background:#FA5C5C;color:#fff;font:700 14px var(--scrap);border-radius:4px}
+.real-tag{margin-top:12px;font:700 13px var(--scrap);color:var(--orange)}
+.nfoot{margin-top:10px;font-size:13px;color:#8a837b;text-align:right}
+@keyframes pop{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media (max-width:760px){
+  .meter{grid-template-columns:1fr;gap:28px}
+  .lvb{width:calc(var(--w) + 12%);min-height:52px;padding:10px 14px}
+  .lvb.top{width:76%}
+  .lvb strong{white-space:nowrap}
+  .ptr{width:96px}
+  .note{rotate:0deg}
+}
+@media (prefers-reduced-motion:reduce){.demo p,.demo img,.demo .wrow{opacity:1!important;animation:none!important}}
 </style>
 <section class="dark seam" id="level" aria-labelledby="level-title">
-  <div class="wrap c">
-    <h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
-    <p class="lead">คนส่วนใหญ่ใช้ AI แค่ชั้นบน ๆ เลื่อนลงไปดูว่าลึกสุดทำอะไรได้</p>
-    <div class="spl" id="ladder">
-      <img class="spiral" src="img/h/spiral.webp" alt="" width="282" height="1496" aria-hidden="true">
-      <div class="walker" id="walker" aria-hidden="true"></div>
-      <ol class="sl" id="levels">
-        <li class="lv" style="--t:4%"><b class="n">LV.1</b><b class="t">ถาม–ตอบ</b><span>ใช้ AI แทนการค้นหา ถามทีละเรื่อง</span></li>
-        <li class="lv" style="--t:22%"><b class="n">LV.2</b><b class="t">สั่งงานเป็น</b><span>บอกบริบท เป้าหมาย และตัวอย่าง ได้งานตรงใจตั้งแต่รอบแรก</span></li>
-        <li class="mk norm" style="--t:37%"><span>คนใช้ AI ส่วนใหญ่หยุดอยู่ตรงนี้</span></li>
-        <li class="lv deep" style="--t:46%"><b class="n">LV.3</b><b class="t">คุมงานหลายขั้น</b><span>วางแผนก่อน แตกงานใหญ่เป็นขั้น แล้วให้ AI ทำทีละส่วน</span></li>
-        <li class="lv deep" style="--t:64%"><b class="n">LV.4</b><b class="t">ต่อเครื่องมือจริง</b><span>ใช้ AI Agent, MCP และ Skill ให้ AI ลงมือใน Unity, Roblox และเว็บ</span></li>
-        <li class="lv deep" style="--t:82%"><b class="n">LV.5</b><b class="t">ปล่อยผลงานจริง</b><span>ตรวจ แก้ และเผยแพร่ ให้คนอื่นเล่นหรือใช้งานได้</span></li>
-      </ol>
-      <p class="spl-end"><em>ค่ายนี้พาไปถึง LV.5</em></p>
+  <div class="wrap">
+    <div class="c"><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
+    <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
+    <div class="meter" id="meter">
+      <div class="lv-col">
+        <div class="most"><span class="most-t">คนส่วนใหญ่อยู่ตรงนี้</span>
+          <button class="lvb" data-i="0" style="--w:52%"><b>LV.1</b><strong>ถามทีละข้อ</strong></button>
+          <button class="lvb" data-i="1" style="--w:62%"><b>LV.2</b><strong>สั่งให้ตรงใจ</strong></button>
+        </div>
+        <button class="lvb" data-i="2" style="--w:70%"><b>LV.3</b><strong>ทำทีละขั้น</strong></button>
+        <button class="lvb" data-i="3" style="--w:78%"><b>LV.4</b><strong>AI ลงมือเอง</strong></button>
+        <button class="lvb top" data-i="4" style="--w:86%"><b>LV.5</b><strong>ปล่อยให้คนใช้จริง</strong><em class="camp">ค่ายนี้พาไปถึงตรงนี้</em></button>
+        <img loading="lazy" decoding="async" class="ptr" id="ptr" src="img/h/hand-point.webp" alt="" width="600" height="627" aria-hidden="true">
+      </div>
+      <div class="note" id="lvnote" aria-live="polite"><i class="shd" aria-hidden="true"></i>
+        <div class="nb" data-n="0"><p class="nt"><b>ถามทีละข้อ ได้คำตอบทีละอย่าง</b> <span>ใช้แทน Google ได้ แต่ยังไม่ได้ผลงาน</span></p>
+          <div class="demo chat"><p class="u">เกม FPS คืออะไร</p><p class="a">เกมยิงที่มองผ่านสายตาตัวละคร</p><p class="u">แล้วทำยังไง</p><p class="a">ต้องใช้โปรแกรมสร้างเกม เช่น Unity …</p></div><p class="nfoot">กดเลเวลอื่นเพื่อดูตัวอย่าง</p></div>
+        <div class="nb" data-n="1" hidden><p class="nt"><b>บอกให้ครบ ได้งานตรงใจตั้งแต่รอบแรก</b> <span>บอกว่าทำให้ใคร อยากได้แบบไหน และแนบตัวอย่าง</span></p>
+          <div class="demo chat"><p class="u">ทำหน้าแรกเว็บค่ายให้ ม.5–6 โทนสนุก สีส้มดำ มีปุ่มสมัคร 1 ปุ่ม เอาแบบรูปที่แนบ</p><p class="a">ได้ตามนี้เลย<span class="wf"><i></i><i></i><i class="bt"></i></span></p></div></div>
+        <div class="nb" data-n="2" hidden><p class="nt"><b>งานใหญ่ ให้ AI วางแผนก่อน แล้วทำทีละขั้น</b> <span>ไม่หลงทาง ผิดตรงไหนก็แก้ทีละส่วน</span></p>
+          <div class="demo plan"><p class="pt">แผนทำเกมยิงบอส</p><p class="ok">ออกแบบด่าน</p><p class="ok">ระบบยิงและหลบ</p><p class="ok">ท่าโจมตีของบอส</p><p class="go">ใส่เสียงและเอฟเฟกต์</p></div></div>
+        <div class="nb" data-n="3" hidden><p class="nt"><b>สั่งครั้งเดียว AI ลงมือในโปรแกรมให้เอง</b> <span>AI เปิด Unity หรือแก้โค้ดเว็บให้ ผ่าน Agent และ MCP</span></p>
+          <div class="demo term"><p>&gt; สร้างฉากบอสใน Unity</p><p>&gt; ใส่สคริปต์ศัตรู 3 ตัว</p><p>&gt; ทดสอบเล่น</p><p class="ok">เล่นได้แล้ว</p><img decoding="async" src="img/h/demo-unity.webp" alt="ฉากบอสจากเกม COMMAND SELECT" width="560" height="315" loading="lazy"></div></div>
+        <div class="nb" data-n="4" hidden><p class="nt"><b>ปล่อยผลงานขึ้นเว็บ ให้คนอื่นเล่นได้จริง</b> <span>ใครกดลิงก์ก็โหลดไปเล่นได้ และเอาลิงก์นี้ใส่พอร์ต</span></p>
+          <p class="real-tag">ตัวอย่างจริง: เกม COMMAND SELECT บน itch.io</p>
+          <div class="demo web"><div class="wbar"><i></i><i></i><i></i><span>pepess1.itch.io/comand-select</span></div><img decoding="async" src="img/h/demo-itch.webp" alt="ภาพปกเกม COMMAND SELECT" width="720" height="203" loading="lazy"><div class="wrow"><div><b>COMMAND SELECT</b><small>เกมยิงบอส มุมมองบุรุษที่หนึ่ง</small></div><span class="dl">ดาวน์โหลดเล่นฟรี</span></div></div></div>
+              </div>
     </div>
   </div>
 </section>
@@ -341,12 +446,12 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 <!-- ============ TRACKS (two-column table as before, pop-up book headers) ============ -->
 <style>
 #tracks{padding:clamp(100px,13vw,170px) 0}
-.tt{width:100%;max-width:1000px;margin:clamp(70px,9vw,120px) auto 0;border-collapse:separate;border-spacing:clamp(12px,3vw,40px) 0;table-layout:fixed}
-.tt thead th{vertical-align:bottom;padding:0}
+.tt{width:100%;max-width:1000px;margin:clamp(20px,3vw,40px) auto 0;border-collapse:separate;border-spacing:clamp(12px,3vw,40px) 0;table-layout:fixed}
+.tt thead th{vertical-align:top;padding:0}
 .tt thead h3{display:inline-block;margin-top:12px;padding:8px 30px 12px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:700 clamp(26px,3.4vw,44px) var(--tech)}
 .tt thead th.g h3{background-image:url(img/h/strip-orange.webp);color:var(--ink)}
 .popup{position:relative;height:clamp(220px,28vw,360px);perspective:900px;perspective-origin:50% 10%}
-.popup .base{position:absolute;left:50%;bottom:0;width:auto;height:100%;max-width:96%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(3px 6px 0 #1a1a1a30);translate:-50% 0;transform-origin:50% 92%;transform:rotateX(var(--fold,0deg))}
+.popup .base{position:absolute;left:50%;bottom:0;width:auto;height:100%;max-width:96%;object-fit:contain;object-position:50% 100%;translate:-50% 0;transform-origin:50% 92%;transform:rotateX(var(--fold,0deg))}
 .popup .rider{position:absolute;bottom:4%;width:min(34%,120px);transform-origin:50% 100%;transform:rotateX(var(--fold2,0deg));filter:drop-shadow(2px 4px 0 #0003)}
 th.w .rider{right:2%}th.g .rider{left:2%}
 .tt .hd th{position:relative;padding:clamp(56px,6vw,80px) 0 clamp(58px,6vw,74px)}
@@ -375,12 +480,11 @@ th.w .rider{right:2%}th.g .rider{left:2%}
 </style>
 <section class="paper seam" id="tracks" aria-labelledby="tracks-title">
   <div class="wrap c">
-    <p class="tk-kick" aria-hidden="true">เลือก 1 สาย</p>
-    <h2 class="h2" id="tracks-title">สายไหนเหมาะกับเรา?</h2>
+        <h2 class="h2" id="tracks-title">สายไหนเหมาะกับเรา?</h2>
     <table class="tt" aria-labelledby="tracks-title">
       <thead><tr>
-        <th class="w" id="tw" scope="col"><div class="popup hw"><img class="hold mag" src="img/h/hand-mag.webp" alt="" width="700" height="510" loading="lazy"><img class="base" src="img/h/wx-layers.webp" alt="ภาพร่างออกแบบหน้าเว็บ แยกเป็นชั้น พร้อมหน้าจอมือถือ" width="600" height="610" loading="lazy"></div><h3>สายเว็บ</h3></th>
-        <th class="g" id="tg" scope="col"><div class="popup hg"><img class="hold tray" src="img/h/hand-tray.webp" alt="" width="700" height="417" loading="lazy"><img class="base" src="img/h/gx-level.webp" alt="ภาพร่างออกแบบด่านเกม มุมมองสามมิติ พร้อมแผนผังด่าน" width="600" height="824" loading="lazy"></div><h3>สายเกม</h3></th>
+        <th class="w" id="tw" scope="col"><div class="popup hw"><img decoding="async" class="hold mag" src="img/h/hand-mag.webp" alt="" width="700" height="510" loading="lazy"><img decoding="async" class="base" src="img/h/real-web.webp" alt="ภาพหน้าจอเว็บค่ายของ Hamster Hub ที่ทำจริง ทั้งบนคอมและมือถือ" width="760" height="613" loading="lazy"></div><h3>สายเว็บ</h3><p class="real">ผลงานจริง: เว็บค่าย Hamster Hub</p></th>
+        <th class="g" id="tg" scope="col"><div class="popup hg"><img decoding="async" class="hold tray" src="img/h/hand-tray.webp" alt="" width="700" height="417" loading="lazy"><img decoding="async" class="base" src="img/h/real-game.webp" alt="ภาพจากเกม COMMAND SELECT ฉากต่อสู้และหน้าชื่อเกม" width="723" height="760" loading="lazy"></div><h3>สายเกม</h3><p class="real">ผลงานจริง: เกม COMMAND SELECT</p></th>
       </tr></thead>
       <tbody>
         <tr class="hd" data-io><th colspan="2" id="h1"><span>เหมาะกับใคร<small>ดูว่าเราเป็นคนแบบไหน</small></span><svg class="arw l" viewBox="0 0 100 70" aria-hidden="true"><path class="scribble draw" d="M98 6 C 60 4, 22 14, 14 62 M3 48 L14 64 L27 50"/></svg><svg class="arw r" viewBox="0 0 100 70" aria-hidden="true"><path class="scribble draw" d="M98 6 C 60 4, 22 14, 14 62 M3 48 L14 64 L27 50"/></svg></th></tr>
@@ -456,18 +560,18 @@ th.w .rider{right:2%}th.g .rider{left:2%}
     <div class="rd" id="rd">
       <svg class="rd-line" aria-hidden="true"><defs><pattern id="pRoad" patternUnits="userSpaceOnUse" width="300" height="70"><image href="img/h/strip-orange.webp" x="-20" y="-10" width="340" height="90" preserveAspectRatio="none"/></pattern></defs><path class="ghost" id="rdGhost"/><path class="fib" id="rdFib"/><path class="ink" id="rdPath"/></svg>
       <article class="stop" data-io>
-        <button class="pol" type="button" data-sheet="sh-1" aria-label="วันที่ 1 ดูรายละเอียด"><figure><div class="scene"><img src="img/h/cork.webp" alt="" width="760" height="934" style="width:70%;left:15%;top:5%"></div><figcaption>บอร์ดไอเดียวันแรก</figcaption></figure></button>
-        <div class="tx"><p class="d"><span class="brush">11</span><small>ธ.ค.<br>วันที่ 1 ศุกร์</small></p><h3>เลือก Route แล้ววางไอเดีย</h3><p>ตั้งเป้าผลงานชิ้นแรก แล้วเตรียม AI Agent กับเครื่องมือของ Route นั้น</p><ol class="steps-mini"><li>เลือก Route</li><li>หาไอเดีย</li><li>ตั้งค่าเครื่องมือ AI</li></ol><button class="pbtn" type="button" data-sheet="sh-1" aria-haspopup="dialog">ดูรายละเอียด</button></div>
+        <button class="pol" type="button" data-sheet="sh-1" aria-label="วันที่ 1 ดูรายละเอียด"><figure><div class="scene"><img loading="lazy" decoding="async" src="img/h/cork.webp" alt="" width="760" height="934" style="width:70%;left:15%;top:5%"></div><figcaption>บอร์ดไอเดียวันแรก</figcaption></figure></button>
+        <div class="tx"><p class="d"><span class="brush">11</span><small>ธ.ค.<br>วันที่ 1 ศุกร์</small></p><h3>เลือก Route แล้ววางไอเดีย</h3><button class="pbtn" type="button" data-sheet="sh-1" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
       <article class="stop" data-io>
-        <button class="pol" type="button" data-sheet="sh-2" aria-label="วันที่ 2 ดูรายละเอียด"><figure><div class="scene"><img src="img/h/ham-laptop.webp" alt="" width="820" height="836" style="width:84%;left:8%;top:8%"></div><figcaption>ลงมือสร้างจริง</figcaption></figure></button>
-        <div class="tx"><p class="d"><span class="brush">12</span><small>ธ.ค.<br>วันที่ 2 เสาร์</small></p><h3>ลงมือทำต้นแบบ</h3><p>ใช้ AI ช่วยสร้างฟีเจอร์หลัก ให้ใช้หรือเล่นได้จริง</p><ol class="steps-mini"><li>ร่างแบบ</li><li>สร้างต้นแบบ</li><li>ทดสอบ</li></ol><button class="pbtn" type="button" data-sheet="sh-2" aria-haspopup="dialog">ดูรายละเอียด</button></div>
+        <button class="pol" type="button" data-sheet="sh-2" aria-label="วันที่ 2 ดูรายละเอียด"><figure><div class="scene"><img loading="lazy" decoding="async" src="img/h/ham-web.webp" alt="หนูแฮมสเตอร์กำลังทำเว็บ" width="560" height="562" style="width:60%;left:2%;top:3%"><img loading="lazy" decoding="async" src="img/h/ham-game.webp" alt="หนูแฮมสเตอร์กำลังเล่นเกมที่ตัวเองทำ" width="560" height="387" style="width:70%;right:1%;bottom:4%"></div><figcaption>ลงมือสร้างจริง ทั้งเกมและเว็บ</figcaption></figure></button>
+        <div class="tx"><p class="d"><span class="brush">12</span><small>ธ.ค.<br>วันที่ 2 เสาร์</small></p><h3>ลงมือทำต้นแบบ</h3><button class="pbtn" type="button" data-sheet="sh-2" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
       <article class="stop" data-io>
-        <button class="pol" type="button" data-sheet="sh-3" aria-label="วันที่ 3 ดูรายละเอียด"><figure><div class="scene"><img src="img/h/stage.webp" alt="" width="760" height="690" style="width:88%;left:6%;top:6%"><img src="img/h/st-point.webp" alt="" width="307" height="517" style="width:30%;right:32%;bottom:8%"></div><figcaption>โชว์ผลงานบนเวที</figcaption></figure></button>
-        <div class="tx"><p class="d"><span class="brush">13</span><small>ธ.ค.<br>วันที่ 3 อาทิตย์</small></p><h3>ปรับและโชว์ผลงาน</h3><p>เก็บรายละเอียด ทำเดโม แล้วเผยแพร่ตาม Route</p><ol class="steps-mini"><li>เก็บรายละเอียด</li><li>ทำเดโม</li><li>นำเสนอบนเวที</li></ol><button class="pbtn" type="button" data-sheet="sh-3" aria-haspopup="dialog">ดูรายละเอียด</button></div>
+        <button class="pol" type="button" data-sheet="sh-3" aria-label="วันที่ 3 ดูรายละเอียด"><figure><div class="scene"><img loading="lazy" decoding="async" src="img/h/stage.webp" alt="" width="760" height="690" style="width:88%;left:6%;top:6%"><img loading="lazy" decoding="async" src="img/h/st-point.webp" alt="" width="307" height="517" style="width:30%;right:32%;bottom:8%"></div><figcaption>โชว์ผลงานบนเวที</figcaption></figure></button>
+        <div class="tx"><p class="d"><span class="brush">13</span><small>ธ.ค.<br>วันที่ 3 อาทิตย์</small></p><h3>ปรับและโชว์ผลงาน</h3><button class="pbtn" type="button" data-sheet="sh-3" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
-      <p class="goal"><img class="gstamp" src="img/h/bd-stamp.webp" alt="" width="305" height="337" loading="lazy"><img src="img/h/st-group.webp" alt="" width="562" height="380" loading="lazy">จบ 3 วัน มีผลงานจริง</p>
+      <p class="goal"><img decoding="async" class="gstamp" src="img/h/bd-stamp.webp" alt="" width="305" height="337" loading="lazy"><img decoding="async" src="img/h/st-group.webp" alt="" width="562" height="380" loading="lazy">จบ 3 วัน มีผลงานจริง</p>
     </div>
   </div>
 </section>
@@ -587,22 +691,18 @@ dialog.sheet::after{content:"";position:absolute;left:30px;top:0;bottom:0;width:
   <div class="wrap">
     <h2 class="ready" id="reg-title" aria-label="พร้อมหรือยัง?"><span aria-hidden="true">พร้อม</span><span aria-hidden="true">หรือยัง</span><span class="q" aria-hidden="true">?</span></h2>
     <p class="reg-when">3 วัน 11–13 ธ.ค. 2569 สายเกมและสายเว็บ</p>
-    <div class="offer">
-      <p class="price"><small>ค่าสมัคร</small><b>190</b><span>บาท</span></p>
-      <ol class="after">
-        <li><b>11–13 ธ.ค.</b>ทำผลงานในค่าย</li>
-        <li><b>อีกราว 1 เดือน</b>เกลาผลงานต่อที่บ้าน</li>
-        <li><b>ม.ค. 2570</b>ยื่นพอร์ตทัน 3 พระจอม</li>
-      </ol>
-      <p class="fine">ตัวอย่างวันปิดรับรอบ Portfolio TCAS70: วิศวะ สจล. 28 ม.ค. 2570 · มจธ. ภาพรวมถึง 18 ม.ค. 2570 · แต่ละโครงการปิดไม่พร้อมกัน เช็กประกาศของคณะอีกครั้ง</p>
-    </div>
     <div class="puppet" id="puppet">
       <svg class="strings" aria-hidden="true"><path/><path/><path/></svg>
-      <img class="handimg" id="handImg" src="img/c/hand3.webp" alt="" width="620" height="444" aria-hidden="true">
+      <img loading="lazy" decoding="async" class="handimg" id="handImg" src="img/c/hand3.webp" alt="" width="620" height="444" aria-hidden="true">
       <div class="home" id="home">
-        <a class="marion" id="marion" href="https://page.line.me/jkm4247u?openQrModal=true">สมัครเลย ทัก LINE ทีมงาน<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="marion" id="marion" href="https://page.line.me/jkm4247u?openQrModal=true" aria-label="สมัครเลย 190 บาท ทัก LINE ทีมงาน"><span class="mt">สมัครเลย</span><b class="mp">190</b><span class="mu">บาท</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
+        <a class="tcas-card" href="tcas.html">
+      <span class="tc-ph" aria-hidden="true"><img decoding="async" src="img/h/pj-kmitl.webp" alt="" width="790" height="615" loading="lazy"><img decoding="async" src="img/h/pj-kmutt.webp" alt="" width="790" height="615" loading="lazy"><img decoding="async" src="img/h/pj-kmutnb.webp" alt="" width="790" height="484" loading="lazy"></span>
+      <span class="tc-tx"><small class="tc-when">จบค่าย 13 ธ.ค.</small><b>ยื่น 3 พระจอม<mark>ทัน</mark></b><em>ดูวันปิดรับของ สจล. มจธ. มจพ.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
+      <span class="tc-seals" aria-hidden="true"><img src="img/h/seal-kmitl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="img/h/seal-kmutt.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="img/h/seal-kmutnb.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+    </a>
   </div>
 </section>
 
@@ -639,17 +739,29 @@ footer a{color:var(--paper)}
 .tt .hd span{--sb:url(img/h/strip-black.webp) center/100% 100%;--ds:4px 6px 0 #1a1a1a40}
 
 /* the comparison clip plays on an old TV held up by a halftone hand (ref: halftone collage cut-outs) */
-.tvset{max-width:780px;padding-bottom:26%}
-.tv{position:relative;margin:0 auto;width:100%;aspect-ratio:542/349;z-index:2}
-.tv .slot{position:absolute;left:14.2%;top:11.2%;right:25.2%;bottom:18.7%;aspect-ratio:auto;z-index:1;border-radius:6%/9%}
-.tv .tvimg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(5px 9px 0 #0007)}
-.tv figcaption{position:absolute;z-index:4;left:5%;top:-20px;padding:.3em 1.1em .4em;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:700 clamp(15px,1.7vw,21px) var(--scrap);rotate:-4deg;white-space:nowrap}
-.tv .tvhand{position:absolute;z-index:1;left:6%;top:90.5%;width:62%;height:auto;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006);-webkit-mask:linear-gradient(#000 28%,transparent 46%);mask:linear-gradient(#000 28%,transparent 46%)}
-.js .tvset .tv{translate:0 70px;rotate:0deg;transition:translate .6s steps(6,end),rotate .6s steps(6,end)}
-.js .tvset.open .tv{translate:0 0;rotate:0deg}
-@media (max-width:640px){.tvset{padding-bottom:28%}.tv .slot{font-size:11px;gap:4px}.tv .slot::before{width:34px;height:34px}}
 
 
+/* the comparison clip is vertical: it plays on an old touchscreen phone held up by a halftone hand */
+#vs{padding-bottom:clamp(50px,7vw,90px)}
+.vsrow{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,30px)}
+.phset{flex:none;width:clamp(220px,22vw,300px);margin:0 0 clamp(120px,13vw,170px)}
+.ph{position:relative;margin:0;aspect-ratio:520/1008}
+.ph .slot{position:absolute;left:11.1%;top:11%;right:11.2%;bottom:11.6%;border-radius:4%/2.2%;aspect-ratio:auto;z-index:1;font-size:12px;gap:6px;padding:0 6px}
+.ph .slot::before{width:38px;height:38px}
+.ph .phimg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(5px 9px 0 #0007)}
+.ph .pharm{position:absolute;z-index:3;left:-42%;top:95.5%;width:150%;max-width:none;height:auto;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006);-webkit-mask:linear-gradient(#000 30%,transparent 48%);mask:linear-gradient(#000 30%,transparent 48%)}
+.ph figcaption{position:absolute;z-index:4;left:-14%;top:-2%;padding:.3em 1.1em .4em;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:700 clamp(15px,1.6vw,20px) var(--scrap);rotate:-6deg;white-space:nowrap}
+.vsrow .vs-after{flex:none;align-self:center;margin-bottom:clamp(60px,8vw,120px)}
+.vsrow .slip{margin:0;rotate:-3deg;white-space:nowrap;max-width:none}
+.js .phset .ph{translate:0 80px;transition:translate .6s steps(6,end)}
+.js .phset.open .ph{translate:0 0}
+@media (max-width:700px){
+  .vsrow{flex-direction:column;gap:0}
+  .phset{width:min(58vw,250px);margin-bottom:min(40vw,170px)}
+  .vsrow .vs-after{align-self:center;margin:-14vw 0 0;position:relative;z-index:5}
+  .vsrow .slip{font-size:22px;max-width:none}
+  .ph figcaption{left:-8%}
+}
 /* tracks: halftone hands present each sketch (ref: hand with tray, hand with magnifier) */
 .popup .hold{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(3px 6px 0 #1a1a1a33);transition:translate .55s steps(6,end),opacity .2s steps(2);opacity:0}
 .popup.held .hold{opacity:1;translate:0 0}
@@ -658,6 +770,10 @@ footer a{color:var(--paper)}
 .hg .tray{z-index:0;width:92%;left:12%;top:64%;translate:60px 0}
 @media (max-width:640px){.hw .mag{width:86%;left:-34%}.hg .tray{width:104%;left:4%}}
 .tt thead h3{position:relative;z-index:4}
+.tt thead .real{margin:8px auto 0;max-width:24ch;min-height:2.7em;font:400 clamp(15px,1.5vw,19px)/1.35 var(--hand);color:#4a433c;text-wrap:balance}
+.popup{height:clamp(240px,31vw,400px)}
+.hw .base{max-width:100%;bottom:4%}
+.hg .base{height:66%;bottom:36%}
 .tt .hd:nth-of-type(4n+3) span{--sb:url(img/h/strip-orange.webp) center/100% 100%}
 .pbtn.ink{--sb:url(img/h/strip-black.webp) center/100% 100%}
 /* track cards stand off the cream page: brighter paper, deeper shadow, a slight tilt each */
@@ -669,38 +785,6 @@ footer a{color:var(--paper)}
 .js .stop .pol .scene{filter:none}
 .rd-line .pin{transition:none}
 
-/* skills: a spiral staircase; Lv.1 at the top, deeper = better; a man walks down it with the scroll (ref: spiral staircase) */
-.spl{position:relative;max-width:1060px;margin:clamp(30px,5vw,60px) auto 0;height:clamp(1100px,118vw,1320px);text-align:left}
-.spl .spiral{position:absolute;left:50%;top:0;height:calc(100% - 140px);width:auto;translate:-50% 0;filter:drop-shadow(6px 10px 0 #0006);pointer-events:none}
-.spl .spiral{z-index:1}
-.spl .walker{position:absolute;left:0;top:0;width:var(--ww,60px);aspect-ratio:120/204;z-index:3;pointer-events:none;background:url(img/h/walk4.webp) 0 0/400% 100% no-repeat;filter:drop-shadow(3px 5px 0 #0007);will-change:transform}
-.sl{list-style:none;margin:0;padding:0}
-.sl li{position:absolute;top:var(--t);width:min(40%,400px)}
-.sl li:nth-child(odd){right:calc(50% + 130px)}.sl li:nth-child(even){left:calc(50% + 130px)}
-.sl .lv{display:grid;grid-template-columns:none;align-items:start;margin:0;gap:4px;padding:18px 24px 20px;background:#F6F0E4 url(img/c/paper.webp) center/400px;color:var(--ink);box-shadow:5px 8px 0 #0007;rotate:-1.5deg;position:absolute;z-index:4;filter:grayscale(1) brightness(.42);transition:filter .3s steps(3)}
-.sl li:nth-child(even).lv{rotate:1.5deg}
-.sl .lv.on{filter:none}
-.sl .mk::before,.sl .mk::after{display:none!important}
-.sl .lv .n{font:800 clamp(30px,3.4vw,44px)/1 var(--scrap);letter-spacing:.02em;color:var(--blue)}
-.sl .lv .t{font:800 clamp(20px,2vw,26px)/1.25 var(--scrap)}
-.sl .lv span{font-size:clamp(15px,1.4vw,17px);line-height:1.55;color:#3b3530}
-.sl .lv.deep{background:var(--orange) url(img/c/paper.webp) center/400px;background-blend-mode:multiply}
-.sl .lv.deep .n{color:var(--ink)}.sl .lv.deep span{color:#2a1d12}
-.sl .mk{left:50%!important;right:auto!important;width:auto;translate:-50% 0;z-index:4;white-space:nowrap;opacity:0;transition:opacity .3s steps(3)}
-.sl .mk.on{opacity:1}
-.sl .mk span{position:static;display:inline-block;translate:none;padding:8px 22px;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:400 clamp(17px,1.8vw,22px) var(--hand);rotate:-3deg}
-.spl-end{position:absolute;left:50%;bottom:0;translate:-50% 0;margin:0;text-align:center;font:800 clamp(18px,2vw,24px)/1.3 var(--scrap);color:var(--paper);opacity:.35;transition:opacity .3s steps(3)}
-.spl-end em{display:inline-block;margin-top:8px;padding:10px 26px 12px;font:400 clamp(26px,3.2vw,40px) var(--brush);font-style:normal;color:var(--ink);background:url(img/h/strip-orange.webp) center/100% 100%}
-.spl-end.on{opacity:1}
-@media (max-width:760px){
-  .spl{height:1500px}
-  .spl .spiral{left:10px;translate:none;width:108px;height:calc(100% - 170px);object-fit:fill}
-  .sl li,.sl li:nth-child(odd),.sl li:nth-child(even){left:128px;right:0;width:auto}
-  .spl .walker{--ww:44px}
-  .sl .lv{padding:14px 16px 16px}
-  .sl .mk{left:128px!important;translate:none;white-space:normal}
-  .spl-end{left:0;right:0;translate:none}
-}
 /* the track question is the big moment of this section */
 #tracks-title{font-size:clamp(54px,9vw,128px);line-height:1.15;margin-top:6px;rotate:-2deg}
 .tk-kick{display:inline-block;margin:0;padding:8px 26px 10px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:800 clamp(17px,1.8vw,22px) var(--scrap);rotate:3deg}
@@ -709,18 +793,32 @@ footer a{color:var(--paper)}
 .steps-mini li{counter-increment:st;padding:5px 12px 6px;background:#F6F0E4 url(img/c/paper.webp) center/300px;color:var(--ink);font:700 15px/1.3 var(--scrap);box-shadow:2px 3px 0 #0006;rotate:-1deg}
 .steps-mini li:nth-child(2){rotate:1.2deg}
 .steps-mini li::before{content:counter(st) ". ";color:var(--orange)}
-/* register: price and the portfolio-deadline runway */
-.offer{max-width:760px;margin:clamp(20px,3vw,34px) auto 0;display:grid;gap:18px;justify-items:center}
-.offer .price{display:flex;align-items:baseline;gap:10px;margin:0;padding:10px 30px 14px;background:#F6F0E4 url(img/c/paper.webp) center/300px;color:var(--ink);box-shadow:5px 8px 0 #0006;rotate:-2deg}
-.offer .price small{font:800 clamp(16px,1.7vw,20px) var(--scrap)}
-.offer .price b{font:400 clamp(56px,7vw,88px)/1 var(--brush);color:var(--orange);-webkit-text-stroke:2px var(--ink)}
-.offer .price span{font:800 clamp(20px,2.2vw,28px) var(--scrap)}
-.offer .after{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
-.offer .after li{position:relative;display:grid;gap:2px;padding:12px 14px;background:#1d1b19;color:var(--paper);font-size:clamp(14px,1.4vw,16px);line-height:1.4;box-shadow:3px 5px 0 #0005}
-.offer .after li b{font:800 clamp(16px,1.6vw,19px) var(--scrap);color:#FFB37A}
-.offer .after li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;translate:0 -50%;z-index:2;font:800 20px var(--scrap);color:var(--ink)}
-.offer .fine{margin:0;max-width:62ch;text-align:center;font-size:14px;line-height:1.55;color:#1a1410}
-@media (max-width:640px){.offer .after{grid-template-columns:1fr}.offer .after li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-16px;translate:-50% 0}}
+/* register: the button itself carries the price */
+.marion .mt{font:700 clamp(21px,2.5vw,30px) var(--tech)}
+.marion .mp{font:800 clamp(44px,5.4vw,68px)/.9 var(--scrap);color:var(--orange);margin-left:4px}
+.marion .mu{font:700 clamp(19px,2.2vw,26px) var(--tech)}
+.reg-note{margin:6px 0 0;text-align:center;font:600 15px/1.5 var(--body);color:#1a1410}
+.tcas-card{position:relative;display:flex;align-items:center;gap:clamp(16px,3vw,34px);max-width:760px;margin:clamp(34px,5vw,56px) auto 0;padding:clamp(18px,2.4vw,26px) clamp(20px,3vw,36px);background:#F6F0E4 url(img/c/paper.webp) center/400px;color:var(--ink);text-decoration:none;box-shadow:8px 12px 0 #1a1a1a;rotate:-1.2deg;transition:translate .2s steps(3),box-shadow .2s steps(3)}
+.tcas-card::before{content:"";position:absolute;top:-16px;left:18%;width:110px;height:30px;background:url(img/h/tape.webp) center/100% 100%;rotate:-6deg}
+.tcas-card:hover{translate:-3px -4px;box-shadow:11px 16px 0 #1a1a1a}
+.tc-ph{position:relative;flex:none;width:clamp(130px,17vw,190px);height:clamp(110px,13vw,150px)}
+.tc-ph img{position:absolute;width:72%;height:auto;filter:drop-shadow(2px 4px 0 #0004)}
+.tc-ph img:nth-child(1){left:0;top:0;rotate:-8deg}.tc-ph img:nth-child(2){right:0;top:8%;rotate:7deg}.tc-ph img:nth-child(3){left:14%;bottom:0;rotate:-2deg}
+.tc-tx{display:grid;gap:4px;text-align:left}
+.tc-when{font:800 clamp(18px,2vw,24px) var(--scrap)!important;color:#1a1a1a!important}
+.tc-tx b{font-size:clamp(28px,3.4vw,44px)!important;line-height:1.1!important;white-space:nowrap}
+.tcas-card{max-width:1000px}
+.tc-tx{flex:1 1 auto;min-width:0}
+.tc-seals{flex:none;display:grid;grid-template-columns:repeat(3,auto);gap:8px;margin-left:auto}
+.tc-seals img{width:clamp(58px,6.2vw,78px);height:auto;border-radius:50%;box-shadow:3px 5px 0 #0004,0 0 0 3px #fff}
+.tc-seals img:nth-child(1){rotate:-6deg}.tc-seals img:nth-child(2){rotate:4deg;translate:0 10px}.tc-seals img:nth-child(3){rotate:-3deg}
+.tc-tx mark{margin-left:.2em;padding:0 .25em;background:var(--orange);color:#1a1a1a}
+.tc-tx small{font:600 14px var(--body);color:#6a635b}
+.tc-tx b{font:800 clamp(24px,3vw,38px)/1.2 var(--scrap);text-wrap:nowrap}
+.tc-tx em{display:inline-flex;align-items:center;gap:8px;width:fit-content;margin-top:4px;padding:6px 14px 8px;background:var(--ink);color:var(--paper);font:700 clamp(15px,1.5vw,18px) var(--scrap);font-style:normal}
+.tc-tx em svg{width:18px;height:18px;flex:none}
+@media (max-width:760px){.tcas-card{flex-wrap:wrap;align-items:flex-start}.tc-ph{width:150px;height:112px}.tc-seals{margin-left:0}.tc-seals img{width:min(19vw,76px)}.tc-tx{flex:1 1 100%}.tc-tx b{font-size:clamp(28px,8.5vw,40px)!important}}
+.fq .a a{font-weight:700;color:var(--ink);text-underline-offset:3px}
 </style>
 <section class="paper seam" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
@@ -730,7 +828,7 @@ footer a{color:var(--paper)}
 </section>
 </main>
 
-<footer class="seam dark"><div class="wrap"><p>ภาพประกอบในหน้านี้ทำจากมาสคอต Hamster Hub และภาพที่สร้างด้วย AI</p><p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p></div></footer>
+<footer class="seam dark"><div class="wrap"><p>ภาพประกอบทำจากมาสคอต Hamster Hub ภาพที่สร้างด้วย AI และภาพหน้าจอผลงานจริง โลโก้ 3 พระจอมใช้เพื่ออ้างถึงเท่านั้น ค่ายไม่ได้จัดร่วมกับมหาวิทยาลัย</p><p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p></div></footer>
 <div class="bar"><div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. 2569</small></div><a class="pbtn ink" href="#register">สมัคร</a></div>
 
 <script>
@@ -890,19 +988,27 @@ const pops=$$('.popup');
 function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeight*.95-(Y.pops[i]-scrollY))/(innerHeight*.5));const f=1-Math.pow(1-p,3);
   pp.classList.toggle('held',f>.7);pp.style.setProperty('--fold',(-80*(1-f)+(p<1?Math.sin(p*Math.PI)*6:0)).toFixed(1)+'deg');pp.style.setProperty('--fold2',(-88*(1-clamp(f*1.25-.25))).toFixed(1)+'deg');});}
 
-/* ladder + climbing hamster */
-const levels=$$('#levels .lv'),lad=$('#ladder'),walker=$('#walker'),spiralImg=$('#ladder .spiral');let lastLad=-1;
-/* a man walks DOWN the spiral as you scroll; each level he passes turns on */
-function ladderFrame(){const r=lad.getBoundingClientRect();const p=RM.matches?1:clamp((innerHeight*.6-r.top)/(r.height*.86));if(Math.abs(p-lastLad)<.0006)return;lastLad=p;
-  /* the spiral image swings right at 12% of its height and repeats every 25%: x follows that, so the man stays on the steps.
-     On the left-to-right runs the stairs pass behind the column, so he goes behind the spiral there instead of through it */
-  /* he only ever walks the front runs (right to left, treads facing us); between runs the cut is instant, like stop-motion, so he never passes behind or through the column */
-  const S=spiralImg.getBoundingClientRect(),H=S.height,q=Math.min(p*4,3.999),k=Math.floor(q),u=q-k,yr=.12+.25*k+u*.125,y=yr*H,ph=Math.PI*u,x=S.left-r.left+S.width/2+Math.cos(ph)*S.width*.27,dx=-1;
-  const ww=walker.offsetWidth,wh=walker.offsetHeight,fr=Math.floor(y/14)%4;
-  walker.style.transform=`translate3d(${(x-ww/2).toFixed(1)}px,${(S.top-r.top+y-wh*.96).toFixed(1)}px,0) scaleX(${dx>0?-1:1})`;
-  walker.style.backgroundPosition=(fr*33.333).toFixed(3)+'% 0';
-  levels.forEach(l=>{const on=p*100>=parseFloat(l.style.getPropertyValue('--t'))-3;if(l._on!==on){l._on=on;l.classList.toggle('on',on);}});
-  $('#levels .mk.norm').classList.toggle('on',p>=.37);$('#ladder .spl-end').classList.toggle('on',p>=.9);}
+/* top CTA: hidden while the hero (which has its own button) or the sign-up section is on screen */
+{const cta=$('#topCta'),reg=$('#register');let regIn=false;
+ new IntersectionObserver(([e])=>{regIn=e.isIntersecting;upd();},{rootMargin:'0px 0px -35% 0px'}).observe(reg);
+ function upd(){const heroOn=scrollY<innerHeight*.55;cta.classList.toggle('away',heroOn||regIn);}
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
+/* levels: the hand points at one level; a paper note unfolds with an example of it. Auto-plays until someone taps a level */
+{const meter=$('#meter'),btns=$$('.lvb',meter),notes=$$('.nb',meter),note=$('#lvnote'),ptr=$('#ptr'),col=$('.lv-col',meter);let cur=-1,auto=null,user=false;
+ function aim(){const b=btns[Math.max(cur,0)],C=col.getBoundingClientRect(),B=b.getBoundingClientRect();ptr.style.translate=`${(B.right-C.left+6).toFixed(0)}px ${(B.top-C.top+B.height*.5).toFixed(0)}px`;}
+ let tm=0,anim=null;function swapTo(i){notes.forEach((n,k)=>{n.hidden=k!==i;if(k===i){n.querySelectorAll('.demo p,.demo img,.demo .wrow').forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation='';});}});}
+ /* paper physics: the old sheet is flicked away, the new one drifts down like a falling sheet (sways, tips, swings flat, lands) */
+ const T=(x,y,rz,rx,ry,s=1)=>`perspective(900px) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotateZ(${rz.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${s})`;
+ function fallFrames(dir){const H=Math.min(innerHeight*.7,520),N=28,f=[];for(let k=0;k<=N;k++){const t=k/N,e=1-Math.pow(1-t,2.2),sw=Math.sin(t*Math.PI*2.6)*(1-t);
+   f.push({transform:T(sw*60*dir,-H*(1-e),sw*14*dir,(1-t)*48*Math.cos(t*9),sw*-22*dir),opacity:Math.min(1,t*4),offset:t});}return f;}
+ function flickFrames(dir){return [{transform:T(0,0,0,0,0),opacity:1},{transform:T(90*dir,-40,18*dir,25,30*dir,.96),opacity:.9,offset:.45},{transform:T(260*dir,-160,48*dir,70,60*dir,.85),opacity:0}];}
+ function show(i){if(i===cur)return;const first=cur<0,dir=i>cur?1:-1;cur=i;btns.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i);});aim();
+   clearTimeout(tm);if(first||RM.matches||!note.animate){swapTo(i);return;}
+   if(anim)anim.cancel();anim=note.animate(flickFrames(dir),{duration:320,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'});
+   tm=setTimeout(()=>{swapTo(i);anim.cancel();anim=note.animate(fallFrames(-dir),{duration:1100,easing:'linear'});},300);}
+ btns.forEach((b,k)=>b.addEventListener('click',()=>{user=true;clearInterval(auto);show(k);}));
+ show(0);addEventListener('resize',aim);document.fonts.ready.then(aim);
+ new IntersectionObserver(([e])=>{clearInterval(auto);if(e.isIntersecting&&!user&&!RM.matches)auto=setInterval(()=>show((cur+1)%5),4200);},{threshold:.4}).observe(meter);}
 
 /* 3 days road: dotted path drawn by scroll, a hamster walks the tip, scraps pop when a day lands */
 const rd=$('#rd'),rdPath=$('#rdPath'),rdGhost=$('#rdGhost'),rdFibP=$('#rdFib');let rdLen=0;
@@ -922,18 +1028,19 @@ const Y={};const docTop=el=>el.getBoundingClientRect().top+scrollY;
 function measureY(){Y.rip=docTop(rip);Y.ripH=rip.offsetHeight;Y.fold=docTop(fold);Y.pops=pops.map(docTop);Y.rd=docTop(rd);Y.rdH=rd.offsetHeight;lastRip=lastFold=lastRd=-1;}
 new ResizeObserver(()=>measureY()).observe(document.body);
 const vis={top:true};const vio=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.dataset.v]=e.isIntersecting;}),{rootMargin:'150px 0px'});
-[[rip,'top'],[rd,'rd'],[lad,'lad'],[$('#tracks'),'pop'],[fold,'fold']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
+[[rip,'top'],[rd,'rd'],[$('#tracks'),'pop'],[fold,'fold']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
 if(!FINE.matches){$('#ragNoise').setAttribute('numOctaves','1');document.documentElement.classList.add('touch');}
 let ribTick=0;
-let started=false;function frame(now){if(vis.top){if(!torn&&lastRip<.15){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.lad)ladderFrame();if(vis.rd)roadFrame();requestAnimationFrame(frame);}
+let started=false;function frame(now){if(vis.top){if(!torn&&lastRip<.15){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.rd)roadFrame();requestAnimationFrame(frame);}
 /* phones: the title block sits exactly midway between the kicker and the details */
 function centerHead(){box.style.marginTop=box.style.marginBottom='';layoutHeadline();if(innerWidth>860)return;
   const k=$('.kicker',hero).getBoundingClientRect(),tp=tapeG.getBoundingClientRect(),tx=ink.getBoundingClientRect(),sw=swap.getBoundingClientRect(),hk=$('.hook',hero).getBoundingClientRect();
   const sh=((Math.min(tp.top,tx.top)-k.bottom)-(hk.top-sw.bottom))/2;if(Math.abs(sh)>1){box.style.marginTop=(-sh).toFixed(1)+'px';box.style.marginBottom=sh.toFixed(1)+'px';layoutHeadline();}}
 const layout=()=>{centerHead();layoutTear();layoutFold();drawRoad();measureY();};
-document.fonts.load('400 100px Sriracha','ทำผลงานเกมเว็บ').then(()=>layout());document.fonts.ready.then(()=>{layout();if(!started){started=true;requestAnimationFrame(frame);}});
+Promise.all([document.fonts.load('800 100px Kanit','ทำผลงานเกมเว็บ'),document.fonts.load('700 40px Kanit','ใน 3 วัน')]).then(()=>layout());document.fonts.ready.then(()=>{layout();if(!started){started=true;requestAnimationFrame(frame);}});
 let rt,lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{layout();pts.length=0;},150);});
-$$('img').forEach(i=>i.complete||i.addEventListener('load',()=>{drawRoad();},{once:true}));
+/* every picture has its size set in the HTML, so loading them does not move the board: redraw the red string once, when everything has loaded */
+addEventListener('load',()=>{drawRoad();measureY();},{once:true});
 
 /* reveal + pen draw-on */
 $$('.scribble.draw').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=RM.matches?0:L;p.style.transition='stroke-dashoffset .9s steps(9,end)';});
@@ -971,7 +1078,7 @@ const FAQ=[['AI KICKSTARTER 3 จัดวันไหน?','วันที่ 
  ['ไม่เคยเขียนโค้ดมาก่อน เรียนได้ไหม?','ได้ ทุก Route เริ่มจากติดตั้งเครื่องมือและตั้งค่า AI ก่อน แล้วค่อยลงมือทำผลงาน'],
  ['อยากเริ่มจากเกม 3D ดู Route ไหน?','3D Unity Beginner มีขั้นตอนตั้งแต่เตรียมเครื่องมือจนถึง Build เกมและนำเสนอ'],
  ['อยากทำเว็บแอปที่มีฐานข้อมูล ดู Route ไหน?','Ragnarok ฝั่งมนุษย์ (Project to the World) มีหัวข้อ Auth, Database และ Deploy'],
- ['ผลงานท็อปได้อะไร?','ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub'],['ค่าสมัครเท่าไหร่ สมัครที่ไหน?','190 บาท สมัครโดยทัก LINE ทีมงาน'],['จบค่ายแล้วยื่นพอร์ตทันไหม?','ทัน ค่ายจบ 13 ธ.ค. 2569 ส่วนรอบ Portfolio ของ 3 พระจอมหลายโครงการปิดช่วงกลางถึงปลาย ม.ค. 2570 จึงมีเวลาเกลาผลงานต่ออีกราว 1 เดือน (เช็กวันปิดของคณะที่จะยื่นอีกครั้ง)']];
+ ['ผลงานท็อปได้อะไร?','ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub'],['ค่าสมัครเท่าไหร่ สมัครที่ไหน?','190 บาท สมัครโดยทัก LINE ทีมงาน'],['จบค่ายแล้วยื่นพอร์ตทันไหม?','ทันหลายโครงการ ค่ายจบ 13 ธ.ค. 2569 แล้วมีเวลาเกลาผลงานต่ออีกราว 1 เดือน <a href="tcas.html">ดูวันปิดรับของ 3 พระจอม</a>']];
 $('#faqList').innerHTML=FAQ.map(([q,a],i)=>`<div class="fq"><h3><button aria-expanded="false" aria-controls="fa${i}" id="fq${i}"><span>${q}</span><i aria-hidden="true">+</i></button></h3><div class="a" id="fa${i}" role="region" aria-labelledby="fq${i}" hidden>${a}</div></div>`).join('');
 $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);document.getElementById(b.getAttribute('aria-controls')).hidden=o;});
 
@@ -998,6 +1105,49 @@ $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if
 new IntersectionObserver(([e])=>document.body.classList.toggle('past',!e.isIntersecting&&e.boundingClientRect.top<0),{threshold:0}).observe($('#top'));
 new IntersectionObserver(([e])=>{document.body.classList.toggle('reg-in',e.isIntersecting);if(e.isIntersecting)$('#register').classList.add('is-in');},{threshold:.2}).observe($('#register'));
 }
+
+
+/* loader timeline: real loading progress drives the counter; the camera cuts between three shots, then torn strips wipe, the iris opens, the logo lands and the page is torn off upward */
+{const L=document.getElementById('loader');if(L&&!L.hidden){
+ const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+ const D=document.documentElement,set=$('#ldSet'),num=$('#ldNum'),sh=$('#ldSh'),fl=$$('.ld-fly',L),wipe=$$('.ld-wipe i',L),fin=$('.ld-final',L),iris=$('.ld-iris',L),logo=$('.ld-logo',L),word=$('.ld-word',L);
+ word.innerHTML=[...word.textContent].map(c=>c===' '?'<span class="sp"></span>':`<span>${c}</span>`).join('');const letters=$$('span:not(.sp)',word);
+ const imgs=$$('img').filter(i=>!i.loading||i.loading==='eager');let loaded=0;const total=imgs.length+2;
+ const bump=()=>loaded++;imgs.forEach(i=>i.complete?bump():(i.addEventListener('load',bump,{once:true}),i.addEventListener('error',bump,{once:true})));
+ document.fonts.ready.then(bump);let winLoaded=false;addEventListener('load',()=>{winLoaded=true;bump();},{once:true});
+ const t0=performance.now(),MIN=2300,MAX=7000;
+ /* camera shots: [rotateX, rotateZ, scale, x%, y%] start -> end, cut instantly between shots (ref: dutch roll, overhead, push-in) */
+ const SH=[[[0,0,1,0,0],[0,-13,1.08,0,0]],[[56,-28,1.25,0,-4],[52,-20,1.32,-2,-2]],[[0,6,1.5,4,2],[0,3,1.95,0,0]]];
+ const cam=(a)=>`rotateX(${a[0]}deg) rotateZ(${a[1]}deg) scale(${a[2]}) translate(${a[3]}%,${a[4]}%)`;
+ let shot=-1,shotAnim=null;
+ function goShot(k,dur){shot=k;if(shotAnim)shotAnim.cancel();shotAnim=set.animate([{transform:cam(SH[k][0])},{transform:cam(SH[k][1])}],{duration:dur,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});
+   if(k===1)sh.animate([{transform:'skewX(-40deg) scaleY(.6) translate(-30px,40px)'},{transform:'skewX(35deg) scaleY(.6) translate(60px,40px)'}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
+   if(k===2)fl.forEach((f,i)=>f.animate([{opacity:1,transform:'translateX(0) rotate(-8deg)'},{opacity:1,transform:`translateX(${i?-210:210}%) rotate(-8deg)`}],{duration:dur*.9,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}));}
+ let shown=0,done=false;
+ function tick(now){const t=now-t0,real=Math.min(1,(loaded/total)*(winLoaded?1:.94)),time=Math.min(1,t/MIN),target=t>MAX?1:Math.min(real,time);
+   shown+=(target-shown)*.18;if(target>=1&&shown>.995)shown=1;
+   num.textContent=sh.textContent=String(Math.floor(shown*100)).padStart(2,'0');
+   const k=shown<.34?0:shown<.68?1:2;if(k!==shot)goShot(k,k<2?MIN*.36:MIN*.5);
+   if(shown<1)requestAnimationFrame(tick);else if(!done){done=true;finish();}}
+ requestAnimationFrame(tick);
+ function finish(){
+   /* 1. torn strips sweep across in layers */
+   wipe.forEach((w,i)=>w.animate([{translate:'-120% 0'},{translate:'0 0'}],{duration:520,delay:i*70,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}));
+   setTimeout(()=>{fin.style.opacity=1;wipe.forEach(w=>w.style.display='none');
+     /* 2. iris opens, logo drops in with a spring, the name stamps in letter by letter */
+     iris.animate([{scale:0},{scale:1.12},{scale:1}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+     logo.animate([{opacity:0,transform:'translateY(-60vh) rotate(-35deg) scale(1.6)'},{opacity:1,transform:'translateY(18px) rotate(6deg) scale(.94)',offset:.62},{opacity:1,transform:'translateY(-8px) rotate(-3deg) scale(1.03)',offset:.82},{opacity:1,transform:'none'}],{duration:900,delay:120,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});
+     letters.forEach((l,i)=>l.animate([{opacity:0,transform:'translateY(-40px) scale(1.8) rotate(-12deg)'},{opacity:1,transform:`rotate(${(i%3-1)*4}deg)`}],{duration:380,delay:620+i*45,easing:'cubic-bezier(.2,1.4,.4,1)',fill:'forwards'}));
+     /* 3. the whole sheet tears off upward and the page starts */
+     setTimeout(()=>{L.classList.add('out');D.classList.remove('ld');
+       L.animate([{transform:'none'},{transform:'translateY(-112%) rotate(-2deg)'}],{duration:800,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).onfinish=()=>{L.remove();};
+       try{sessionStorage.setItem("hhLd","1");}catch(e){}},1500);},560+3*70);}
+}}
+/* smooth scrolling: after the page settles, fetch and decode the below-the-fold pictures a few at a time while the browser is idle, so nothing has to decode mid-scroll */
+{const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),120));
+ const q=[...document.querySelectorAll('img[loading="lazy"]')];let i=0;
+ function step(d){while(i<q.length&&d.timeRemaining()>4){const im=q[i++];im.loading='eager';if(im.decode)im.decode().catch(()=>{});}if(i<q.length)idle(step);}
+ addEventListener('load',()=>setTimeout(()=>idle(step),1200),{once:true});}
 </script>
 </body>
 </html>
