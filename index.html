@@ -84,54 +84,6 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 </style>
 </head>
 <body>
-<style>
-/* ============ LOADER: a short title sequence on paper (refs: dutch-roll / overhead / push-in camera cuts, torn-strip wipes, iris reveal) ============ */
-html.ld{overflow:hidden}
-html.ld .kicker .rn,html.ld .hside,html.ld .scroll-cue svg{animation-play-state:paused!important}
-#loader{position:fixed;inset:0;z-index:200;overflow:hidden;background:#EDE6D9;pointer-events:auto;contain:strict}
-#loader[hidden]{display:none}
-.ld-cam{position:absolute;inset:0;perspective:900px;overflow:hidden}
-.ld-set{position:absolute;inset:-70%;display:grid;place-items:center;transform-origin:50% 50%;will-change:transform;
-  background:radial-gradient(closest-side,transparent 60%,#1a1a1a33),linear-gradient(#2340D914 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,#2340D914 1px,transparent 1px) 0 0/46px 46px,#EDE6D9 url(img/c/paper.webp) center/620px;background-blend-mode:normal,normal,normal,multiply}
-.ld-num{position:relative;z-index:3;display:flex;align-items:flex-start;font:800 clamp(130px,26vw,300px)/1 "Kanit",sans-serif;color:#1a1a1a;letter-spacing:-.02em;text-shadow:.05em 0 0 #FBF8F1,-.05em 0 0 #FBF8F1,0 .05em 0 #FBF8F1,0 -.05em 0 #FBF8F1,.035em .035em 0 #FBF8F1,-.035em .035em 0 #FBF8F1,.035em -.035em 0 #FBF8F1,-.035em -.035em 0 #FBF8F1}
-.ld-num small{margin-top:.18em;font-size:.3em;color:var(--orange)}
-.ld-sh{position:absolute;z-index:2;font:800 clamp(130px,26vw,300px)/1 "Kanit",sans-serif;color:#1a1a1a;opacity:.16;transform-origin:50% 100%;will-change:transform;pointer-events:none}
-.ld-cap{position:absolute;z-index:4;left:50%;top:calc(50% + clamp(80px,14vw,170px));translate:-50% 0;padding:6px 20px 8px;background:url(img/h/strip-black.webp) center/100% 100%;color:#FBF8F1;font:800 clamp(15px,1.8vw,20px) "Kanit",sans-serif;white-space:nowrap;rotate:-2deg}
-.ld-stair{position:absolute;z-index:1;left:-10%;right:-10%;top:58%;height:70%;background:var(--orange) url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) -300px top/2400px 46px repeat-x,linear-gradient(#000,#000) 0 40px/100% 100% no-repeat;mask:url(img/h/edge-cream.webp) -300px top/2400px 46px repeat-x,linear-gradient(#000,#000) 0 40px/100% 100% no-repeat;transform:scaleY(-1) translateY(-30px)}
-.ld-fly{position:absolute;z-index:5;height:clamp(60px,9vw,110px);width:80%;background:url(img/h/strip-black.webp) center/100% 100%;opacity:0;will-change:transform}
-.ld-fly.o{background-image:url(img/h/strip-orange.webp)}
-.ld-wipe{position:absolute;inset:0;z-index:6;pointer-events:none}
-.ld-wipe i{position:absolute;left:-30%;width:160%;height:38%;rotate:-11deg;translate:-120% 0;will-change:translate;background:center/100% 100%}
-.ld-wipe i:nth-child(1){top:-10%;background:#1a1a1a url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) -300px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat;mask:url(img/h/edge-cream.webp) -300px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat}
-.ld-wipe i:nth-child(2){top:20%;background:#2340D9 url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) -900px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat;mask:url(img/h/edge-cream.webp) -900px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat}
-.ld-wipe i:nth-child(3){top:48%;background:#FBF8F1 url(img/c/paper.webp) center/620px;background-blend-mode:multiply;-webkit-mask:url(img/h/edge-cream.webp) -500px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat;mask:url(img/h/edge-cream.webp) -500px bottom/2400px 40px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 38px) no-repeat}
-.ld-wipe i:nth-child(4){top:76%;height:44%;background:var(--orange) url(img/c/paper.webp) center/620px;background-blend-mode:multiply}
-.ld-final{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:var(--orange) url(img/c/paper.webp) center/620px;background-blend-mode:multiply;opacity:0}
-.ld-iris{position:absolute;left:50%;top:50%;width:clamp(260px,46vmin,440px);aspect-ratio:1;border-radius:50%;background:#EDE6D9 url(img/c/paper.webp) center/400px;translate:-50% -50%;scale:0;will-change:scale}
-.ld-logo{position:relative;z-index:2;width:clamp(170px,30vmin,280px);height:auto;filter:drop-shadow(6px 10px 0 #0005);will-change:transform;opacity:0}
-.ld-word{position:absolute;left:50%;top:calc(50% + clamp(100px,17vmin,170px));translate:-50% 0;z-index:3;display:flex;gap:2px;margin:0;font:800 clamp(30px,5.4vmin,52px)/1 "Kanit",sans-serif;white-space:nowrap}
-.ld-word span{display:inline-block;padding:.04em .14em .1em;background:#1a1a1a;color:#FBF8F1;opacity:0;will-change:transform}
-.ld-word span:nth-child(3n+2){background:#FBF8F1;color:#1a1a1a}.ld-word span:nth-child(5n+4){background:#2340D9;color:#FBF8F1}
-.ld-word span.sp{background:none;width:.3em}
-#loader.out{-webkit-mask:url(img/h/edge-cream.webp) -300px bottom/2400px 60px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 58px) no-repeat;mask:url(img/h/edge-cream.webp) -300px bottom/2400px 60px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 58px) no-repeat}
-@media (prefers-reduced-motion:reduce){#loader{display:none}}
-</style>
-<div id="loader" aria-hidden="true" hidden>
-  <div class="ld-cam"><div class="ld-set" id="ldSet">
-    <div class="ld-stair"></div>
-    <div class="ld-sh" id="ldSh">00</div>
-    <div class="ld-num"><span id="ldNum">00</span><small>%</small></div>
-    <p class="ld-cap">AI KICKSTARTER 3</p>
-    <i class="ld-fly" style="top:30%;left:-90%"></i><i class="ld-fly o" style="top:64%;left:110%"></i>
-  </div></div>
-  <div class="ld-wipe"><i></i><i></i><i></i><i></i></div>
-  <div class="ld-final"><div class="ld-iris"></div><img class="ld-logo" src="img/h/hh-logo.webp" alt="" width="401" height="358" decoding="sync"><p class="ld-word">Hamster Hub</p></div>
-</div>
-<script>
-/* show the sequence once per visit; later page loads skip it */
-(function(){var d=document.documentElement;try{if(sessionStorage.getItem('hhLd')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;}catch(e){}
- d.classList.add('ld');document.getElementById('loader').hidden=false;})();
-</script>
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
 
 <style>
@@ -1107,42 +1059,6 @@ new IntersectionObserver(([e])=>{document.body.classList.toggle('reg-in',e.isInt
 }
 
 
-/* loader timeline: real loading progress drives the counter; the camera cuts between three shots, then torn strips wipe, the iris opens, the logo lands and the page is torn off upward */
-{const L=document.getElementById('loader');if(L&&!L.hidden){
- const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
- const D=document.documentElement,set=$('#ldSet'),num=$('#ldNum'),sh=$('#ldSh'),fl=$$('.ld-fly',L),wipe=$$('.ld-wipe i',L),fin=$('.ld-final',L),iris=$('.ld-iris',L),logo=$('.ld-logo',L),word=$('.ld-word',L);
- word.innerHTML=[...word.textContent].map(c=>c===' '?'<span class="sp"></span>':`<span>${c}</span>`).join('');const letters=$$('span:not(.sp)',word);
- const imgs=$$('img').filter(i=>!i.loading||i.loading==='eager');let loaded=0;const total=imgs.length+2;
- const bump=()=>loaded++;imgs.forEach(i=>i.complete?bump():(i.addEventListener('load',bump,{once:true}),i.addEventListener('error',bump,{once:true})));
- document.fonts.ready.then(bump);let winLoaded=false;addEventListener('load',()=>{winLoaded=true;bump();},{once:true});
- const t0=performance.now(),MIN=2300,MAX=7000;
- /* camera shots: [rotateX, rotateZ, scale, x%, y%] start -> end, cut instantly between shots (ref: dutch roll, overhead, push-in) */
- const SH=[[[0,0,1,0,0],[0,-13,1.08,0,0]],[[56,-28,1.25,0,-4],[52,-20,1.32,-2,-2]],[[0,6,1.5,4,2],[0,3,1.95,0,0]]];
- const cam=(a)=>`rotateX(${a[0]}deg) rotateZ(${a[1]}deg) scale(${a[2]}) translate(${a[3]}%,${a[4]}%)`;
- let shot=-1,shotAnim=null;
- function goShot(k,dur){shot=k;if(shotAnim)shotAnim.cancel();shotAnim=set.animate([{transform:cam(SH[k][0])},{transform:cam(SH[k][1])}],{duration:dur,easing:'cubic-bezier(.2,.6,.3,1)',fill:'forwards'});
-   if(k===1)sh.animate([{transform:'skewX(-40deg) scaleY(.6) translate(-30px,40px)'},{transform:'skewX(35deg) scaleY(.6) translate(60px,40px)'}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
-   if(k===2)fl.forEach((f,i)=>f.animate([{opacity:1,transform:'translateX(0) rotate(-8deg)'},{opacity:1,transform:`translateX(${i?-210:210}%) rotate(-8deg)`}],{duration:dur*.9,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}));}
- let shown=0,done=false;
- function tick(now){const t=now-t0,real=Math.min(1,(loaded/total)*(winLoaded?1:.94)),time=Math.min(1,t/MIN),target=t>MAX?1:Math.min(real,time);
-   shown+=(target-shown)*.18;if(target>=1&&shown>.995)shown=1;
-   num.textContent=sh.textContent=String(Math.floor(shown*100)).padStart(2,'0');
-   const k=shown<.34?0:shown<.68?1:2;if(k!==shot)goShot(k,k<2?MIN*.36:MIN*.5);
-   if(shown<1)requestAnimationFrame(tick);else if(!done){done=true;finish();}}
- requestAnimationFrame(tick);
- function finish(){
-   /* 1. torn strips sweep across in layers */
-   wipe.forEach((w,i)=>w.animate([{translate:'-120% 0'},{translate:'0 0'}],{duration:520,delay:i*70,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}));
-   setTimeout(()=>{fin.style.opacity=1;wipe.forEach(w=>w.style.display='none');
-     /* 2. iris opens, logo drops in with a spring, the name stamps in letter by letter */
-     iris.animate([{scale:0},{scale:1.12},{scale:1}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
-     logo.animate([{opacity:0,transform:'translateY(-60vh) rotate(-35deg) scale(1.6)'},{opacity:1,transform:'translateY(18px) rotate(6deg) scale(.94)',offset:.62},{opacity:1,transform:'translateY(-8px) rotate(-3deg) scale(1.03)',offset:.82},{opacity:1,transform:'none'}],{duration:900,delay:120,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});
-     letters.forEach((l,i)=>l.animate([{opacity:0,transform:'translateY(-40px) scale(1.8) rotate(-12deg)'},{opacity:1,transform:`rotate(${(i%3-1)*4}deg)`}],{duration:380,delay:620+i*45,easing:'cubic-bezier(.2,1.4,.4,1)',fill:'forwards'}));
-     /* 3. the whole sheet tears off upward and the page starts */
-     setTimeout(()=>{L.classList.add('out');D.classList.remove('ld');
-       L.animate([{transform:'none'},{transform:'translateY(-112%) rotate(-2deg)'}],{duration:800,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).onfinish=()=>{L.remove();};
-       try{sessionStorage.setItem("hhLd","1");}catch(e){}},1500);},560+3*70);}
-}}
 /* smooth scrolling: after the page settles, fetch and decode the below-the-fold pictures a few at a time while the browser is idle, so nothing has to decode mid-scroll */
 {const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),120));
  const q=[...document.querySelectorAll('img[loading="lazy"]')];let i=0;
