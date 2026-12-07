@@ -742,13 +742,17 @@ footer a{color:var(--paper)}
 .hw .mag{z-index:3;width:78%;left:-30%;bottom:6%;translate:-40px 30px}
 .hg .base{height:70%;bottom:31%}
 .hg .tray{z-index:0;width:92%;left:12%;top:64%;translate:60px 0}
-@media (min-width:641px){.hw .mag{width:min(78%,330px);left:calc(50% - 352px)}.hg .tray{width:min(92%,410px);left:calc(50% - 164px);top:79%}.tt .hg .base{height:86%;bottom:20%}.tt thead h3{margin-top:64px}}
+@media (min-width:641px){.hw .mag{width:min(78%,330px);left:calc(50% - 352px)}.hg .tray{width:min(92%,410px);left:calc(50% - 164px);top:79%}.tt thead h3{margin-top:64px}}
 @media (max-width:640px){.hw .mag{width:86%;left:-34%}.hg .tray{width:104%;left:4%}}
 .tt thead h3{position:relative;z-index:4}
 .tt thead .real{margin:8px auto 0;max-width:24ch;min-height:2.7em;font:400 clamp(15px,1.5vw,19px)/1.35 var(--hand);color:#4a433c;text-wrap:balance}
 .popup{height:clamp(240px,31vw,400px)}
 .hw .base{max-width:100%;bottom:4%}@media (max-width:600px){.hw .base{max-width:none;bottom:16%}}
 .hg .base{height:66%;bottom:36%}
+.popup.hg{container-type:inline-size}
+.tt .hg .base{top:0;bottom:auto;height:auto;width:70cqw;max-width:none}
+.tt .hg .tray{top:calc(70cqw * 1.05 - 4cqw);width:58cqw;left:calc(50% - 23cqw)}
+@media (max-width:600px){.tt .hg .base{width:96cqw}.tt .hg .tray{top:calc(96cqw * 1.05 - 3cqw);width:70cqw;left:calc(50% - 28cqw)}}
 .tt .hd:nth-of-type(4n+3) span{--sb:url(img/h/strip-orange.webp) center/100% 100%}
 .pbtn.ink{--sb:url(img/h/strip-black.webp) center/100% 100%}
 /* track cards stand off the cream page: brighter paper, deeper shadow, a slight tilt each */
