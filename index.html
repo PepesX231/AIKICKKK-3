@@ -431,8 +431,7 @@ th.w .rider{right:2%}th.g .rider{left:2%}
 .tt .res td div{padding:14px 16px;background:#fff url(img/c/paper.webp) center/360px;box-shadow:3px 5px 0 #1a1a1a22;rotate:-.8deg}
 .tt .res td:last-child div{rotate:.8deg}
 .tt thead th{position:relative}
-.call{position:relative;display:inline-block;margin:0 0 44px;padding:10px 18px 12px;background:#FFFDF8;box-shadow:3px 5px 0 #1a1a1a2e;text-align:center;rotate:-2deg;z-index:5}
-.call.cg{rotate:2deg}
+.call{position:relative;display:inline-block;margin:0 0 44px;padding:10px 18px 12px;background:#FFFDF8;box-shadow:3px 5px 0 #1a1a1a2e;text-align:center;z-index:5}
 .call i{display:inline-block;font-style:normal}
 .call b{display:block;font:800 clamp(16px,1.9vw,24px)/1.25 var(--tech);color:var(--ink)}
 .call span{display:block;margin-top:2px;font:500 clamp(12px,1.1vw,15px)/1.4 var(--body);color:#6a635b}
@@ -743,7 +742,7 @@ footer a{color:var(--paper)}
 .hw .mag{z-index:3;width:78%;left:-30%;bottom:6%;translate:-40px 30px}
 .hg .base{height:70%;bottom:31%}
 .hg .tray{z-index:0;width:92%;left:12%;top:64%;translate:60px 0}
-@media (min-width:641px){.hw .mag{width:min(78%,330px);left:calc(50% - 352px)}.hg .tray{width:min(92%,410px);left:calc(50% - 164px);top:70%}.tt .hg .base{height:74%;bottom:31%}}
+@media (min-width:641px){.hw .mag{width:min(78%,330px);left:calc(50% - 352px)}.hg .tray{width:min(92%,410px);left:calc(50% - 164px);top:79%}.tt .hg .base{height:86%;bottom:20%}.tt thead h3{margin-top:64px}}
 @media (max-width:640px){.hw .mag{width:86%;left:-34%}.hg .tray{width:104%;left:4%}}
 .tt thead h3{position:relative;z-index:4}
 .tt thead .real{margin:8px auto 0;max-width:24ch;min-height:2.7em;font:400 clamp(15px,1.5vw,19px)/1.35 var(--hand);color:#4a433c;text-wrap:balance}
@@ -961,7 +960,7 @@ function foldFrame(){const p=RM.matches?1:clamp((innerHeight*.86-(Y.fold-scrollY
 
 /* pop-up book headers (ref: pop-up castle) */
 const pops=$$('.popup');
-function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeight*.95-(Y.pops[i]-scrollY))/(innerHeight*.5));const f=1-Math.pow(1-p,3);
+function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeight*1.05-(Y.pops[i]-scrollY))/(innerHeight*.4));const f=1-Math.pow(1-p,3);
   pp.classList.toggle('held',f>.7);pp.style.setProperty('--fold',(-80*(1-f)+(p<1?Math.sin(p*Math.PI)*6:0)).toFixed(1)+'deg');pp.style.setProperty('--fold2',(-88*(1-clamp(f*1.25-.25))).toFixed(1)+'deg');});}
 
 /* top CTA: hidden while the hero (which has its own button) or the sign-up section is on screen */
