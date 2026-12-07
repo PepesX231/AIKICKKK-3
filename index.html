@@ -143,6 +143,12 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .35s ease-ou
 .rip{position:relative;height:230svh}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .stage>.layer{position:absolute;inset:0}
+.guide-ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:8;overflow:hidden;pointer-events:none}
+.guide-next{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+#vs{position:relative}
+#vs>.wrap{position:relative;z-index:1}
+#rib,#ribFiber{display:none}
+@media(prefers-reduced-motion:reduce){.guide-ribbon,.guide-next{display:none!important}}
 .hero{z-index:2;display:grid;place-items:center;padding:84px var(--pad) 30px;padding-bottom:calc(100lvh - 100svh + 30px);text-align:center;overflow:visible!important;will-change:transform;backface-visibility:hidden}
 .hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:clamp(40px,5vw,70px);background:inherit;-webkit-mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;filter:drop-shadow(0 8px 6px #0007);pointer-events:none}
 .hero-copy{position:relative;z-index:4;width:min(100%,900px)}
@@ -899,7 +905,6 @@ function layoutHeadline(){
   g.append(mk('text',{class:'tp',x:(tx+tw/2).toFixed(1),y:(ty+th*.74).toFixed(1),'font-size':(fs*.4).toFixed(1),'text-anchor':'middle',fill:'#1A1A1A'},'ใน 3 วัน'));tapeG.append(g);
   {const cue=$('.scroll-cue',hero),pb=$('.pbtn',hero).getBoundingClientRect();cue.style.cssText='';const c=cue.getBoundingClientRect();
    if(c.top<pb.bottom+6){const top=pb.bottom-H.top+8;if(top+c.height<=innerHeight-6)cue.style.cssText=`top:${top.toFixed(0)}px;bottom:auto`;else if(pb.right+12+c.width<=innerWidth-4)cue.style.cssText=`top:${(pb.top-H.top+(pb.height-c.height)/2).toFixed(0)}px;left:${(pb.right-H.left+10).toFixed(0)}px;bottom:auto;translate:0 0;scale:.8`;else cue.style.display='none';}}
-  {const Bb=box.getBoundingClientRect();BX={l:Bb.left-H.left,t:Bb.top-H.top,w:Bb.width,h:Bb.height};}
   {const fr=$('#fRag');fr.setAttribute('width',(H.width+120).toFixed(0));fr.setAttribute('height',(H.height+120).toFixed(0));}
   const w=mob?Math.max(40,fs*.55):Math.max(50,Math.min(110,fs*.62));rib.setAttribute('stroke-width',w);mp.setAttribute('stroke-width',w);fib.setAttribute('stroke-width',(w+Math.max(8,fs*.12)).toFixed(1));}
 
@@ -920,19 +925,79 @@ function swapFrame(now){if(RM.matches){document.documentElement.classList.add('r
     bs.o=1-clamp(k/.28);bs.s=.52+.25*k;bs.r=410+k*40;bs.f=1-cur;}
   crumD.setAttribute('scale',d.toFixed(1));swap.style.setProperty('--sh',sh.toFixed(3));
   ball.style.opacity=bs.o.toFixed(3);ball.style.filter=BALLF[bs.f];ball.style.transform=`translateY(${(bs.y*100).toFixed(1)}%) scale(${(bs.s/.52*.75).toFixed(3)}) rotate(${bs.r.toFixed(0)}deg)`;}
-const pts=[];let head=null,target=null,lastMove=0,auto=true;
-hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const H=hero.getBoundingClientRect();target={x:e.clientX-H.left,y:e.clientY-H.top};lastMove=performance.now();auto=false;
+/* The ribbon reads the headline, circles the CTA, then hands off to the next section. */
+hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
   hero.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));hero.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3));});
-hero.addEventListener('pointerleave',()=>{target=null;});
-function ribPath(){if(pts.length<2)return'';let d=`M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-  for(let i=1;i<pts.length-1;i++){const m={x:(pts[i].x+pts[i+1].x)/2,y:(pts[i].y+pts[i+1].y)/2};d+=` Q${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${m.x.toFixed(1)} ${m.y.toFixed(1)}`;}
-  const l=pts[pts.length-1];return d+` L${l.x.toFixed(1)} ${l.y.toFixed(1)}`;}
-let BX={l:0,t:0,w:1,h:1};function tickRibbon(now){if(!auto&&now-lastMove>2600)auto=true;const B=BX;
-  if(auto||RM.matches){const t=now/1000,cx=B.l+B.w*.5,cy=B.t+B.h*.55,m=innerWidth<640;target={x:cx+Math.sin(t*.9)*B.w*(m?.4:.46),y:cy+Math.sin(t*1.7)*B.h*(m?.3:.36)};}
-  if(target){head=head?{x:lerp(head.x,target.x,.28),y:lerp(head.y,target.y,.28)}:{...target};const last=pts[pts.length-1];if(!last||Math.hypot(head.x-last.x,head.y-last.y)>6)pts.push({...head});}
-  const idle=!auto&&(now-lastMove>500||!target);let len=0;
-  for(let i=pts.length-1;i>0;i--){len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);if(len>(auto?(innerWidth<640?360:780):1050)){pts.splice(0,i);break;}}
-  if(idle&&pts.length>1)pts.splice(0,Math.max(1,Math.ceil(pts.length*.06)));const d=ribPath();rib.setAttribute('d',d);fib.setAttribute('d',d);mp.setAttribute('d',d);}
+hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx','0');hero.style.setProperty('--my','0');});
+const guide=mk('svg',{class:'guide-ribbon','aria-hidden':'true',focusable:'false'});
+const guideDefs=mk('defs',{}),guideFilter=mk('filter',{id:'guideRag',x:'-10%',y:'-10%',width:'120%',height:'120%'});
+guideFilter.append(mk('feTurbulence',{type:'fractalNoise',baseFrequency:'.12',numOctaves:'1',seed:'4',result:'noise'}),mk('feDisplacementMap',{in:'SourceGraphic',in2:'noise',scale:'2'}));
+guideDefs.append(guideFilter);guide.append(guideDefs);
+function ribbonPaths(root){
+  const edge=mk('path',{fill:'none',stroke:'#FBF8F1','stroke-width':'19','stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#guideRag)'});
+  const inkPath=mk('path',{fill:'none',stroke:'url(#pOrg)','stroke-width':'13','stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#guideRag)'});
+  root.append(edge,inkPath);return [edge,inkPath];
+}
+const guidePaths=ribbonPaths(guide),guideProbe=mk('path',{visibility:'hidden',fill:'none'});guide.append(guideProbe);
+$('#top .stage').append(guide);
+const nextGuide=mk('svg',{class:'guide-next','aria-hidden':'true',focusable:'false'}),nextPaths=ribbonPaths(nextGuide),nextProbe=mk('path',{visibility:'hidden',fill:'none'});
+nextGuide.append(nextProbe);$('#vs').prepend(nextGuide);
+let ribbonRoute=null,nextRoute=null,ribbonStartedAt=null;
+const smooth=t=>t*t*(3-2*t);
+function sampleRibbon(path,d){
+  path.setAttribute('d',d);const length=path.getTotalLength(),steps=Math.max(2,Math.ceil(length/6)),points=[];
+  for(let i=0;i<=steps;i++){const p=path.getPointAtLength(length*i/steps);points.push([p.x.toFixed(1),p.y.toFixed(1)]);}
+  return {length,steps,points};
+}
+function paintRibbon(paths,route,end,tail){
+  const last=Math.min(route.steps,Math.round(clamp(end/route.length)*route.steps));
+  const first=Math.max(0,Math.round(clamp((end-tail)/route.length)*route.steps));
+  const points=route.points.slice(first,last+1);
+  const d=points.length<2?'':'M'+points.map(p=>p.join(' ')).join(' L');
+  paths.forEach(path=>{if(path.getAttribute('d')!==d)path.setAttribute('d',d);});
+}
+function layoutRibbon(){
+  const previous=hero.style.transform;hero.style.transform='none';
+  const H=$('#top .stage').getBoundingClientRect(),B=box.getBoundingClientRect(),A=$('.hero-copy>.pbtn',hero).getBoundingClientRect(),hook=$('.hook',hero).getBoundingClientRect();
+  const cx=A.left-H.left+A.width/2,cy=A.top-H.top+A.height/2,rx=A.width/2+19,ry=A.height/2+16;
+  const startX=Math.max(16,B.left-H.left-25),titleY=Math.min(B.bottom-H.top+10,hook.top-H.top-20);
+  const outerX=Math.min(H.width-18,Math.max(B.right-H.left+28,cx+rx+35));
+  const entry=`M${startX} ${titleY} C${H.width*.4} ${titleY-16},${outerX-55} ${titleY+14},${outerX-20} ${titleY} Q${outerX} ${titleY},${outerX} ${titleY+30} L${outerX} ${cy-40} Q${outerX} ${cy},${cx+rx} ${cy}`;
+  guideProbe.setAttribute('d',entry);const ringStart=guideProbe.getTotalLength(),k=.55228475;
+  const ring=` C${cx+rx} ${cy+ry*k},${cx+rx*k} ${cy+ry},${cx} ${cy+ry} C${cx-rx*k} ${cy+ry},${cx-rx} ${cy+ry*k},${cx-rx} ${cy} C${cx-rx} ${cy-ry*k},${cx-rx*k} ${cy-ry},${cx} ${cy-ry} C${cx+rx*k} ${cy-ry},${cx+rx} ${cy-ry*k},${cx+rx} ${cy}`;
+  guideProbe.setAttribute('d',entry+ring);const ringEnd=guideProbe.getTotalLength();
+  const exit=` C${Math.min(H.width-15,cx+rx+40)} ${cy+70},${H.width*.5+50} ${H.height-100},${H.width*.5} ${H.height+90}`;
+  guide.setAttribute('viewBox',`0 0 ${H.width} ${H.height}`);
+  ribbonRoute={...sampleRibbon(guideProbe,entry+ring+exit),ringStart,ringEnd};
+  guide.dataset.ringStart=ringStart.toFixed(1);guide.dataset.ringEnd=ringEnd.toFixed(1);
+  if(ribbonStartedAt===null)ribbonStartedAt=performance.now();
+  hero.style.transform=previous;
+  const section=$('#vs').getBoundingClientRect(),phone=$('#fold').getBoundingClientRect();
+  const x=Math.min(section.width-20,phone.right-section.left+20),y=Math.max(30,phone.top-section.top+30);
+  nextGuide.setAttribute('viewBox',`0 0 ${section.width} ${section.height}`);
+  nextRoute=sampleRibbon(nextProbe,`M${section.width*.5} -30 C${section.width*.5} 30,${x} 0,${x} ${y}`);
+}
+function tickRibbon(now){
+  if(!ribbonRoute)return;
+  guide.style.display=nextGuide.style.display=RM.matches?'none':'';
+  if(RM.matches)return;
+  const progress=clamp((scrollY-Y.rip)/Math.max(1,Y.ripH-innerHeight)),exit=clamp((progress-.012)/.24);
+  const time=Math.max(0,now-ribbonStartedAt-250),R=ribbonRoute;
+  let end=time<2300?smooth(clamp(time/2300))*R.ringStart:R.ringStart+smooth(clamp((time-2300)/2200))*(R.ringEnd-R.ringStart);
+  if(exit>0)end=lerp(R.ringEnd,R.length,smooth(exit));
+  const tail=(R.ringEnd-R.ringStart+12)*Math.pow(1-exit,2)+140*exit;
+  paintRibbon(guidePaths,R,end,tail);
+  guide.style.opacity=(1-clamp((progress-.28)/.14)).toFixed(3);
+  guide.dataset.phase=exit>0?'exit':time<2300?'headline':time<4500?'circle':'cta';
+  guide.dataset.distance=end.toFixed(1);
+}
+function nextRibbonFrame(){
+  if(!nextRoute||RM.matches){nextGuide.style.display='none';return;}
+  nextGuide.style.display='';
+  const rect=$('#vs').getBoundingClientRect(),p=clamp((innerHeight*.94-rect.top)/(innerHeight*.55));
+  paintRibbon(nextPaths,nextRoute,nextRoute.length*p,220);
+  nextGuide.style.opacity=(1-clamp((p-.8)/.2)*.7).toFixed(3);
+}
 
 /* rip the hero away: the page is masked by a real torn edge, white fibres on top (ref: Niccolò Miranda) */
 const rip=$('#top'),strip=$('#vsStrip'),stage=$('.stage',rip),under=$('.under',rip);let flT=null,flB=null,FOLDS=[],lastRip=-1,torn=false,heroB=null,fibT=null,fibB=null,shT=null,shB=null;
@@ -1046,15 +1111,14 @@ new ResizeObserver(()=>measureY()).observe(document.body);
 const vis={top:true};const vio=new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.dataset.v]=e.isIntersecting;}),{rootMargin:'150px 0px'});
 [[rip,'top'],[rd,'rd'],[$('#tracks'),'pop'],[fold,'fold']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
 if(!FINE.matches){$('#ragNoise').setAttribute('numOctaves','1');document.documentElement.classList.add('touch');}
-let ribTick=0;
-let started=false;function frame(now){if(vis.top){if(!torn&&lastRip<.15){if(FINE.matches||(ribTick++&1)===0)tickRibbon(now);swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.rd)roadFrame();requestAnimationFrame(frame);}
+let started=false;function frame(now){if(vis.top){tickRibbon(now);if(!torn&&lastRip<.15)swapFrame(now);ripFrame();}if(vis.pop)popFrame();if(vis.fold){foldFrame();nextRibbonFrame();}if(vis.rd)roadFrame();requestAnimationFrame(frame);}
 /* phones: the title block sits exactly midway between the kicker and the details */
 function centerHead(){box.style.marginTop=box.style.marginBottom='';layoutHeadline();if(innerWidth>860)return;
   const k=$('.kicker',hero).getBoundingClientRect(),tp=tapeG.getBoundingClientRect(),tx=ink.getBoundingClientRect(),sw=swap.getBoundingClientRect(),hk=$('.hook',hero).getBoundingClientRect();
   const sh=((Math.min(tp.top,tx.top)-k.bottom)-(hk.top-sw.bottom))/2;if(Math.abs(sh)>1){box.style.marginTop=(-sh).toFixed(1)+'px';box.style.marginBottom=sh.toFixed(1)+'px';layoutHeadline();}}
-const layout=()=>{centerHead();layoutTear();layoutFold();drawRoad();measureY();};
+const layout=()=>{centerHead();layoutTear();layoutFold();drawRoad();measureY();layoutRibbon();};
 Promise.all([document.fonts.load('800 100px Kanit','ทำผลงานเกมเว็บ'),document.fonts.load('700 40px Kanit','ใน 3 วัน')]).then(()=>layout());document.fonts.ready.then(()=>{layout();if(!started){started=true;requestAnimationFrame(frame);}});
-let rt,lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{layout();pts.length=0;},150);});
+let rt,lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<2)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(()=>{layout();},150);});
 /* every picture has its size set in the HTML, so loading them does not move the board: redraw the red string once, when everything has loaded */
 addEventListener('load',()=>{drawRoad();measureY();},{once:true});
 
