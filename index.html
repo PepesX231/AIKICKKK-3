@@ -81,6 +81,37 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
   .rip{height:auto!important}.rip .stage{position:relative!important;height:auto!important;display:flex;flex-direction:column-reverse}
   .stage>.layer{position:relative!important;inset:auto!important;min-height:70svh}.hero{min-height:100svh}.scroll-cue{display:none!important}}
+
+/* work galleries */
+[data-gal] .popup,[data-gal] .call{cursor:pointer}
+[data-gal] .popup::after{content:"กดดูผลงาน";position:absolute;right:6%;bottom:12%;z-index:7;padding:7px 14px 8px;background:var(--orange);color:#fff;font:800 15px/1 var(--tech);box-shadow:2px 3px 0 #1a1a1a;animation:galNudge 2.4s ease-in-out infinite;pointer-events:none}
+#tg .popup::after{right:auto;left:6%;bottom:34%}
+@keyframes galNudge{0%,100%{translate:0 0}50%{translate:0 -5px}}
+[data-gal] .popup{transition:scale .25s}
+@media (hover:hover){[data-gal]:hover .popup{scale:1.02}}
+dialog.gal{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:#000;color:#f5f5f7;overflow:hidden;text-align:left}
+dialog.gal::backdrop{background:#000}
+dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .35s ease-out}
+@keyframes galIn{from{opacity:0}}
+.gx{position:absolute;top:16px;right:16px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:#333;color:#fff;font:600 18px/1 var(--body);cursor:pointer}
+.gh{padding:clamp(28px,5vh,56px) clamp(20px,6vw,96px) 0}
+.gh h3{margin:0;font:800 clamp(26px,3.4vw,44px)/1.15 var(--tech);color:#f5f5f7}
+.gh p{margin:6px 0 0;font:500 clamp(15px,1.4vw,19px)/1.4 var(--body);color:#86868b}
+.gtrack{flex:1;min-height:0;display:flex;gap:20px;margin:0;padding:clamp(20px,4vh,40px) clamp(20px,6vw,96px);list-style:none;overflow-x:auto;align-items:center;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,6vw,96px);overscroll-behavior-x:contain}
+.gs{flex:0 0 min(1180px,88vw);scroll-snap-align:start;display:grid;grid-template-columns:minmax(200px,32%) 1fr;align-items:center;gap:clamp(16px,3vw,40px);padding:clamp(18px,3vw,40px);border:1px solid #2a2a2c;border-radius:24px;background:#0b0b0c;max-height:100%}
+.gt b{display:block;font:700 clamp(20px,2.2vw,30px)/1.25 var(--tech);color:#f5f5f7}
+.gt span{display:block;margin-top:8px;font:500 clamp(15px,1.3vw,18px)/1.5 var(--body);color:#a1a1a6}
+.gt a{display:inline-block;margin-top:16px;color:var(--orange);font:700 16px var(--body);text-decoration:none}
+.gt a:hover{text-decoration:underline}
+.gs img{width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:12px}
+.gctl{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 0 clamp(20px,4vh,36px)}
+.gdots{display:flex;gap:10px;align-items:center;padding:16px 22px;border-radius:99px;background:#1d1d1f}
+.gdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#6e6e73;cursor:pointer;transition:width .3s,background .3s}
+.gdots button[aria-current="true"]{width:44px;background:#f5f5f7}
+.gplay{width:52px;height:52px;border:0;border-radius:50%;background:#1d1d1f;cursor:pointer;display:grid;place-items:center}
+.gplay svg{width:18px;height:18px;fill:#f5f5f7}.gplay .py{display:none}.gplay.off .pz{display:none}.gplay.off .py{display:block}
+@media (max-width:760px){.gs{flex-basis:86vw;grid-template-columns:1fr;align-content:start;gap:14px;padding:16px}.gs img{order:-1;max-height:none}.gt b{font-size:20px}}
+@media (prefers-reduced-motion:reduce){[data-gal] .popup::after{animation:none}dialog.gal[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -450,8 +481,8 @@ th.w .rider{right:2%}th.g .rider{left:2%}
         <h2 class="h2" id="tracks-title">สายไหนเหมาะกับเรา?</h2>
     <table class="tt" aria-labelledby="tracks-title">
       <thead><tr>
-        <th class="w" id="tw" scope="col"><div class="call cw"><svg class="ca" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 4 C 10 24, 46 38, 32 64 M19 53 L32 66 L43 51"/></svg><svg class="ca cs" viewBox="0 0 80 70" aria-hidden="true"><path d="M4 12 C 46 4, 72 22, 66 62 M54 51 L66 64 L77 49"/></svg><b><i>ผลงานจริง</i><i>ของรุ่นพี่</i></b><span>เว็บค่าย Hamster Hub</span></div><div class="popup hw"><img decoding="async" class="hold mag" src="img/h/hand-mag.webp" alt="" width="700" height="510" loading="lazy"><img decoding="async" class="base" src="img/h/real-web.webp" alt="ภาพหน้าจอเว็บค่ายของ Hamster Hub ที่ทำจริง ทั้งบนคอมและมือถือ" width="760" height="613" loading="lazy"></div><h3>สายเว็บ</h3></th>
-        <th class="g" id="tg" scope="col"><div class="call cg"><svg class="ca" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 4 C 10 24, 46 38, 32 64 M19 53 L32 66 L43 51"/></svg><svg class="ca cs" viewBox="0 0 80 70" aria-hidden="true"><path d="M4 12 C 46 4, 72 22, 66 62 M54 51 L66 64 L77 49"/></svg><b><i>เกมจริง</i><i>ของรุ่นพี่</i></b><span>เกม COMMAND SELECT</span></div><div class="popup hg"><img decoding="async" class="hold tray" src="img/h/hand-tray.webp" alt="" width="700" height="417" loading="lazy"><img decoding="async" class="base" src="img/h/real-game.webp" alt="ภาพจากเกม COMMAND SELECT ฉากต่อสู้และหน้าชื่อเกม" width="723" height="760" loading="lazy"></div><h3>สายเกม</h3></th>
+        <th class="w" id="tw" scope="col" data-gal="gal-web"><div class="call cw"><svg class="ca" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 4 C 10 24, 46 38, 32 64 M19 53 L32 66 L43 51"/></svg><svg class="ca cs" viewBox="0 0 80 70" aria-hidden="true"><path d="M4 12 C 46 4, 72 22, 66 62 M54 51 L66 64 L77 49"/></svg><b><i>ผลงานจริง</i><i>ของรุ่นพี่</i></b><span>เว็บค่าย Hamster Hub</span></div><div class="popup hw"><img decoding="async" class="hold mag" src="img/h/hand-mag.webp" alt="" width="700" height="510" loading="lazy"><img decoding="async" class="base" src="img/h/real-web.webp" alt="ภาพหน้าจอเว็บค่ายของ Hamster Hub ที่ทำจริง ทั้งบนคอมและมือถือ" width="760" height="613" loading="lazy"></div><h3>สายเว็บ</h3></th>
+        <th class="g" id="tg" scope="col" data-gal="gal-game"><div class="call cg"><svg class="ca" viewBox="0 0 60 70" aria-hidden="true"><path d="M30 4 C 10 24, 46 38, 32 64 M19 53 L32 66 L43 51"/></svg><svg class="ca cs" viewBox="0 0 80 70" aria-hidden="true"><path d="M4 12 C 46 4, 72 22, 66 62 M54 51 L66 64 L77 49"/></svg><b><i>เกมจริง</i><i>ของรุ่นพี่</i></b><span>เกม COMMAND SELECT</span></div><div class="popup hg"><img decoding="async" class="hold tray" src="img/h/hand-tray.webp" alt="" width="700" height="417" loading="lazy"><img decoding="async" class="base" src="img/h/real-game.webp" alt="ภาพจากเกม COMMAND SELECT ฉากต่อสู้และหน้าชื่อเกม" width="723" height="760" loading="lazy"></div><h3>สายเกม</h3></th>
       </tr></thead>
       <tbody>
         <tr class="hd" data-io><th colspan="2" id="h1"><span>เหมาะกับใคร<small>ดูว่าเราเป็นคนแบบไหน</small></span><svg class="arw l" viewBox="0 0 100 70" aria-hidden="true"><path class="scribble draw" d="M98 6 C 60 4, 22 14, 14 62 M3 48 L14 64 L27 50"/></svg><svg class="arw r" viewBox="0 0 100 70" aria-hidden="true"><path class="scribble draw" d="M98 6 C 60 4, 22 14, 14 62 M3 48 L14 64 L27 50"/></svg></th></tr>
@@ -464,6 +495,7 @@ th.w .rider{right:2%}th.g .rider{left:2%}
         <tr class="res"><td headers="tw h4"><div>เว็บ เว็บแอป หรือเว็บเล่าโปรเจกต์ ที่เปิดใช้ได้จริงและใส่พอร์ตได้</div></td><td headers="tg h4"><div>เดโมเกมที่เล่นได้ พร้อมนำเสนอและต่อยอดเป็นผลงาน</div></td></tr>
       </tbody>
     </table>
+<dialog class="gal" id="gal-web" aria-labelledby="gal-web-t"><button class="gx" type="button" aria-label="ปิด">✕</button><header class="gh"><h3 id="gal-web-t">ผลงานจริงของรุ่นพี่ สายเว็บ</h3><p>เว็บของ Hamster Hub ที่เปิดใช้งานอยู่จริง</p></header><ul class="gtrack"><li class="gs"><div class="gt"><b>STARWAYS SUPER EXPRESS</b><span>เว็บคอร์สทำพอร์ต 1 เดือน ของ Hamster Hub</span><a href="https://www.hamsterhub.co/superx" target="_blank" rel="noopener">เปิดดูเว็บจริง ↗</a></div><img src="img/w/superx.webp" alt="หน้าเว็บ STARWAYS SUPER EXPRESS" width="1152" height="720" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>STAR_UP</b><span>เว็บโปรแกรม 1 ปี เปลี่ยนไอเดียให้เป็นผลงานจริง</span><a href="https://www.hamsterhub.co/star_up" target="_blank" rel="noopener">เปิดดูเว็บจริง ↗</a></div><img src="img/w/starup.webp" alt="หน้าเว็บ STAR_UP" width="1152" height="720" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>Super GameDev Camp</b><span>เว็บค่ายทำเกม 3 วัน ธีมอวกาศ</span><a href="https://www.hamsterhub.co/superdev" target="_blank" rel="noopener">เปิดดูเว็บจริง ↗</a></div><img src="img/w/superdev.webp" alt="หน้าเว็บ Super GameDev Camp" width="1152" height="720" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>เส้นทาง TCAS1 ใน 3 วัน</b><span>เว็บค่ายทำพอร์ตยื่นรอบ 1</span><a href="https://www.hamsterhub.co/portcamp" target="_blank" rel="noopener">เปิดดูเว็บจริง ↗</a></div><img src="img/w/portcamp.webp" alt="หน้าเว็บ เส้นทาง TCAS1 ใน 3 วัน" width="1152" height="720" loading="lazy" decoding="async"></li></ul><div class="gctl"><div class="gdots"></div><button class="gplay" type="button" aria-label="หยุดเล่นอัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog><dialog class="gal" id="gal-game" aria-labelledby="gal-game-t"><button class="gx" type="button" aria-label="ปิด">✕</button><header class="gh"><h3 id="gal-game-t">เกมจริงของรุ่นพี่ สายเกม</h3><p>COMMAND SELECT เกมยิงมุมมองบุคคลที่หนึ่ง ทำเสร็จใน 3 วัน</p></header><ul class="gtrack"><li class="gs"><div class="gt"><b>Break in.</b><span>เปิดเกมด้วยการบุกเข้าห้องนิรภัย</span><a href="https://pepess1.itch.io/comand-select" target="_blank" rel="noopener">ลองเล่นบน itch.io ↗</a></div><img src="img/w/cs0.webp" alt="ภาพจากเกม COMMAND SELECT: Break in." width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>ยิง วิ่ง สไลด์ ต่อคอมโบ</b><span>เกมยิงมุมมองบุคคลที่หนึ่ง เล่นเร็ว มีจัดอันดับสไตล์</span></div><img src="img/w/cs2.webp" alt="ภาพจากเกม COMMAND SELECT: ยิง วิ่ง สไลด์ ต่อคอมโบ" width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>The Core</b><span>บอสตัวแรก ผู้เฝ้าห้องนิรภัย</span></div><img src="img/w/cs3.webp" alt="ภาพจากเกม COMMAND SELECT: The Core" width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>Beyond the Vault</b><span>ฉากต่อไป สู้กันที่ขอบจักรวาล</span></div><img src="img/w/cs5.webp" alt="ภาพจากเกม COMMAND SELECT: Beyond the Vault" width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>Draco Orbis</b><span>บอสสุดท้าย พร้อมท่าไม้ตาย Divine Dive</span></div><img src="img/w/cs6.webp" alt="ภาพจากเกม COMMAND SELECT: Draco Orbis" width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>Curtain Call</b><span>ฉากจบของเกม</span></div><img src="img/w/cs7.webp" alt="ภาพจากเกม COMMAND SELECT: Curtain Call" width="1152" height="648" loading="lazy" decoding="async"></li></ul><div class="gctl"><div class="gdots"></div><button class="gplay" type="button" aria-label="หยุดเล่นอัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog>
   </div>
 </section>
 
@@ -1116,6 +1148,23 @@ new IntersectionObserver(([e])=>{document.body.classList.toggle('reg-in',e.isInt
  const q=[...document.querySelectorAll('img[loading="lazy"]')];let i=0;
  function step(d){while(i<q.length&&d.timeRemaining()>4){const im=q[i++];im.loading='eager';if(im.decode)im.decode().catch(()=>{});}if(i<q.length)idle(step);}
  addEventListener('load',()=>setTimeout(()=>idle(step),1200),{once:true});}
+
+/* work galleries: Apple-style carousel, autoplay with pause */
+{const RM=matchMedia('(prefers-reduced-motion:reduce)'),$=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+ $$('dialog.gal').forEach(d=>{const tr=$('.gtrack',d),sl=[...tr.children],dots=$('.gdots',d),pl=$('.gplay',d);let cur=0,timer=null,on=!RM.matches;
+  sl.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','ชิ้นที่ '+(i+1));b.onclick=()=>{go(i);stop();};dots.appendChild(b);});
+  const mark=i=>{cur=i;[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));};
+  const go=i=>{i=(i+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-sl[0].offsetLeft,behavior:RM.matches?'auto':'smooth'});mark(i);};
+  const tick=()=>{clearTimeout(timer);if(on&&d.open)timer=setTimeout(()=>{go(cur+1);tick();},4500);};
+  const stop=()=>{on=false;pl.classList.add('off');pl.setAttribute('aria-label','เล่นอัตโนมัติ');clearTimeout(timer);};
+  pl.onclick=()=>{if(on)stop();else{on=true;pl.classList.remove('off');pl.setAttribute('aria-label','หยุดเล่นอัตโนมัติ');go(cur+1);tick();}};
+  let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const x=tr.scrollLeft;let best=0,bd=1e9;sl.forEach((s2,k)=>{const dd=Math.abs(s2.offsetLeft-sl[0].offsetLeft-x);if(dd<bd){bd=dd;best=k;}});if(best!==cur){mark(best);tick();}},120);},{passive:true});
+  tr.addEventListener('pointerdown',()=>{if(on)stop();});
+  d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);stop();}if(e.key==='ArrowLeft'){go(cur-1);stop();}});
+  $('.gx',d).onclick=()=>d.close();d.addEventListener('close',()=>{clearTimeout(timer);document.documentElement.style.overflow='';});
+  d._open=()=>{d.showModal();document.documentElement.style.overflow='hidden';tr.scrollLeft=0;mark(0);on=!RM.matches;pl.classList.toggle('off',!on);tick();$('.gx',d).focus({preventScroll:true});};
+ });
+ $$('[data-gal]').forEach(th=>{const d=document.getElementById(th.dataset.gal);[$('.popup',th),$('.call',th)].forEach(el=>{if(!el)return;el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','ดูผลงานทั้งหมด');el.addEventListener('click',()=>d._open());el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d._open();}});});});}
 </script>
 </body>
 </html>
