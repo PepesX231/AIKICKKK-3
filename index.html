@@ -340,16 +340,13 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 #level{padding:clamp(100px,12vw,150px) 0 clamp(80px,10vw,130px)}
 .lv-lead{margin-top:2px;font:500 clamp(16px,1.5vw,19px)/1.4 var(--body);color:#9b938a}
 .stair{position:relative;display:grid;gap:12px;max-width:920px;margin:clamp(44px,5vw,64px) auto 0;padding:0;list-style:none}
-.most{position:relative;display:grid;gap:12px;margin:0 -14px;padding:30px 14px 14px;border:2px dashed #8f877e;border-radius:6px}
-.most-t{position:absolute;left:14px;top:-16px;padding:2px 12px 4px;background:#2a2725;color:#cfc7ba;font:400 clamp(16px,1.6vw,19px) var(--hand)}
-.lv{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;width:var(--w);padding:14px 40px 15px 20px;background:#D8CFC0 url(img/c/paper.webp) center/400px;background-blend-mode:multiply;color:var(--ink);clip-path:polygon(0 0,100% 0,97.5% 22%,100% 45%,96.5% 66%,100% 86%,98% 100%,0 100%)}
-.lv>b{grid-row:1/3;align-self:center;font:800 clamp(22px,2.4vw,30px)/1 var(--scrap);color:var(--blue)}
+.lv{position:relative;display:grid;grid-template-columns:1fr;align-items:center;width:var(--w);padding:14px 40px 15px 20px;background:#D8CFC0 url(img/c/paper.webp) center/400px;background-blend-mode:multiply;color:var(--ink);clip-path:polygon(0 0,100% 0,97.5% 22%,100% 45%,96.5% 66%,100% 86%,98% 100%,0 100%)}
 .lv strong{font:700 clamp(17px,1.8vw,22px)/1.3 var(--scrap)}
 .lv strong small{font:500 .78em var(--body);color:#5a534c;white-space:nowrap}
 .lv span{margin-top:3px;font:500 clamp(14px,1.3vw,16px)/1.45 var(--body);color:#4d463f}
 .lv a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .lv.top{background-color:var(--orange);overflow:visible;clip-path:polygon(0 -70px,180% -70px,180% 0,100% 0,100% 45%,96.5% 66%,100% 86%,98% 100%,0 100%)}
-.lv.top>b{color:var(--ink)}.lv.top span{color:#2a1a0c}
+.lv.top span{color:#2a1a0c}
 .camp{position:absolute;right:6%;top:-30px;display:inline-flex;align-items:center;gap:8px;padding:7px 18px 9px;background:url(img/h/strip-black.webp) center/100% 100%;color:#FFF6EA;font:800 clamp(15px,1.8vw,21px)/1.1 var(--scrap);font-style:normal;rotate:-3deg;white-space:nowrap}
 .camp::before{content:"";width:1.1em;height:1.1em;flex:none;background:var(--orange);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .js .stair .lv{opacity:0;translate:-40px 0;transition:opacity .35s steps(3),translate .35s steps(4);transition-delay:calc(var(--d,0) * .15s)}
@@ -393,15 +390,10 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .lvgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(26px,3.6vw,52px);align-items:start;max-width:1180px;margin:clamp(40px,5vw,60px) auto 0}
 .lvgrid .stair{margin:0;max-width:none}
 .lvgrid .lv{width:calc(var(--w) * .45 + 55%)}
-.lv-hint{margin:0 0 22px;font:400 clamp(16px,1.5vw,19px) var(--hand);color:#cfc7ba}
-.lv-hint::before{content:"👆 "}
 button.lv{border:0;font:inherit;text-align:left;cursor:pointer;transition:translate .18s steps(3),box-shadow .18s steps(2)}
 button.lv:hover{translate:5px 0}
 button.lv[aria-expanded=true]{translate:10px 0;box-shadow:inset 6px 0 0 var(--ink),inset 0 0 0 3px var(--ink)}
 button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
-.note-k{display:flex;align-items:center;gap:10px;margin-bottom:10px;font:400 18px var(--hand);color:#6a635b}
-.note-k b{padding:3px 12px 5px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:800 17px/1 var(--scrap);font-style:normal}
-.note-k b.top{background-image:url(img/h/strip-orange.webp);color:var(--ink)}
 .nb:not([hidden]){animation:nbIn .22s steps(3,end)}
 @keyframes nbIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 @media (max-width:860px){.lvgrid{grid-template-columns:1fr}.note{position:relative;top:0;rotate:0deg;margin:4px 0 8px}}
@@ -412,17 +404,15 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
   <div class="wrap">
     <div class="c"><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
     <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
-    <div class="lvgrid"><div><p class="lv-hint">กดแต่ละเลเวล เพื่อดูตัวอย่าง</p>
+    <div class="lvgrid"><div>
     <ol class="stair" id="stair">
-      <li class="most"><span class="most-t">คนส่วนใหญ่อยู่ตรงนี้</span>
-        <button type="button" class="lv" style="--w:66%;--d:0" data-i="0" aria-expanded="true" aria-controls="lvnote"><b>LV.1</b><strong>ใช้เครื่องมือให้ตรงกับงาน</strong><span>คิดไอเดียใช้แชต AI เขียนโค้ดใช้ Agent ทำภาพใช้ AI สร้างภาพ</span></button>
-        <button type="button" class="lv" style="--w:73%;--d:1" data-i="1" aria-expanded="false" aria-controls="lvnote"><b>LV.2</b><strong>ฝึกประหยัดเงินและ Token</strong><span>สั่งให้ครบในครั้งเดียว งานง่ายใช้โมเดลเล็ก จ่ายน้อยลงแต่ได้งานเท่าเดิม</span></button>
-      </li>
-      <li><button type="button" class="lv" style="--w:80%;--d:2" data-i="2" aria-expanded="false" aria-controls="lvnote"><b>LV.3</b><strong>สร้าง Skill สำคัญ ผลิตผลงานคุณภาพ</strong><span>สอน AI วิธีทำงานครั้งเดียว ใช้ซ้ำได้ทุกชิ้น งานออกมาดีเท่ากันทุกครั้ง</span></button></li>
-      <li><button type="button" class="lv" style="--w:89%;--d:3" data-i="3" aria-expanded="false" aria-controls="lvnote"><b>LV.4</b><strong>ฝึกเรียนรู้และเสริมแรงร่วมกับเพื่อนๆ <small>(+ได้เพื่อนด้วยนะ)</small></strong><span>ติดตรงไหน มีเพื่อนกับพี่ช่วย แชร์ Prompt และเทคนิคกัน</span></button></li>
-      <li><button type="button" class="lv top" style="--w:100%;--d:4" data-i="4" aria-expanded="false" aria-controls="lvnote"><b>LV.5</b><strong>ทดสอบกับผู้ใช้จริง</strong><span>ปล่อยลิงก์ให้คนอื่นลองเล่น เอาผลมาปรับ แล้วใส่พอร์ต</span><em class="camp">ค่ายนี้พาไปถึงตรงนี้</em></button></li>
+              <li><button type="button" class="lv" style="--w:66%;--d:0" data-i="0" aria-expanded="true" aria-controls="lvnote"><strong>ใช้เครื่องมือให้ตรงกับงาน</strong><span>คิดไอเดียใช้แชต AI เขียนโค้ดใช้ Agent ทำภาพใช้ AI สร้างภาพ</span></button></li>
+        <li><button type="button" class="lv" style="--w:73%;--d:1" data-i="1" aria-expanded="false" aria-controls="lvnote"><strong>ฝึกประหยัดเงินและ Token</strong><span>สั่งให้ครบในครั้งเดียว งานง่ายใช้โมเดลเล็ก จ่ายน้อยลงแต่ได้งานเท่าเดิม</span></button></li>
+      <li><button type="button" class="lv" style="--w:80%;--d:2" data-i="2" aria-expanded="false" aria-controls="lvnote"><strong>สร้าง Skill สำคัญ ผลิตผลงานคุณภาพ</strong><span>สอน AI วิธีทำงานครั้งเดียว ใช้ซ้ำได้ทุกชิ้น งานออกมาดีเท่ากันทุกครั้ง</span></button></li>
+      <li><button type="button" class="lv" style="--w:89%;--d:3" data-i="3" aria-expanded="false" aria-controls="lvnote"><strong>ฝึกเรียนรู้และเสริมแรงร่วมกับเพื่อนๆ <small>(+ได้เพื่อนด้วยนะ)</small></strong><span>ติดตรงไหน มีเพื่อนกับพี่ช่วย แชร์ Prompt และเทคนิคกัน</span></button></li>
+      <li><button type="button" class="lv top" style="--w:100%;--d:4" data-i="4" aria-expanded="false" aria-controls="lvnote"><strong>ทดสอบกับผู้ใช้จริง</strong><span>ปล่อยลิงก์ให้คนอื่นลองเล่น เอาผลมาปรับ แล้วใส่พอร์ต</span><em class="camp">ค่ายนี้พาไปถึงตรงนี้</em></button></li>
     </ol></div>
-    <div class="note" id="lvnote" aria-live="polite"><i class="shd" aria-hidden="true"></i><p class="note-k">ตัวอย่างของ <b id="lvtag">LV.1</b></p>
+    <div class="note" id="lvnote" aria-live="polite"><i class="shd" aria-hidden="true"></i>
         <div class="nb" data-n="0"><p class="nt"><b>งานแต่ละแบบ ใช้ AI คนละตัว</b> <span>ไม่ต้องใช้ตัวเดียวทำทุกอย่าง เลือกให้ตรงงาน ได้ผลดีกว่าและเร็วกว่า</span></p>
           <div class="demo plan"><p class="pt">งานนี้ใช้อะไรดี</p><p class="ok">คิดไอเดีย วางแผน → แชต AI</p><p class="ok">เขียนโค้ด แก้บั๊ก → AI Agent</p><p class="ok">ทำภาพ ไอคอน → AI สร้างภาพ</p><p class="ok">สั่งงานใน Unity ตรงๆ → Agent + MCP</p></div></div>
         <div class="nb" data-n="1" hidden><p class="nt"><b>จ่ายน้อยลง แต่ได้งานเท่าเดิม</b> <span>รู้ว่า Token หมดไปกับอะไร แล้วใช้ให้คุ้ม</span></p>
@@ -1080,10 +1070,10 @@ function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeigh
  function upd(){const heroOn=scrollY<innerHeight*.55;cta.classList.toggle('away',heroOn||regIn);}
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
 /* levels: strips climb in on view; tapping one shows its example. Desktop: note sits beside the stair and cycles until someone taps. Mobile: note opens under the tapped level */
-{const st=$('#stair'),btns=$$('button.lv',st),note=$('#lvnote'),nbs=$$('.nb',note),tag=$('#lvtag'),home=note.parentNode,narrow=matchMedia('(max-width:860px)');let cur=0,auto=null,user=false;
+{const st=$('#stair'),btns=$$('button.lv',st),note=$('#lvnote'),nbs=$$('.nb',note),home=note.parentNode,narrow=matchMedia('(max-width:860px)');let cur=0,auto=null,user=false;
  if(st)new IntersectionObserver(([e],o)=>{if(e.isIntersecting){st.classList.add('in');o.disconnect();}},{threshold:.25}).observe(st);
  const place=()=>{if(narrow.matches)btns[cur].after(note);else if(note.parentNode!==home)home.appendChild(note);};
- function show(i){cur=i;btns.forEach((b,k)=>b.setAttribute('aria-expanded',k===i));nbs.forEach((n,k)=>n.hidden=k!==i);tag.textContent='LV.'+(i+1);tag.classList.toggle('top',i===4);place();}
+ function show(i){cur=i;btns.forEach((b,k)=>b.setAttribute('aria-expanded',k===i));nbs.forEach((n,k)=>n.hidden=k!==i);place();}
  btns.forEach((b,k)=>b.addEventListener('click',()=>{user=true;clearInterval(auto);show(k);}));
  narrow.addEventListener('change',place);show(0);
  new IntersectionObserver(([e])=>{clearInterval(auto);if(e.isIntersecting&&!user&&!RM.matches&&!narrow.matches)auto=setInterval(()=>show((cur+1)%5),5000);},{threshold:.4}).observe(st);}
