@@ -422,60 +422,72 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
   </div>
 </section>
 
-<!-- ============ TRACKS: one paper card per track. The first thing you see is a real clip of a senior's work playing on its own, then 3 days in 3 words, then what you leave with ============ -->
+<!-- ============ TRACKS: one paper card per track. A taped polaroid plays a real clip of a senior's work, 3 small polaroids switch the clip, then 3 days as torn strips and a note of what you take home ============ -->
 <style>
 #tracks{padding:clamp(100px,13vw,170px) 0}
 .trk-lead{max-width:40ch;margin:10px auto 0;font:500 clamp(17px,1.6vw,21px)/1.5 var(--body);color:#4a433c;text-wrap:balance}
 .trk-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);max-width:1180px;margin:clamp(40px,5vw,64px) auto 0;text-align:left}
-.trk{position:relative;display:flex;flex-direction:column;padding:clamp(18px,2.4vw,30px);background:linear-gradient(#FFFEF9e6,#FFFEF9e6),url(img/c/paper.webp) center/420px;box-shadow:6px 10px 0 #1a1a1a2e,0 0 0 1px #1a1a1a14;rotate:-.6deg}
+.trk{position:relative;display:flex;flex-direction:column;padding:clamp(20px,2.6vw,34px) clamp(18px,2.6vw,34px) clamp(22px,2.6vw,32px);background:linear-gradient(#FFFEF9e6,#FFFEF9e6),url(img/c/paper.webp) center/420px;box-shadow:6px 10px 0 #1a1a1a2e,0 0 0 1px #1a1a1a14;rotate:-.6deg}
 .trk.game{rotate:.6deg}
-.trk::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;translate:-50% 0;background:url(img/h/tape.webp) center/100% 100%;rotate:-3deg;z-index:2}
 .trk-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
 .trk-hd h3{margin:0 0 0 -6px;padding:6px 26px 10px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:700 clamp(28px,3.2vw,40px)/1.1 var(--tech);rotate:-2deg}
 .trk.game .trk-hd h3{background-image:url(img/h/strip-orange.webp);color:var(--ink);rotate:2deg}
-.trk-hd p{flex:1 1 14em;font:700 clamp(17px,1.6vw,20px)/1.4 var(--body);color:var(--ink)}
+.trk-hd p{flex:1 1 13em;font:700 clamp(17px,1.6vw,20px)/1.4 var(--body);color:var(--ink)}
 
-/* the clip */
-.trk-tv{position:relative;margin-top:20px;background:#1a1a1a;border-radius:10px;overflow:hidden;box-shadow:4px 6px 0 #1a1a1a40}
-.trk-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#2b2826;color:#cfc7ba;font:500 12px var(--body)}
-.trk-bar i{width:9px;height:9px;border-radius:50%;background:#8f877e}.trk-bar i:first-child{background:var(--orange)}
-.trk-bar span{margin-left:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.trk-tv video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b0d14}
-.trk-live{position:absolute;left:12px;top:46px;display:flex;align-items:center;gap:7px;padding:5px 11px 6px;background:#1a1a1acc;color:#fff;border-radius:99px;font:700 13px/1 var(--body);pointer-events:none}
+/* the clip: a taped polaroid */
+.trk-pol{position:relative;margin:26px 4px 0;padding:10px 10px 0;background:#fff;box-shadow:3px 6px 0 #1a1a1a26,0 0 0 1px #1a1a1a14;rotate:-1.2deg}
+.trk.game .trk-pol{rotate:1.2deg}
+.trk-pol::before,.trk-pol::after{content:"";position:absolute;top:-13px;width:86px;height:24px;background:url(img/h/tape.webp) center/100% 100%;z-index:2}
+.trk-pol::before{left:-18px;rotate:-28deg}.trk-pol::after{right:-18px;rotate:26deg}
+.trk-pol video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b0d14}
+.trk-live{position:absolute;left:20px;top:20px;display:flex;align-items:center;gap:7px;padding:5px 11px 6px;background:#1a1a1acc;color:#fff;border-radius:99px;font:700 13px/1 var(--body);pointer-events:none}
 .trk-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 0 #ff3b3088;animation:trkPulse 1.6s infinite}
 @keyframes trkPulse{70%{box-shadow:0 0 0 8px #ff3b3000}100%{box-shadow:0 0 0 0 #ff3b3000}}
-.trk-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(#0000,#000c);color:#fff;pointer-events:none}
-.trk-cap b{display:block;font:800 clamp(18px,1.9vw,24px)/1.15 var(--scrap)}
-.trk-cap span{display:block;margin-top:2px;font:500 14px/1.35 var(--body);color:#ffffffd9}
-.trk-pp{position:absolute;right:10px;bottom:10px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#ffffffe6;color:var(--ink);font:700 13px/34px var(--body);cursor:pointer}
+.trk-pp{position:absolute;right:20px;top:20px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#ffffffe6;color:var(--ink);font:700 13px/34px var(--body);cursor:pointer}
+.trk-cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding:10px 4px 12px}
+.trk-cap b{font:400 clamp(21px,2.1vw,27px)/1.2 var(--hand);color:var(--ink)}
+.trk-cap i{font:400 17px/1.2 var(--hand);font-style:normal;color:var(--orange)}
+.trk-cap span{flex-basis:100%;margin-top:2px;font:500 14.5px/1.45 var(--body);color:#5a534c}
 .trk-pp:focus-visible,.trk-sw button:focus-visible,.trk-more:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
-/* which clip */
-.trk-sw{display:flex;gap:8px;margin-top:10px}
-.trk-sw button{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 12px 5px 5px;border:2px solid #1a1a1a26;border-radius:8px;background:#fff;color:#3a342f;font:600 14px/1.2 var(--body);cursor:pointer;transition:border-color .15s}
-.trk-sw img{flex:none;width:52px;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
-.trk-sw button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.trk-sw button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
-.trk.game .trk-sw button[aria-pressed=true]{border-color:var(--orange)}
+/* 3 small polaroids to switch the clip */
+.trk-sw{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 4px 0}
+.trk-sw button{padding:5px 5px 6px;border:0;background:#fff;box-shadow:2px 3px 0 #1a1a1a26,0 0 0 1px #1a1a1a14;cursor:pointer;text-align:left;transition:translate .15s,rotate .15s;rotate:var(--r,0deg)}
+.trk-sw button:nth-child(1){--r:-2deg}.trk-sw button:nth-child(2){--r:1.5deg}.trk-sw button:nth-child(3){--r:-1deg}
+.trk-sw button:hover{translate:0 -3px}
+.trk-sw img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.55) brightness(.9);transition:filter .15s}
+.trk-sw span{display:block;margin-top:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:400 14px/1.2 var(--hand);color:#6a635b}
+.trk-sw button[aria-pressed=true]{translate:0 -4px;rotate:0deg;box-shadow:0 0 0 3px var(--ink),3px 5px 0 #1a1a1a33}
+.trk.game .trk-sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--orange),3px 5px 0 #1a1a1a33}
+.trk-sw button[aria-pressed=true] img{filter:none}
+.trk-sw button[aria-pressed=true] span{color:var(--ink)}
 
-/* 3 days in 3 words */
-.trk-days{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:24px 0 0;padding:0;list-style:none}
-.trk-days li{position:relative;padding:10px 12px 12px;background:#F3ECDF}
-.trk-days li:not(:last-child)::after{content:"";position:absolute;right:-6px;top:50%;width:0;height:0;translate:50% -50%;border:7px solid transparent;border-left:9px solid #F3ECDF;border-right:0;z-index:1}
-.trk-days small{display:block;font:700 12px var(--tech);letter-spacing:.08em;color:#8a8178}
-.trk-days b{display:block;margin-top:2px;font:800 clamp(20px,2vw,26px)/1.1 var(--scrap);color:var(--ink)}
-.trk.game .trk-days b{color:var(--orange)}
-.trk-days span{display:block;margin-top:4px;font:500 13.5px/1.4 var(--body);color:#5a534c}
-.trk-get{margin-top:16px;padding:12px 16px 14px;background:#FFE6D2;border-left:6px solid var(--orange)}
-.trk-get b{display:block;font:400 17px var(--hand);color:var(--orange)}
+/* 3 days as torn strips */
+.trk-days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0 0;padding:0;list-style:none}
+.trk-days b{display:inline-block;padding:4px 14px 7px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:800 clamp(17px,1.7vw,21px)/1.1 var(--scrap);rotate:-1.5deg}
+.trk-days li:nth-child(2) b{rotate:1deg}
+.trk-days li:last-child b{background-image:url(img/h/strip-orange.webp);color:var(--ink);rotate:-1deg}
+.trk-days small{font:700 .7em var(--tech);letter-spacing:.06em;opacity:.75;margin-right:6px}
+.trk-days span{display:block;margin-top:8px;font:500 14px/1.45 var(--body);color:#5a534c}
+
+/* take-home note */
+.trk-get{position:relative;margin:26px 6px 0;padding:16px 18px 16px;background:#FFF1C9;box-shadow:2px 4px 0 #1a1a1a1f;rotate:.8deg}
+.trk.game .trk-get{rotate:-.8deg}
+.trk-get::before{content:"";position:absolute;top:-12px;left:22px;width:80px;height:22px;background:url(img/h/tape.webp) center/100% 100%;rotate:-6deg}
+.trk-get b{display:block;font:400 18px var(--hand);color:var(--orange)}
 .trk-get p{margin-top:2px;font:700 clamp(16px,1.5vw,19px)/1.45 var(--body);color:var(--ink)}
-.trk-ft{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-top:16px}
-.trk-ft span{padding:4px 10px;border:1.5px solid #1a1a1a55;border-radius:99px;font:600 13px var(--body);color:#3a342f}
-.trk-more{margin-left:auto;padding:7px 18px 9px;border:0;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:700 15px/1 var(--body);cursor:pointer;transition:translate .15s}
+.trk-ft{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+.trk-ft p{font:400 15px/1.4 var(--hand);color:#6a635b}
+.trk-more{margin-left:auto;padding:8px 22px 11px;border:0;background:url(img/h/strip-orange.webp) center/100% 100%;color:var(--ink);font:800 16px/1 var(--scrap);cursor:pointer;transition:translate .15s}
 .trk-more:hover{translate:0 -2px}
 @media (max-width:860px){.trk-grid{grid-template-columns:1fr;max-width:620px}.trk,.trk.game{rotate:0deg}}
-@media (max-width:480px){.trk-days span,.trk-cap span{display:none}.trk-cap{padding:28px 56px 10px 12px}.trk-live{top:42px;font-size:12px;padding:4px 9px 5px}.trk-sw button{flex:1;font-size:13px}.trk-sw img{width:40px}.trk-days b{font-size:20px}.trk-more{margin-left:0}}
+@media (max-width:480px){.trk-days span{display:none}.trk-days{gap:6px}.trk-days b{padding:4px 10px 6px;font-size:15px}.trk-days small{margin-right:4px}.trk-cap span{font-size:13.5px}.trk-sw{gap:8px}.trk-sw span{font-size:12.5px}.trk-more{margin-left:0}.trk-live{left:16px;top:16px;font-size:12px;padding:4px 9px 5px}.trk-pp{right:16px;top:16px}}
 @media (prefers-reduced-motion:reduce){.trk-live::before{animation:none}}
+/* gallery slides that hold a clip */
+.gs video{display:block;width:100%;aspect-ratio:16/9;max-height:62vh;object-fit:contain;background:#0b0d14;box-shadow:3px 5px 0 #1a1a1a33,0 0 0 1px #1a1a1a1f}
+.gt small{display:inline-block;margin-bottom:10px;padding:3px 12px 5px;background:url(img/h/strip-black.webp) center/100% 100%;color:var(--paper);font:700 13px var(--body)}
+.gt em{display:block;margin-top:10px;font:400 19px var(--hand);font-style:normal;color:var(--orange)}
+@media (max-width:760px){.gs video{order:-1;max-height:none}}
 </style>
 <section class="paper seam" id="tracks" aria-labelledby="tracks-title">
   <div class="wrap c" style="--max:1240px">
@@ -484,65 +496,66 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
     <div class="trk-grid">
       <article class="trk web" data-gal="gal-web" aria-labelledby="trk-w">
         <header class="trk-hd"><h3 id="trk-w">สายเว็บ</h3><p>สร้างเว็บที่เปิดได้จริง มีลิงก์ใส่พอร์ต</p></header>
-        <figure class="trk-tv">
-          <span class="trk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="trk-url">World Events Globe</span></span>
+        <figure class="trk-pol">
           <video muted loop playsinline preload="none" poster="img/v/sky.jpg" src="img/v/sky.mp4" aria-label="คลิปผลงาน"></video>
           <span class="trk-live">ผลงานรุ่นพี่</span>
-          <figcaption class="trk-cap"><b>World Events Globe</b><span>ลูกโลก 3D กดประเทศไหน ก็เล่าประวัติศาสตร์ให้ฟัง · สกาย</span></figcaption>
           <button class="trk-pp" type="button" aria-label="หยุดคลิป">❚❚</button>
+          <figcaption class="trk-cap"><b>World Events Globe</b><i>โดย สกาย</i><span>ลูกโลก 3D กดประเทศไหน ก็เล่าประวัติศาสตร์ให้ฟัง</span></figcaption>
         </figure>
         <div class="trk-sw" role="group" aria-label="เลือกผลงาน">
-          <button type="button" aria-pressed="true" data-v="sky" data-t="World Events Globe" data-d="ลูกโลก 3D กดประเทศไหน ก็เล่าประวัติศาสตร์ให้ฟัง · สกาย"><img src="img/v/sky.jpg" alt="" width="960" height="540" loading="lazy"><span>ลูกโลก 3D</span></button>
-          <button type="button" aria-pressed="false" data-v="evo" data-t="WORDFILL" data-d="เกมศัพท์อังกฤษ เติมคำถูกแล้วตีบอส · ทีม Evo"><img src="img/v/evo.jpg" alt="" width="960" height="540" loading="lazy"><span>WORDFILL</span></button>
+          <button type="button" aria-pressed="true" data-v="sky" data-t="World Events Globe" data-by="โดย สกาย" data-d="ลูกโลก 3D กดประเทศไหน ก็เล่าประวัติศาสตร์ให้ฟัง"><img src="img/v/sky.jpg" alt="" width="960" height="540" loading="lazy"><span>ลูกโลก 3D</span></button>
+          <button type="button" aria-pressed="false" data-v="evo" data-t="WORDFILL" data-by="โดย ทีม Evo" data-d="เกมศัพท์อังกฤษ เติมคำให้ถูก แล้วตีบอสให้ล้ม"><img src="img/v/evo.jpg" alt="" width="960" height="540" loading="lazy"><span>WORDFILL</span></button>
+          <button type="button" aria-pressed="false" data-v="fate" data-t="Melody Duel" data-by="โดย เฟท" data-d="เว็บร้องคาราโอเกะ เล่นคนเดียวหรือดวลกับเพื่อนก็ได้"><img src="img/v/fate.jpg" alt="" width="960" height="540" loading="lazy"><span>Melody Duel</span></button>
         </div>
         <ol class="trk-days">
-          <li><small>วัน 1</small><b>คิด</b><span>ไอเดีย หน้าตา และ Flow</span></li>
-          <li><small>วัน 2</small><b>สร้าง</b><span>ใช้ AI ช่วยเขียนเว็บ แล้วทดสอบ</span></li>
-          <li><small>วัน 3</small><b>โชว์</b><span>ขึ้นออนไลน์ แล้วพรีเซนต์บนเวที</span></li>
+          <li><b><small>วัน 1</small>คิด</b><span>ไอเดีย หน้าตา และ Flow</span></li>
+          <li><b><small>วัน 2</small>สร้าง</b><span>ใช้ AI ช่วยเขียนเว็บ แล้วทดสอบ</span></li>
+          <li><b><small>วัน 3</small>โชว์</b><span>ขึ้นออนไลน์ แล้วพรีเซนต์บนเวที</span></li>
         </ol>
         <div class="trk-get"><b>ได้กลับบ้าน</b><p>เว็บที่เปิดได้จริง 1 ชิ้น พร้อมลิงก์และคลิปไว้ใส่พอร์ต</p></div>
-        <div class="trk-ft"><span>UX/UI</span><span>Web App</span><span>Website</span><button class="trk-more gopen" type="button" data-i="0">ดูผลงานเพิ่ม →</button></div>
+        <div class="trk-ft"><p>เครื่องมือ: UX/UI · Web App · Website</p><button class="trk-more gopen" type="button" data-i="0">ดูผลงานเต็มจอ →</button></div>
       </article>
       <article class="trk game" data-gal="gal-game" aria-labelledby="trk-g">
         <header class="trk-hd"><h3 id="trk-g">สายเกม</h3><p>สร้างเกมที่เพื่อนเล่นได้จริง</p></header>
-        <figure class="trk-tv">
-          <span class="trk-bar" aria-hidden="true"><i></i><i></i><i></i><span class="trk-url">ai city · Roblox</span></span>
+        <figure class="trk-pol">
           <video muted loop playsinline preload="none" poster="img/v/kaka.jpg" src="img/v/kaka.mp4" aria-label="คลิปผลงาน"></video>
           <span class="trk-live">ผลงานรุ่นพี่</span>
-          <figcaption class="trk-cap"><b>ai city</b><span>เมืองทั้งเมืองใน Roblox เดิน วิ่ง ปีนตึกได้ · kaka</span></figcaption>
           <button class="trk-pp" type="button" aria-label="หยุดคลิป">❚❚</button>
+          <figcaption class="trk-cap"><b>ai city</b><i>โดย kaka</i><span>เมืองทั้งเมืองใน Roblox เดิน วิ่ง ปีนตึกได้</span></figcaption>
         </figure>
         <div class="trk-sw" role="group" aria-label="เลือกผลงาน">
-          <button type="button" aria-pressed="true" data-v="kaka" data-u="ai city · Roblox" data-t="ai city" data-d="เมืองทั้งเมืองใน Roblox เดิน วิ่ง ปีนตึกได้ · kaka"><img src="img/v/kaka.jpg" alt="" width="960" height="540" loading="lazy"><span>ai city</span></button>
-          <button type="button" aria-pressed="false" data-v="tonnam" data-u="เกาะลอยฟ้า · Unity" data-t="เกาะลอยฟ้า" data-d="เกม 3D มุมมองตัวละคร บนเกาะกลางฟ้า · Unity · ต้นน้ำ"><img src="img/v/tonnam.jpg" alt="" width="960" height="540" loading="lazy"><span>เกาะลอยฟ้า</span></button>
+          <button type="button" aria-pressed="true" data-v="kaka" data-t="ai city" data-by="โดย kaka" data-d="เมืองทั้งเมืองใน Roblox เดิน วิ่ง ปีนตึกได้"><img src="img/v/kaka.jpg" alt="" width="960" height="540" loading="lazy"><span>ai city</span></button>
+          <button type="button" aria-pressed="false" data-v="element" data-t="Element Royal" data-by="โดย เฟื่อง" data-d="เกมเอาตัวรอดใน Roblox เลือกธาตุ ใช้สกิล หนีลาวา"><img src="img/v/element.jpg" alt="" width="960" height="540" loading="lazy"><span>Element Royal</span></button>
+          <button type="button" aria-pressed="false" data-v="tonnam" data-t="เกาะลอยฟ้า" data-by="โดย ต้นน้ำ" data-d="เกม 3D ใน Unity ผจญภัยบนเกาะกลางฟ้า"><img src="img/v/tonnam.jpg" alt="" width="960" height="540" loading="lazy"><span>เกาะลอยฟ้า</span></button>
         </div>
         <ol class="trk-days">
-          <li><small>วัน 1</small><b>คิด</b><span>ไอเดีย Game Loop และระบบ</span></li>
-          <li><small>วัน 2</small><b>สร้าง</b><span>ใช้ AI ช่วยทำให้เล่นได้</span></li>
-          <li><small>วัน 3</small><b>โชว์</b><span>ปรับให้มันส์ แล้วให้เพื่อนลองเล่น</span></li>
+          <li><b><small>วัน 1</small>คิด</b><span>ไอเดีย Game Loop และระบบ</span></li>
+          <li><b><small>วัน 2</small>สร้าง</b><span>ใช้ AI ช่วยทำให้เล่นได้</span></li>
+          <li><b><small>วัน 3</small>โชว์</b><span>ปรับให้มันส์ แล้วให้เพื่อนลองเล่น</span></li>
         </ol>
         <div class="trk-get"><b>ได้กลับบ้าน</b><p>เดโมเกมที่เล่นได้จริง 1 เกม พร้อมคลิปไว้ใส่พอร์ต</p></div>
-        <div class="trk-ft"><span>Unity</span><span>Roblox</span><span>Game Design</span><button class="trk-more gopen" type="button" data-i="0">ดูผลงานเพิ่ม →</button></div>
+        <div class="trk-ft"><p>เครื่องมือ: Unity · Roblox · Game Design</p><button class="trk-more gopen" type="button" data-i="0">ดูผลงานเต็มจอ →</button></div>
       </article>
     </div>
 <script>
 (()=>{const RMq=matchMedia('(prefers-reduced-motion:reduce)');
 document.querySelectorAll('#tracks .trk').forEach(card=>{
-  const v=card.querySelector('video'),pp=card.querySelector('.trk-pp'),cap=card.querySelector('.trk-cap'),url=card.querySelector('.trk-url');
-  let user=false,seen=false;
+  const v=card.querySelector('video'),pp=card.querySelector('.trk-pp'),cap=card.querySelector('.trk-cap'),sw=[...card.querySelectorAll('.trk-sw button')],more=card.querySelector('.trk-more');
+  let user=false;
   const play=()=>{const p=v.play();if(p)p.catch(()=>{});};
   const sync=()=>{const on=!v.paused;pp.textContent=on?'❚❚':'▶';pp.setAttribute('aria-label',on?'หยุดคลิป':'เล่นคลิป');};
   v.addEventListener('play',sync);v.addEventListener('pause',sync);
   pp.addEventListener('click',()=>{user=true;v.paused?play():v.pause();});
-  new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!user&&!RMq.matches)play();else if(!seen)v.pause();},{threshold:.35}).observe(v);
-  card.querySelectorAll('.trk-sw button').forEach(b=>b.addEventListener('click',()=>{
-    card.querySelectorAll('.trk-sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!user&&!RMq.matches&&!document.querySelector('dialog.gal[open]'))play();else if(!e.isIntersecting)v.pause();},{threshold:.35}).observe(v);
+  sw.forEach((b,i)=>b.addEventListener('click',()=>{
+    sw.forEach(x=>x.setAttribute('aria-pressed',x===b));
     v.poster='img/v/'+b.dataset.v+'.jpg';v.src='img/v/'+b.dataset.v+'.mp4';
-    cap.querySelector('b').textContent=b.dataset.t;cap.querySelector('span').textContent=b.dataset.d;if(url)url.textContent=b.dataset.u||b.dataset.t;
-    user=false;play();}));
+    cap.querySelector('b').textContent=b.dataset.t;cap.querySelector('i').textContent=b.dataset.by;cap.querySelector('span').textContent=b.dataset.d;
+    more.dataset.i=i;user=false;play();}));
+  more.addEventListener('click',()=>v.pause());
   sync();});})();
 </script>
-<dialog class="gal" id="gal-web" aria-labelledby="gal-web-t"><button class="gx" type="button" aria-label="ปิด">✕</button><header class="gh"><h3 id="gal-web-t">ผลงานจริงของรุ่นพี่ สายเว็บ</h3><p>เว็บของ Hamster Hub ที่เปิดใช้งานอยู่จริง</p></header><ul class="gtrack"><li class="gs"><div class="gt"><b>STARWAYS SUPER EXPRESS</b><span>เว็บคอร์สทำพอร์ต 1 เดือน ของ Hamster Hub</span><a href="https://www.hamsterhub.co/superx" target="_blank" rel="noopener">เปิดดูเว็บจริง ↗</a></div><img src="img/w/superx.webp" alt="หน้าเว็บ STARWAYS SUPER EXPRESS" width="1152" height="720" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>STAR_UP</b><span>เว็บโปรแกรม 1 ปี เปลี่ยนไอเดียให้เป็นผลงานจริง</span><a href="https://www.hamsterhub.co/star_up" target="_blank" rel="noopener">เปิดดูเว็บจริง ↗</a></div><img src="img/w/starup.webp" alt="หน้าเว็บ STAR_UP" width="1152" height="720" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>Super GameDev Camp</b><span>เว็บค่ายทำเกม 3 วัน ธีมอวกาศ</span><a href="https://www.hamsterhub.co/superdev" target="_blank" rel="noopener">เปิดดูเว็บจริง ↗</a></div><img src="img/w/superdev.webp" alt="หน้าเว็บ Super GameDev Camp" width="1152" height="720" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>เส้นทาง TCAS1 ใน 3 วัน</b><span>เว็บค่ายทำพอร์ตยื่นรอบ 1</span><a href="https://www.hamsterhub.co/portcamp" target="_blank" rel="noopener">เปิดดูเว็บจริง ↗</a></div><img src="img/w/portcamp.webp" alt="หน้าเว็บ เส้นทาง TCAS1 ใน 3 วัน" width="1152" height="720" loading="lazy" decoding="async"></li></ul><div class="gctl"><div class="gdots"></div><button class="gplay" type="button" aria-label="หยุดเล่นอัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog><dialog class="gal" id="gal-game" aria-labelledby="gal-game-t"><button class="gx" type="button" aria-label="ปิด">✕</button><header class="gh"><h3 id="gal-game-t">เกมจริงของรุ่นพี่ สายเกม</h3><p>COMMAND SELECT เกมยิงมุมมองบุคคลที่หนึ่ง ทำเสร็จใน 3 วัน</p></header><ul class="gtrack"><li class="gs"><div class="gt"><b>Break in.</b><span>เปิดเกมด้วยการบุกเข้าห้องนิรภัย</span><a href="https://pepess1.itch.io/comand-select" target="_blank" rel="noopener">ลองเล่นบน itch.io ↗</a></div><img src="img/w/cs0.webp" alt="ภาพจากเกม COMMAND SELECT: Break in." width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>ยิง วิ่ง สไลด์ ต่อคอมโบ</b><span>เกมยิงมุมมองบุคคลที่หนึ่ง เล่นเร็ว มีจัดอันดับสไตล์</span></div><img src="img/w/cs2.webp" alt="ภาพจากเกม COMMAND SELECT: ยิง วิ่ง สไลด์ ต่อคอมโบ" width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>The Core</b><span>บอสตัวแรก ผู้เฝ้าห้องนิรภัย</span></div><img src="img/w/cs3.webp" alt="ภาพจากเกม COMMAND SELECT: The Core" width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>Beyond the Vault</b><span>ฉากต่อไป สู้กันที่ขอบจักรวาล</span></div><img src="img/w/cs5.webp" alt="ภาพจากเกม COMMAND SELECT: Beyond the Vault" width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>Draco Orbis</b><span>บอสสุดท้าย พร้อมท่าไม้ตาย Divine Dive</span></div><img src="img/w/cs6.webp" alt="ภาพจากเกม COMMAND SELECT: Draco Orbis" width="1152" height="648" loading="lazy" decoding="async"></li><li class="gs"><div class="gt"><b>Curtain Call</b><span>ฉากจบของเกม</span></div><img src="img/w/cs7.webp" alt="ภาพจากเกม COMMAND SELECT: Curtain Call" width="1152" height="648" loading="lazy" decoding="async"></li></ul><div class="gctl"><div class="gdots"></div><button class="gplay" type="button" aria-label="หยุดเล่นอัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog>
+<dialog class="gal" id="gal-web" aria-labelledby="gal-web-t"><button class="gx" type="button" aria-label="ปิด">✕</button><header class="gh"><h3 id="gal-web-t">ผลงานจริงของรุ่นพี่ สายเว็บ</h3><p>ทำเสร็จใน 3 วัน ที่ค่าย AI Kickstarter 2</p></header><ul class="gtrack"><li class="gs"><div class="gt"><small>สายเว็บ · 3 วัน</small><b>World Events Globe</b><span>ลูกโลก 3D หมุนได้ กดประเทศไหน ก็ขึ้นไทม์ไลน์ประวัติศาสตร์ของประเทศนั้น</span><em>โดย สกาย</em></div><video muted loop playsinline preload="none" poster="img/v/sky.jpg" src="img/v/sky.mp4" aria-label="คลิป World Events Globe"></video></li><li class="gs"><div class="gt"><small>สายเว็บ · 3 วัน</small><b>WORDFILL</b><span>เกมศัพท์อังกฤษบนเว็บ เติมคำให้ถูกเพื่อโจมตีบอส มีล็อกอินและตารางคะแนน</span><em>โดย ทีม Evo</em></div><video muted loop playsinline preload="none" poster="img/v/evo.jpg" src="img/v/evo.mp4" aria-label="คลิป WORDFILL"></video></li><li class="gs"><div class="gt"><small>สายเว็บ · 3 วัน</small><b>Melody Duel</b><span>เว็บร้องคาราโอเกะ เลือกเพลง ตั้งค่าเสียง แล้วร้องคนเดียวหรือดวลกับเพื่อน</span><em>โดย เฟท</em></div><video muted loop playsinline preload="none" poster="img/v/fate.jpg" src="img/v/fate.mp4" aria-label="คลิป Melody Duel"></video></li></ul><div class="gctl"><div class="gdots"></div><button class="gplay" type="button" aria-label="หยุดเล่นอัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog><dialog class="gal" id="gal-game" aria-labelledby="gal-game-t"><button class="gx" type="button" aria-label="ปิด">✕</button><header class="gh"><h3 id="gal-game-t">ผลงานจริงของรุ่นพี่ สายเกม</h3><p>ทำเสร็จใน 3 วัน ที่ค่าย AI Kickstarter</p></header><ul class="gtrack"><li class="gs"><div class="gt"><small>Roblox · 3 วัน</small><b>ai city</b><span>เมืองทั้งเมืองใน Roblox มีตึก ถนน รถ และน้ำพุ เดิน วิ่ง ปีนตึกได้</span><em>โดย kaka</em></div><video muted loop playsinline preload="none" poster="img/v/kaka.jpg" src="img/v/kaka.mp4" aria-label="คลิป ai city"></video></li><li class="gs"><div class="gt"><small>Roblox · 3 วัน</small><b>Element Royal</b><span>เกมเอาตัวรอด เลือกธาตุ ใช้สกิล เก็บบัฟ แล้ววิ่งหนีลาวาที่กำลังขึ้นมา</span><em>โดย เฟื่อง</em></div><video muted loop playsinline preload="none" poster="img/v/element.jpg" src="img/v/element.mp4" aria-label="คลิป Element Royal"></video></li><li class="gs"><div class="gt"><small>Unity · 3 วัน</small><b>เกาะลอยฟ้า</b><span>เกม 3D มุมมองตัวละคร สำรวจเกาะกลางฟ้า มีระบบเก็บคะแนน</span><em>โดย ต้นน้ำ</em></div><video muted loop playsinline preload="none" poster="img/v/tonnam.jpg" src="img/v/tonnam.mp4" aria-label="คลิป เกาะลอยฟ้า"></video></li><li class="gs"><div class="gt"><small>Unity · 3 วัน</small><b>COMMAND SELECT</b><span>เกมยิงมุมมองบุคคลที่หนึ่ง ยิง วิ่ง สไลด์ ต่อคอมโบ มีบอส ลองเล่นได้จริงบน itch.io</span><a href="https://pepess1.itch.io/comand-select" target="_blank" rel="noopener">ลองเล่นบน itch.io ↗</a></div><img src="img/w/cs0.webp" alt="ภาพจากเกม COMMAND SELECT" width="1152" height="648" loading="lazy" decoding="async"></li></ul><div class="gctl"><div class="gdots"></div><button class="gplay" type="button" aria-label="หยุดเล่นอัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog>
   </div>
 </section>
 
@@ -1220,15 +1233,15 @@ new IntersectionObserver(([e])=>{document.body.classList.toggle('reg-in',e.isInt
 {const RM=matchMedia('(prefers-reduced-motion:reduce)'),$=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
  $$('dialog.gal').forEach(d=>{const tr=$('.gtrack',d),sl=[...tr.children],dots=$('.gdots',d),pl=$('.gplay',d);let cur=0,timer=null,on=!RM.matches;
   sl.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','ชิ้นที่ '+(i+1));b.onclick=()=>{go(i);stop();};dots.appendChild(b);});
-  const mark=i=>{cur=i;[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));};
+  const vids=sl.map(s2=>s2.querySelector('video'));const mark=i=>{cur=i;[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));vids.forEach((v,k)=>{if(!v)return;if(k===i&&d.open&&!RM.matches){const p=v.play();if(p)p.catch(()=>{});}else v.pause();});};
   const go=i=>{i=(i+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-sl[0].offsetLeft,behavior:RM.matches?'auto':'smooth'});mark(i);};
-  const tick=()=>{clearTimeout(timer);if(on&&d.open)timer=setTimeout(()=>{go(cur+1);tick();},4500);};
+  const tick=()=>{clearTimeout(timer);if(on&&d.open)timer=setTimeout(()=>{go(cur+1);tick();},vids[cur]?8000:4500);};
   const stop=()=>{on=false;pl.classList.add('off');pl.setAttribute('aria-label','เล่นอัตโนมัติ');clearTimeout(timer);};
   pl.onclick=()=>{if(on)stop();else{on=true;pl.classList.remove('off');pl.setAttribute('aria-label','หยุดเล่นอัตโนมัติ');go(cur+1);tick();}};
   let st;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const x=tr.scrollLeft;let best=0,bd=1e9;sl.forEach((s2,k)=>{const dd=Math.abs(s2.offsetLeft-sl[0].offsetLeft-x);if(dd<bd){bd=dd;best=k;}});if(best!==cur){mark(best);tick();}},120);},{passive:true});
   tr.addEventListener('pointerdown',()=>{if(on)stop();});
   d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);stop();}if(e.key==='ArrowLeft'){go(cur-1);stop();}});
-  $('.gx',d).onclick=()=>d.close();d.addEventListener('close',()=>{clearTimeout(timer);document.documentElement.style.overflow='';});
+  $('.gx',d).onclick=()=>d.close();d.addEventListener('close',()=>{clearTimeout(timer);vids.forEach(v=>v&&v.pause());document.documentElement.style.overflow='';});
   d._open=(i=0)=>{d.showModal();document.documentElement.style.overflow='hidden';tr.scrollLeft=sl[i].offsetLeft-sl[0].offsetLeft;mark(i);on=!RM.matches;pl.classList.toggle('off',!on);tick();$('.gx',d).focus({preventScroll:true});};
  });
  $$('[data-gal]').forEach(th=>{const d=document.getElementById(th.dataset.gal);$$('.gopen',th).forEach(el=>el.addEventListener('click',()=>d._open(+el.dataset.i||0)));});}
