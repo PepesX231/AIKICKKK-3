@@ -236,12 +236,15 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .tearsh{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none;will-change:transform}
 .tearflap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none;opacity:0;will-change:transform}
 .tearfib{position:absolute;left:0;top:0;width:100%;height:100%;z-index:7;overflow:visible;pointer-events:none;opacity:var(--fo,0)}
-.under .bst{position:absolute;width:clamp(110px,13vw,200px);height:auto;filter:drop-shadow(3px 6px 0 #0006);opacity:var(--sp,1);scale:calc(.6 + var(--sp,1) * .4)}
-.under .bst.pt{left:calc(50% - min(44vw,560px));top:calc(50% + clamp(20px,4vw,60px));rotate:-14deg}
-.under .bst.mg{right:calc(50% - min(44vw,560px));top:calc(50% - clamp(150px,16vw,230px));rotate:10deg}
-@media (max-width:640px){.under .bst{width:30vw}.under .bst.pt{left:4vw;top:calc(50% + 70px)}.under .bst.mg{right:4vw;top:calc(50% - 190px)}}
-.under{z-index:1;display:grid;place-items:center;align-content:end;padding:90px var(--pad) clamp(40px,9vh,110px);text-align:center}
-.uhead{translate:0 calc((1 - var(--sp,1)) * 30vh);opacity:var(--sp,1)}
+.under{z-index:1;display:grid;place-items:center;align-content:center;padding:90px var(--pad) 60px;text-align:center}
+.uhead{position:relative;translate:0 calc((1 - var(--sp,1)) * 30vh);opacity:var(--sp,1)}
+.uhead .eyebrow{margin-bottom:clamp(6px,1vw,14px)}
+.uhead .h2{margin:0}
+.uhead .lv-lead{margin-top:clamp(12px,1.4vw,20px);font-size:clamp(17px,1.6vw,22px);color:#FFF6EAcc}
+.under .bst{position:absolute;z-index:-1;height:auto;filter:drop-shadow(3px 6px 0 #0006);scale:calc(.5 + var(--sp,1) * .5)}
+.under .bst.pt{width:clamp(110px,11vw,180px);right:calc(100% + clamp(4px,1vw,16px));top:50%;margin-top:calc(clamp(110px,11vw,180px) * -.5);rotate:-10deg}
+.under .bst.mg{width:clamp(84px,8.5vw,140px);left:calc(100% - clamp(10px,2vw,34px));top:calc(clamp(84px,8.5vw,140px) * -.55);rotate:12deg}
+@media (max-width:640px){.uhead{padding-top:118px}.under .bst.pt{width:96px;right:auto;left:calc(50% - 112px);top:0;margin-top:0}.under .bst.mg{width:88px;left:calc(50% + 18px);top:6px}}
 .strip{position:relative;padding:clamp(20px,3vw,36px) clamp(26px,5vw,70px) clamp(18px,2.6vw,30px);background:var(--paper) url(img/c/paper.webp) center/500px;color:var(--ink);translate:0 calc((1 - var(--sp,1)) * 70vh);rotate:calc((1 - var(--sp,1)) * 6deg - 1.5deg)}
 .strip::before{content:"";position:absolute;left:0;right:0;top:-30px;height:32px;transform:scaleY(-1);background:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x}
 .strip h2{font:700 clamp(36px,6.6vw,100px)/1.05 var(--tech)}
@@ -257,8 +260,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 <div class="rip" id="top">
   <div class="stage">
     <section class="layer under dark" aria-labelledby="level-title">
-      <img decoding="async" class="bst mg" src="img/h/st-mega.webp" alt="" width="420" height="360"><img decoding="async" class="bst pt" src="img/h/st-point2.webp" alt="" width="420" height="372">
-      <div class="uhead"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
+      <div class="uhead"><img decoding="async" class="bst mg" src="img/h/st-mega.webp" alt="" width="420" height="360"><img decoding="async" class="bst pt" src="img/h/st-point2.webp" alt="" width="420" height="372"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
     <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
     </section>
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
