@@ -39,7 +39,7 @@ Keep copy short, scannable and easy to paste into Discord. User disliked dense p
 
 - Fixed top brand / enrollment button; mobile sticky enrollment bar; back-to-top button near registration.
 - .rip#top > .stage is the sticky hero/VS sequence. Hero is cream paper with small ransom-letter AI KICKSTARTER 3, large ทำผลงาน, alternating Game/Web paper cards, ใน 3 วัน tape, dates and enrollment CTA.
-- #vs.layer.under is under hero, revealed by a paper tear. A phone and arm frame the comparison slot. .slot[data-video] is EMPTY. Current slogan says ใช้ AI = ได้เปรียบในรอบพอร์ต. Do not describe this as proven comparison footage.
+- #vs.layer.under is under hero, revealed by a paper tear. A phone and arm frame the comparison slot. The user supplied AIKick3_NoAIvsAI_Draft11.mp4 and it is now embedded locally as img/v/no-ai-vs-ai-draft11.mp4. Current slogan says ใช้ AI = ได้เปรียบในรอบพอร์ต. The video content is user-supplied, not independently validated comparative evidence.
 - #level: ทักษะที่โคตรจำเป็น. Five skill steps with a dynamic example note. It is presently a skill-benefits ladder, not a visitor self-assessment.
 - #tracks: two polaroid-like cards with cycling real project videos, daily steps, expected output and full-screen galleries.
 - #incamp: three days on a paper/cork-board-style scene and connecting path; opens dialog.sheet #sh-1, #sh-2, #sh-3.
@@ -47,7 +47,13 @@ Keep copy short, scannable and easy to paste into Discord. User disliked dense p
 - #register: orange paper; marionette hand/strings enrollment button; 190 THB and LINE; TCAS link.
 - #faq: eight expandable questions. Footer explains generated illustration vs real screenshots and no university co-organization.
 
-Differences from intended sequence: examples come after skills; VS media absent; mentor identities absent; Routes hard to discover because nested; student starting skills/contributions incomplete; price inclusions/extra costs/confirmation journey not fully explained.
+Differences from intended sequence: examples come after skills; mentor identities absent; Routes hard to discover because nested; student starting skills/contributions incomplete; price inclusions/extra costs/confirmation journey not fully explained.
+
+### Comparison clip update
+
+User explicitly requested embedding the supplied draft into the phone screen. Source Library ID libfile_be698fe494dc8191b35024a9cbc01ecc, filename AIKick3_NoAIvsAI_Draft11.mp4. Project copy img/v/no-ai-vs-ai-draft11.mp4 is 15,128,871 bytes, 1080×1920, duration 22.5 seconds. Original is preserved.
+
+Native video controls allow play/pause, sound and fullscreen where supported. Video starts muted, loops and plays inline; autoplay is disabled when reduced-motion is requested. Phone video uses contain to avoid cropping text. Browser verified readyState 4 and advancing playback, screenshot on desktop and mobile 375×812, no horizontal overflow or console errors observed. This update is local only, not pushed or deployed. Retains previous hand fix.
 
 ## Five skill steps — preserve wording unless requested
 

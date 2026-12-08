@@ -272,7 +272,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
     <div class="vsrow">
       <div class="fold phset open" id="fold">
         <figure class="ph">
-          <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
+          <div class="slot" data-video="img/v/no-ai-vs-ai-draft11.mp4">คลิปเปรียบเทียบ ไม่ใช้ AI vs ใช้ AI</div>
           <img decoding="async" class="phimg" src="img/h/phone.webp" alt="" width="520" height="1008">
           <img decoding="async" class="pharm" src="img/h/arm-flat.webp" alt="" width="957" height="824">
           <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
@@ -816,6 +816,8 @@ footer a{color:var(--paper)}
 .ph{position:relative;margin:0;aspect-ratio:520/1008}
 .ph .slot{position:absolute;left:11.1%;top:11%;right:11.2%;bottom:11.6%;border-radius:4%/2.2%;aspect-ratio:auto;z-index:1;font-size:12px;gap:6px;padding:0 6px}
 .ph .slot::before{width:38px;height:38px}
+.ph .slot.has-media{padding:0;background:#111}
+.ph .slot.has-media video{display:block;object-fit:contain}
 .ph .phimg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(5px 9px 0 #0007)}
 .ph .pharm{position:absolute;z-index:3;left:-42%;top:95.5%;width:150%;max-width:none;height:auto;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006);-webkit-mask:linear-gradient(#000 30%,transparent 48%);mask:linear-gradient(#000 30%,transparent 48%)}
 .ph figcaption{position:absolute;z-index:4;left:-14%;top:-2%;padding:.3em 1.1em .4em;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:700 clamp(15px,1.6vw,20px) var(--scrap);rotate:-6deg;white-space:nowrap}
@@ -1141,7 +1143,8 @@ $$('[data-io],.meta').forEach(el=>io.observe(el));
 
 /* comparison slots: put a clip or picture path in data-video */
 $$('.slot[data-video]').forEach(s=>{const src=s.dataset.video.trim();if(!src)return;
-  const m=/\.(mp4|webm)$/i.test(src)?Object.assign(document.createElement('video'),{src,muted:true,loop:true,playsInline:true,autoplay:true,preload:'metadata'}):Object.assign(document.createElement('img'),{src,alt:'',loading:'lazy'});
+  const m=/\.(mp4|webm)$/i.test(src)?Object.assign(document.createElement('video'),{src,muted:true,loop:true,playsInline:true,autoplay:!RM.matches,controls:true,preload:'metadata'}):Object.assign(document.createElement('img'),{src,alt:'',loading:'lazy'});
+  m.setAttribute('aria-label','คลิปเปรียบเทียบ ไม่ใช้ AI vs ใช้ AI');
   s.classList.add('has-media');s.replaceChildren(m);});
 
 /* detail sheets: a crumpled paper ball drops in, lands, then the same ball smoothly unfolds into the sheet (and crumples back on close) */
