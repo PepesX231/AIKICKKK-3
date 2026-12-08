@@ -240,6 +240,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .under .wrap{width:100%;translate:0 calc((1 - var(--sp,1)) * 30vh)}
 #vs.under{padding:clamp(70px,9vh,100px) var(--pad) 0}
 #vs.under .phset{margin-bottom:clamp(90px,13vh,150px)}
+@media (min-width:761px){#vs.under .phset{width:min(clamp(220px,22vw,300px),27vh);margin-bottom:calc(min(clamp(220px,22vw,300px),27vh) * .75)}}
 .uhead{position:relative;translate:0 calc((1 - var(--sp,1)) * 30vh);opacity:var(--sp,1)}
 .uhead .eyebrow{margin-bottom:clamp(6px,1vw,14px)}
 .uhead .h2{margin:0}
