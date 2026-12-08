@@ -951,7 +951,7 @@ function layoutHeadline(){
   g.append(mk('image',{href:'img/h/tape.webp',x:tx.toFixed(1),y:ty.toFixed(1),width:tw.toFixed(1),height:th.toFixed(1),preserveAspectRatio:'none'}));
   g.append(mk('text',{class:'tp',x:(tx+tw/2).toFixed(1),y:(ty+th*.74).toFixed(1),'font-size':(fs*.4).toFixed(1),'text-anchor':'middle',fill:'#1A1A1A'},'ใน 3 วัน'));tapeG.append(g);
   {const cue=$('.scroll-cue',hero),pb=$('.pbtn',hero).getBoundingClientRect();cue.style.cssText='';const c=cue.getBoundingClientRect();
-   if(c.top<pb.bottom+6){const top=pb.bottom-H.top+8;if(top+c.height<=innerHeight-6)cue.style.cssText=`top:${top.toFixed(0)}px;bottom:auto`;else if(pb.right+12+c.width<=innerWidth-4)cue.style.cssText=`top:${(pb.top-H.top+(pb.height-c.height)/2).toFixed(0)}px;left:${(pb.right-H.left+10).toFixed(0)}px;bottom:auto;translate:0 0;scale:.8`;else cue.style.display='none';}}
+   if(c.top<pb.bottom+6){const top=pb.bottom-H.top+8;if(top+c.height<=innerHeight-6)cue.style.cssText=`top:${top.toFixed(0)}px;bottom:auto;left:${(pb.left+pb.width/2-H.left).toFixed(0)}px`;else cue.style.display='none';}}
   {const Bb=box.getBoundingClientRect();BX={l:Bb.left-H.left,t:Bb.top-H.top,w:Bb.width,h:Bb.height};
    /* the ribbon's route: in from the left, across the headline, down to the sign-up button, then on down the page */
    const pb=$('.pbtn',hero).getBoundingClientRect(),bl=pb.left-H.left,bt=pb.top-H.top,ly=BX.t+BX.h*(mob?.32:.55);
