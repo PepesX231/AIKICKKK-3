@@ -1137,41 +1137,43 @@ $$('.slot[data-video]').forEach(s=>{const src=s.dataset.video.trim();if(!src)ret
 {let opener=null;const RM=matchMedia('(prefers-reduced-motion:reduce)');const N=24,BALL=150;
  const rnd=(i,s)=>{const x=Math.sin(i*12.9898+s*78.233)*43758.5453;return x-Math.floor(x)-.5;};
  // N points around the box edge (px), and matching jagged blobs that shrink toward the centre
- const geo=inn=>{const w=inn.offsetWidth,h=inn.offsetHeight,cx=w/2,cy=h/2,P=[];
-   for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI*3/4,dx=Math.cos(a),dy=Math.sin(a),t=Math.min(Math.abs(cx/(dx||1e-6)),Math.abs(cy/(dy||1e-6)));P.push([cx+dx*t,cy+dy*t,dx,dy]);}
+ const geo=inn=>{const w=inn.offsetWidth,h=inn.offsetHeight,cx=w/2,cy=h/2,P=[],N2=32;
+   for(let i=0;i<N2;i++){const a=i/N2*Math.PI*2-Math.PI/2,dx=Math.cos(a),dy=Math.sin(a),t=Math.min(Math.abs(cx/(dx||1e-6)),Math.abs(cy/(dy||1e-6)));P.push([cx+dx*t,cy+dy*t,dx,dy]);}
    const r0=Math.min(w,h)/2;
-   const blob=(f,j,s)=>'polygon('+P.map(([x,y,dx,dy],i)=>{const k=1+j*rnd(i,s)*2;const bx=cx+dx*r0*k,by=cy+dy*r0*k;return (bx+(x-bx)*f).toFixed(1)+'px '+(by+(y-by)*f).toFixed(1)+'px';}).join(',')+')';
-   return{s0:BALL/(2*r0),C0:blob(0,.13,1),C1:blob(.35,.11,2),C2:blob(.7,.06,3),C3:blob(.93,.02,4),RR:blob(1,0,0)};};
- const T=(s,r)=>`scale(${s}) rotate(${r}deg)`,E='cubic-bezier(.3,0,.2,1)';
+   // f: 0 = round crumple, 1 = flat rectangle; j: how jagged the edge is (same pattern every stage)
+   const blob=(f,j)=>'polygon('+P.map(([x,y,dx,dy],i)=>{const k=1+j*(rnd(i,7)*2+rnd(i*3,11)*.8);const bx=cx+dx*r0*k,by=cy+dy*r0*k;return (bx+(x-bx)*f).toFixed(1)+'px '+(by+(y-by)*f).toFixed(1)+'px';}).join(',')+')';
+   return{s0:BALL/(2*r0),C0:blob(0,.16),C1:blob(.3,.11),C2:blob(.62,.06),C3:blob(.9,.018),RR:blob(1,0)};};
+ const T=(s,r)=>`scale(${s}) rotate(${r}deg)`,E='cubic-bezier(.33,0,.2,1)';
  const done=(d,ms,fn)=>{clearTimeout(d._t);d._t=setTimeout(()=>{d.getAnimations({subtree:true}).forEach(a=>a.cancel());delete d.dataset.busy;fn&&fn();},ms);};
- const openFx=d=>{if(RM.matches)return;const inn=$('.in',d),ball=$('.crb',d),g=geo(inn),D=1250,s0=g.s0;d.dataset.busy=1;
+ const openFx=d=>{if(RM.matches)return;const inn=$('.in',d),ball=$('.crb',d),g=geo(inn),D=1350,s0=g.s0;d.dataset.busy=1;
   ball.animate([{opacity:1,transform:'translateY(-65vh) rotate(-220deg)'},
-    {opacity:1,transform:'translateY(0) rotate(0deg)',offset:.3,easing:'ease-out'},
-    {opacity:1,transform:'scale(1.08,.9)',offset:.34,easing:'ease-out'},
-    {opacity:1,transform:'scale(1)',offset:.4},
-    {opacity:0,transform:'scale(1.12)',offset:.52},{opacity:0,transform:'scale(1.12)'}],{duration:D,fill:'both'});
-  inn.animate([{opacity:0,clipPath:g.C0,transform:T(s0,-8)},
-    {opacity:0,clipPath:g.C0,transform:T(s0,-8),offset:.4},
-    {opacity:1,clipPath:g.C0,transform:T(s0*1.05,-8),offset:.48,easing:E},
-    {opacity:1,clipPath:g.C1,transform:T(Math.max(s0*2.4,.42),-5),offset:.64,easing:E},
-    {opacity:1,clipPath:g.C2,transform:T(.82,-2.5),offset:.8,easing:E},
-    {opacity:1,clipPath:g.C3,transform:T(.97,-.6),offset:.92,easing:E},
+    {opacity:1,transform:'translateY(0) rotate(0deg)',offset:.28,easing:'ease-out'},
+    {opacity:1,transform:'scale(1.08,.9)',offset:.32,easing:'ease-out'},
+    {opacity:1,transform:'scale(1)',offset:.38},
+    {opacity:0,transform:'scale(1.1)',offset:.48},{opacity:0,transform:'scale(1.1)'}],{duration:D,fill:'both'});
+  inn.animate([{opacity:0,clipPath:g.C0,transform:T(s0,-6)},
+    {opacity:0,clipPath:g.C0,transform:T(s0,-6),offset:.38},
+    {opacity:1,clipPath:g.C0,transform:T(s0*1.06,-6),offset:.46,easing:E},
+    {opacity:1,clipPath:g.C1,transform:T(Math.max(s0*2.3,.4),-2.5),offset:.62,easing:E},
+    {opacity:1,clipPath:g.C2,transform:T(.8,0),offset:.77,easing:E},
+    {opacity:1,clipPath:g.C3,transform:T(.975,0),offset:.9,easing:'ease-out'},
     {opacity:1,clipPath:g.RR,transform:T(1,0)}],{duration:D,fill:'both'});
-  inn.animate([{opacity:1},{opacity:1,offset:.82},{opacity:0}],{duration:D,pseudoElement:'::before',easing:'ease-out',fill:'both'});
+  // crumpled texture covers the sheet until it is flat, then lifts off and the text shows
+  inn.animate([{opacity:1},{opacity:1,offset:.9,easing:'ease-out'},{opacity:0}],{duration:D,pseudoElement:'::before',fill:'both'});
   d.animate([{opacity:0},{opacity:0,offset:.9},{opacity:1}],{duration:D,pseudoElement:'::before',fill:'both'});
   done(d,D+40);};
  const shut=d=>{if(d.dataset.closing)return;if(RM.matches){d.close();return;}d.dataset.closing=1;d.getAnimations({subtree:true}).forEach(a=>a.cancel());
   const inn=$('.in',d),ball=$('.crb',d),D=850;inn.scrollTop=0;const g=geo(inn),s0=g.s0;
-  d.animate([{opacity:1},{opacity:0,offset:.12}],{duration:D,pseudoElement:'::before',fill:'forwards'});
-  inn.animate([{opacity:0},{opacity:1,offset:.22}],{duration:D,pseudoElement:'::before',fill:'forwards'});
+  d.animate([{opacity:1},{opacity:0,offset:.1}],{duration:D,pseudoElement:'::before',fill:'forwards'});
+  inn.animate([{opacity:0},{opacity:1,offset:.16}],{duration:D,pseudoElement:'::before',fill:'forwards'});
   inn.animate([{opacity:1,clipPath:g.RR,transform:T(1,0)},
-    {opacity:1,clipPath:g.RR,transform:T(1,0),offset:.12,easing:E},
-    {opacity:1,clipPath:g.C2,transform:T(.82,2.5),offset:.38,easing:E},
-    {opacity:1,clipPath:g.C1,transform:T(Math.max(s0*2.4,.42),5),offset:.55,easing:E},
-    {opacity:1,clipPath:g.C0,transform:T(s0*1.05,8),offset:.68},
-    {opacity:0,clipPath:g.C0,transform:T(s0,8),offset:.76},{opacity:0,clipPath:g.C0,transform:T(s0,8)}],{duration:D,fill:'forwards'});
-  ball.animate([{opacity:0,transform:'scale(1.12)'},{opacity:0,transform:'scale(1.12)',offset:.64},
-    {opacity:1,transform:'scale(1)',offset:.74,easing:'cubic-bezier(.5,0,.9,.5)'},
+    {opacity:1,clipPath:g.RR,transform:T(1,0),offset:.14,easing:E},
+    {opacity:1,clipPath:g.C2,transform:T(.8,0),offset:.36,easing:E},
+    {opacity:1,clipPath:g.C1,transform:T(Math.max(s0*2.3,.4),2.5),offset:.52,easing:E},
+    {opacity:1,clipPath:g.C0,transform:T(s0*1.06,6),offset:.66},
+    {opacity:0,clipPath:g.C0,transform:T(s0,6),offset:.74},{opacity:0,clipPath:g.C0,transform:T(s0,6)}],{duration:D,fill:'forwards'});
+  ball.animate([{opacity:0,transform:'scale(1.1)'},{opacity:0,transform:'scale(1.1)',offset:.62},
+    {opacity:1,transform:'scale(1)',offset:.72,easing:'cubic-bezier(.5,0,.9,.5)'},
     {opacity:1,transform:'translateY(70vh) rotate(220deg)'}],{duration:D,fill:'forwards'});
   done(d,D+20,()=>{d.close();delete d.dataset.closing;});};
  $$('[data-sheet]').forEach(b=>{const d=document.getElementById(b.dataset.sheet);b.addEventListener('click',()=>{if(d.open)return;opener=b;d.showModal();$('.in',d).scrollTop=0;openFx(d);$('.x',d).focus({preventScroll:true});});});
