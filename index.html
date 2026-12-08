@@ -125,6 +125,10 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .totop:hover{rotate:0deg}.totop:hover .ar svg{translate:0 -3px}
 .totop:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 @media (max-width:760px){.totop{bottom:96px;right:12px;padding:8px 8px 6px}.totop .ar{width:34px;height:34px}}
+.stwrap{position:relative}
+.ptr{position:absolute;left:0;top:0;z-index:5;width:clamp(110px,11vw,160px);height:auto;transform-origin:0 0;rotate:-43deg;pointer-events:none;filter:drop-shadow(4px 7px 0 #0007);opacity:0;transition:translate .4s steps(5,end),opacity .3s}
+.stwrap.aimed .ptr{opacity:1}
+@media (max-width:860px){.ptr{display:none}}
 </style>
 </head>
 <body>
@@ -384,7 +388,8 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
     <div class="c"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
     <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
     
-    <div class="lvgrid"><div>
+    <div class="lvgrid"><div class="stwrap">
+    <img loading="lazy" decoding="async" class="ptr" id="ptr" src="img/h/hand-point.webp" alt="" width="600" height="627" aria-hidden="true">
     <ol class="stair" id="stair">
               <li><button type="button" class="lv" style="--w:66%;--d:0" data-i="0" aria-expanded="true" aria-controls="lvnote"><strong>ใช้เครื่องมือให้ตรงกับงาน</strong><span>คิดไอเดียใช้แชต AI เขียนโค้ดใช้ Agent ทำภาพใช้ AI สร้างภาพ</span></button></li>
         <li><button type="button" class="lv" style="--w:73%;--d:1" data-i="1" aria-expanded="false" aria-controls="lvnote"><strong>ฝึกประหยัดเงินและ Token</strong><span>สั่งให้ครบในครั้งเดียว งานง่ายใช้โมเดลเล็ก จ่ายน้อยลงแต่ได้งานเท่าเดิม</span></button></li>
@@ -1084,9 +1089,10 @@ function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeigh
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
 /* levels: strips climb in on view; tapping one shows its example. Desktop: note sits beside the stair and cycles until someone taps. Mobile: note opens under the tapped level */
 {const st=$('#stair'),btns=$$('button.lv',st),note=$('#lvnote'),nbs=$$('.nb',note),home=note.parentNode,narrow=matchMedia('(max-width:860px)');let cur=0,auto=null,user=false;
- if(st)new IntersectionObserver(([e],o)=>{if(e.isIntersecting){st.classList.add('in');o.disconnect();}},{threshold:.25}).observe(st);
+ if(st)new IntersectionObserver(([e],o)=>{if(e.isIntersecting){st.classList.add('in');setTimeout(aim,1100);o.disconnect();}},{threshold:.25}).observe(st);
  const place=()=>{if(narrow.matches)btns[cur].after(note);else if(note.parentNode!==home)home.appendChild(note);};
- function show(i){cur=i;btns.forEach((b,k)=>b.setAttribute('aria-expanded',k===i));nbs.forEach((n,k)=>n.hidden=k!==i);place();}
+ const ptr=$('#ptr'),aim=()=>{if(!ptr||narrow.matches||!st.classList.contains('in'))return;const W=ptr.parentNode.getBoundingClientRect(),B=btns[cur].getBoundingClientRect();ptr.style.translate=(B.right-W.left+4).toFixed(0)+'px '+(B.top-W.top+B.height*.5).toFixed(0)+'px';ptr.parentNode.classList.add('aimed');};addEventListener('resize',aim);
+ function show(i){cur=i;btns.forEach((b,k)=>b.setAttribute('aria-expanded',k===i));nbs.forEach((n,k)=>n.hidden=k!==i);place();aim();}
  btns.forEach((b,k)=>b.addEventListener('click',()=>{user=true;clearInterval(auto);show(k);}));
  narrow.addEventListener('change',place);show(0);
  new IntersectionObserver(([e])=>{clearInterval(auto);if(e.isIntersecting&&!user&&!RM.matches&&!narrow.matches)auto=setInterval(()=>show((cur+1)%5),5000);},{threshold:.4}).observe(st);}
