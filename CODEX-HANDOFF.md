@@ -2,6 +2,10 @@
 
 ## Latest status — 9 December 2026
 
+- Hand regression fix after b98859d deployment: enlarging the phone removed the space reserved for the arm, and the old 30–48% mask hid most of the forearm. Restore scene space based on phone width, preserve full phone size, and fade only the last 12% of the arm. At <=1000px narrow the arm to 112% and reposition it so it stays inside the screen. Keep hero at one viewport while allowing the comparison scene to scroll through the whole arm; calculate tear and video reveal timing using the sticky travel distance.
+- Verified revealed-scene geometry at 1400x900, 1250x620, 862x900, 375x812 and 320x610: arm left/right inside viewport, bottom clear of scene clipping, no horizontal overflow, phone widths unchanged (408/263/379/326/222px). Visually checked desktop phone-to-wrist and full forearm, mobile phone-to-hand and full arm-to-next-scene. Clip remained paused on initial hero and paused after leaving the video. No console errors observed. Local only; not pushed.
+- Future visual changes must review the complete composition and adjacent scene transitions, including decorative assets and clipping, rather than only the control being edited.
+
 - Latest refinement: darker blue torn-paper controls with layered edge shadows and a pressed state; enlarged plain 190 retained. Supplied Downloads/AIKick3_NoAIvsAI_Draft11.mp4 has the same SHA-256 as the project clip.
 - Comparison clip has autoplay disabled initially and starts at time 0. Playback is attempted with sound only after the hero tear reveals the phone and at least 65% of the video is within the viewport. If audible autoplay is blocked, the button says เล่นคลิปพร้อมเสียง and a click starts audible playback. Leaving the scene or hiding the tab pauses it; re-entering resumes. Reduced-motion users start explicitly.
 - Browser verified paused/time=0 on initial hero, audible click playback, advancing playback after re-entry, and pause when returning to scroll 0. Mobile had no horizontal overflow and no console errors were observed. This refinement is local only, pending a new explicit Push it.

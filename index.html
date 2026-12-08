@@ -819,7 +819,7 @@ footer a{color:var(--paper)}
 .ph .slot.has-media{padding:0;background:#111}
 .ph .slot.has-media video{display:block;object-fit:contain}
 .ph .phimg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(5px 9px 0 #0007)}
-.ph .pharm{position:absolute;z-index:3;left:-42%;top:95.5%;width:150%;max-width:none;height:auto;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006);-webkit-mask:linear-gradient(#000 30%,transparent 48%);mask:linear-gradient(#000 30%,transparent 48%)}
+.ph .pharm{position:absolute;z-index:3;left:-42%;top:95.5%;width:150%;max-width:none;height:auto;pointer-events:none;filter:drop-shadow(4px 7px 0 #0006)}
 .ph figcaption{position:absolute;z-index:4;left:-14%;top:-2%;padding:.3em 1.1em .4em;background:url(img/h/tape.webp) center/100% 100%;color:var(--ink);font:700 clamp(15px,1.6vw,20px) var(--scrap);rotate:-6deg;white-space:nowrap}
 .vsrow .vs-after{flex:none;align-self:center;margin-bottom:clamp(60px,8vw,120px)}
 .vsrow .slip{margin:0;rotate:-3deg;white-space:nowrap;max-width:none}
@@ -913,25 +913,34 @@ footer a{color:var(--paper)}
 .trk-more:hover{translate:0 -2px}
 .trk-zoom{opacity:1;translate:0 0;padding:9px 12px;font-size:14px}
 .tc-tx em{position:relative;isolation:isolate;background:none;border-radius:0;box-shadow:none}
-#vs.under{padding:76px var(--pad) 20px}
-#vs.under .phset{width:min(44vw,calc((100svh - 110px) * .51587),460px);margin:0}
-.vsrow{gap:clamp(20px,4vw,64px)}
-.vsrow .vs-after{margin:0;max-width:43%}
+.rip{--phone-width:min(44vw,calc((100svh - 110px) * .51587),460px);--arm-space:calc(var(--phone-width) * 1.25);height:calc(200svh + var(--arm-space))}
+.rip .stage{height:calc(100lvh + var(--arm-space))}
+.stage>.hero{height:100lvh;bottom:auto}
+#vs.under{padding:76px var(--pad) 20px;align-content:start}
+#vs.under .phset{width:var(--phone-width);margin:0 0 var(--arm-space)}
+.vsrow{gap:clamp(20px,4vw,64px);align-items:flex-start}
+.vsrow .vs-after{margin:calc(var(--phone-width) * .8) 0 0;max-width:43%;align-self:flex-start}
 .vsrow .slip{white-space:normal;text-wrap:balance}
+.ph .pharm{-webkit-mask:linear-gradient(#000 88%,transparent 100%);mask:linear-gradient(#000 88%,transparent 100%)}
+@media (max-width:1000px){
+ .rip{--arm-space:calc(var(--phone-width) * .94)}
+ .ph .pharm{left:-6%;width:112%}
+}
 .ph figcaption{left:50%;translate:-50% 0;top:0;font-size:clamp(15px,1.7vw,22px)}
 .clip-sound{position:absolute;isolation:isolate;z-index:4;bottom:2.6%;left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;min-height:40px;width:76%;padding:7px 10px;border:0;border-radius:0;background:none;color:#fff;font:700 15px/1.2 var(--body);cursor:pointer;box-shadow:none}
 .clip-sound:hover::before{filter:hue-rotate(210deg) saturate(1.2) brightness(.76) drop-shadow(0 2px 0 #243779) drop-shadow(0 2px 0 #12204e) drop-shadow(2px 4px 2px #0006)}
 .clip-sound:focus-visible{outline:3px solid #ffe39c;outline-offset:3px}
 @media (max-width:760px){
+ .rip{--phone-width:min(90vw,calc((100svh - 180px) * .51587),380px)}
  #vs.under{padding:76px 12px 14px}
  .vsrow{flex-direction:column-reverse;gap:14px}
- #vs.under .phset{width:min(90vw,calc((100svh - 180px) * .51587),380px);margin:0}
- .vsrow .vs-after{max-width:100%;margin:0}
+ #vs.under .phset{width:var(--phone-width);margin:0 0 var(--arm-space);align-self:center}
+ .vsrow .vs-after{max-width:100%;margin:0;align-self:center}
  .vsrow .slip{font-size:20px;padding:.3em .7em;rotate:-2deg}
  .ph figcaption{top:1%;font-size:15px}
  .clip-sound{font-size:14px;min-height:36px;bottom:2%}
 }
-@media (prefers-reduced-motion:reduce){#vs.under .phset{width:min(86vw,380px)}#vs.under{padding-block:80px}.vsrow{gap:24px}}
+@media (prefers-reduced-motion:reduce){.rip{--phone-width:min(86vw,380px)}#vs.under .phset{width:var(--phone-width)}#vs.under{padding-block:80px}.vsrow{gap:24px}.stage>.hero{height:auto;min-height:100svh}}
 </style>
 <section class="paper seam" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
@@ -1090,7 +1099,7 @@ function layoutTear(){if(RM.matches)return;fibT&&fibT.remove();heroB&&heroB.remo
   shB=mk('svg',{class:'tearsh',viewBox:`0 0 ${W} ${Ht}`,'aria-hidden':'true'});shB.append(mk('polygon',{points:`-60,${line[0][1]} ${ptsT} ${W+60},${line[n][1]} ${W+60},${Ht+400} -60,${Ht+400}`,fill:'#000',opacity:'.45',transform:'translate(0 -6)',style:'filter:blur(10px)'}));
   under.after(shT,shB);heroB.after(flT,flB);torn=false;hero.style.clipPath='';lastRip=-1;}
 function setTorn(on){if(on===torn||!heroB)return;torn=on;if(on){const c=$$('.hl-svg>path',heroB),d=rib.getAttribute('d')||'';c.forEach(x=>x.setAttribute('d',d));const m=$('.hl-svg mask path',heroB);m&&m.setAttribute('d',d);}hero.style.clipPath=on?'var(--clipT)':'';}
-function ripFrame(){const span=Y.ripH-innerHeight;const p=RM.matches?0:clamp((scrollY-Y.rip)/span);if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
+function ripFrame(){const span=Y.ripH-stage.offsetHeight;const p=RM.matches?0:clamp((scrollY-Y.rip)/Math.max(1,span));if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
   const e=clamp((p-.12)/.5),s=clamp((p-.2)/.4);const ee=e*e*(3-2*e);setTorn(e>0);
   if(e<=0){hero.style.transform='none';if(heroB)heroB.style.transform='none';if(shT){shT.style.transform=shB.style.transform='none';}}
   else{const d=ee*innerHeight*.78,tT=`translate3d(${(-ee*14).toFixed(1)}px,${(-d-ee*30).toFixed(1)}px,0) rotate(${(-ee*4.2).toFixed(2)}deg)`,tB=`translate3d(${(ee*10).toFixed(1)}px,${(d+ee*innerHeight*.3).toFixed(1)}px,0) rotate(${(ee*3).toFixed(2)}deg)`;
@@ -1194,7 +1203,7 @@ $$('.slot[data-video]').forEach(s=>{const src=s.dataset.video.trim();if(!src)ret
     s.parentElement.append(sound);
     // Geometry alone sees through the hero paper covering this sticky scene.
     // Wait for the tear to reveal the phone, with most of its video on screen.
-    const checkView=()=>{queued=false;const b=m.getBoundingClientRect(),r=$('#top').getBoundingClientRect(),span=r.height-innerHeight;
+    const checkView=()=>{queued=false;const b=m.getBoundingClientRect(),r=$('#top').getBoundingClientRect(),span=r.height-$('.stage',$('#top')).offsetHeight;
       const visible=Math.max(0,Math.min(b.bottom,innerHeight)-Math.max(b.top,0))/Math.max(1,b.height);
       const revealed=RM.matches||span<=0||-r.top/span>=.68;
       const next=visible>=.65&&b.right>0&&b.left<innerWidth&&revealed&&!document.hidden;
