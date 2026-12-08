@@ -454,12 +454,15 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .trk-th{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0;padding:0;list-style:none}
 .trk-th button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;box-shadow:2px 3px 0 #1a1a1a33;transition:translate .18s steps(3)}
 .trk-th button:hover{translate:0 -3px}
-.trk-th img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:4px}
+.trk-th button{padding:5px 5px 7px;background:#fff;text-align:left}
+.trk-th img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0}
+.trk.game .trk-th img{aspect-ratio:16/9;object-position:50% 50%}
+.trk-th small{display:block;margin-top:5px;overflow:hidden;font:600 13px/1.3 var(--body);color:#3a342f;white-space:nowrap;text-overflow:ellipsis}
 /* 3 days, as three numbered steps */
-.trk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0;padding:0;list-style:none;counter-reset:d}
-.trk-steps li{position:relative;padding:12px 12px 14px;background:#F3ECDF;border-top:4px solid var(--ink);font:500 15px/1.45 var(--body);color:#3a342f}
-.trk.game .trk-steps li{border-top-color:var(--orange)}
-.trk-steps b{display:block;margin-bottom:4px;font:800 14px var(--tech);letter-spacing:.04em;color:var(--ink)}
+.trk-steps{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:d}
+.trk-steps li{position:relative;display:flex;gap:14px;align-items:baseline;padding:10px 14px 11px;background:#F3ECDF;border-left:5px solid var(--ink);font:500 15px/1.45 var(--body);color:#3a342f}
+.trk.game .trk-steps li{border-left-color:var(--orange)}
+.trk-steps b{flex:none;min-width:3.2em;font:800 14px var(--tech);letter-spacing:.04em;color:var(--ink)}
 .trk-get{margin-top:22px;padding:14px 18px 16px;background:#FFE6D2;border-left:6px solid var(--orange)}
 .trk-get b{display:block;font:400 18px var(--hand);color:var(--orange)}
 .trk-get p{margin-top:2px;font:700 clamp(17px,1.6vw,20px)/1.45 var(--body);color:var(--ink)}
@@ -467,7 +470,6 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .trk-meta span{padding:4px 10px;border:1.5px solid #1a1a1a55;border-radius:99px;color:#3a342f}
 .trk-meta em{width:100%;font:400 15px var(--hand);font-style:normal;color:#6a635b}
 @media (max-width:860px){.trk-grid{grid-template-columns:1fr;max-width:600px}.trk,.trk.game{rotate:0deg}}
-@media (max-width:480px){.trk-steps{grid-template-columns:1fr}.trk-steps li{display:flex;gap:12px;align-items:baseline}.trk-steps b{flex:none;margin:0}}
 </style>
 <section class="paper seam" id="tracks" aria-labelledby="tracks-title">
   <div class="wrap c" style="--max:1240px">
@@ -480,9 +482,9 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
         <button class="trk-shot gopen" type="button" data-i="0" aria-label="ดูผลงานสายเว็บทั้งหมด"><span class="trk-bar" aria-hidden="true"><i></i><i></i><i></i><span>hamsterhub.co/superx</span></span><img src="img/w/superx.webp" alt="หน้าเว็บ STARWAYS SUPER EXPRESS" width="1152" height="720" loading="lazy" decoding="async"><span class="trk-cta" aria-hidden="true">ดูผลงานทั้งหมด →</span></button>
         <p class="trk-name">STARWAYS SUPER EXPRESS <span>เว็บคอร์สทำพอร์ต</span></p>
         <ul class="trk-th">
-          <li><button type="button" class="gopen" data-i="1" aria-label="ดูผลงาน STAR_UP"><img src="img/w/starup.webp" alt="" width="1152" height="720" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="gopen" data-i="2" aria-label="ดูผลงาน Super GameDev Camp"><img src="img/w/superdev.webp" alt="" width="1152" height="720" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="gopen" data-i="3" aria-label="ดูผลงาน เส้นทาง TCAS1 ใน 3 วัน"><img src="img/w/portcamp.webp" alt="" width="1152" height="720" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="gopen" data-i="1" aria-label="ดูผลงาน STAR_UP"><img src="img/w/starup.webp" alt="" width="1152" height="720" loading="lazy" decoding="async"><small>STAR_UP</small></button></li>
+          <li><button type="button" class="gopen" data-i="2" aria-label="ดูผลงาน Super GameDev Camp"><img src="img/w/superdev.webp" alt="" width="1152" height="720" loading="lazy" decoding="async"><small>Super GameDev Camp</small></button></li>
+          <li><button type="button" class="gopen" data-i="3" aria-label="ดูผลงาน เส้นทาง TCAS1 ใน 3 วัน"><img src="img/w/portcamp.webp" alt="" width="1152" height="720" loading="lazy" decoding="async"><small>เส้นทาง TCAS1 ใน 3 วัน</small></button></li>
         </ul>
         <p class="trk-k">3 วันในค่าย ทำอะไร</p>
         <ol class="trk-steps">
@@ -499,9 +501,9 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
         <button class="trk-shot gopen" type="button" data-i="0" aria-label="ดูผลงานสายเกมทั้งหมด"><span class="trk-bar" aria-hidden="true"><i></i><i></i><i></i><span>pepess1.itch.io/comand-select</span></span><img src="img/w/cs0.webp" alt="ภาพจากเกม COMMAND SELECT" width="1152" height="648" loading="lazy" decoding="async"><span class="trk-cta" aria-hidden="true">ดูภาพในเกม →</span></button>
         <p class="trk-name">COMMAND SELECT <span>เกมยิงมุมมองบุคคลที่หนึ่ง ทำเสร็จใน 3 วัน</span> <a href="https://pepess1.itch.io/comand-select" target="_blank" rel="noopener">ลองเล่นจริง ↗</a></p>
         <ul class="trk-th">
-          <li><button type="button" class="gopen" data-i="2" aria-label="ดูภาพ The Core"><img src="img/w/cs3.webp" alt="" width="1152" height="648" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="gopen" data-i="4" aria-label="ดูภาพ Draco Orbis"><img src="img/w/cs6.webp" alt="" width="1152" height="648" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="gopen" data-i="5" aria-label="ดูภาพ Curtain Call"><img src="img/w/cs7.webp" alt="" width="1152" height="648" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="gopen" data-i="2" aria-label="ดูภาพ The Core"><img src="img/w/cs3.webp" alt="" width="1152" height="648" loading="lazy" decoding="async"><small>The Core</small></button></li>
+          <li><button type="button" class="gopen" data-i="4" aria-label="ดูภาพ Draco Orbis"><img src="img/w/cs6.webp" alt="" width="1152" height="648" loading="lazy" decoding="async"><small>Draco Orbis</small></button></li>
+          <li><button type="button" class="gopen" data-i="5" aria-label="ดูภาพ Curtain Call"><img src="img/w/cs7.webp" alt="" width="1152" height="648" loading="lazy" decoding="async"><small>Curtain Call</small></button></li>
         </ul>
         <p class="trk-k">3 วันในค่าย ทำอะไร</p>
         <ol class="trk-steps">
