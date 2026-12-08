@@ -237,6 +237,9 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .tearflap{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none;opacity:0;will-change:transform}
 .tearfib{position:absolute;left:0;top:0;width:100%;height:100%;z-index:7;overflow:visible;pointer-events:none;opacity:var(--fo,0)}
 .under{z-index:1;display:grid;place-items:center;align-content:center;padding:90px var(--pad) 60px;text-align:center}
+.under .wrap{width:100%;translate:0 calc((1 - var(--sp,1)) * 30vh)}
+#vs.under{padding:clamp(70px,9vh,100px) var(--pad) 0}
+#vs.under .phset{margin-bottom:clamp(90px,13vh,150px)}
 .uhead{position:relative;translate:0 calc((1 - var(--sp,1)) * 30vh);opacity:var(--sp,1)}
 .uhead .eyebrow{margin-bottom:clamp(6px,1vw,14px)}
 .uhead .h2{margin:0}
@@ -259,9 +262,20 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 </style>
 <div class="rip" id="top">
   <div class="stage">
-    <section class="layer under dark" aria-labelledby="level-title">
-      <div class="uhead"><img decoding="async" class="bst mg" src="img/h/st-mega.webp" alt="" width="420" height="360"><img decoding="async" class="bst pt" src="img/h/st-point2.webp" alt="" width="420" height="372"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
-    <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
+    <section class="layer under dark" id="vs" aria-label="เปรียบเทียบผลงาน ไม่ใช้ AI กับใช้ AI">
+  <div class="wrap">
+    <div class="vsrow">
+      <div class="fold phset open" id="fold">
+        <figure class="ph">
+          <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
+          <img decoding="async" class="phimg" src="img/h/phone.webp" alt="" width="520" height="1008">
+          <img decoding="async" class="pharm" src="img/h/arm-flat.webp" alt="" width="957" height="824">
+          <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
+        </figure>
+      </div>
+      <div class="vs-after open"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
+    </div>
+  </div>
     </section>
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
@@ -300,7 +314,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 
 <!-- ============ LEVELS: a staircase of 5 paper strips, every level readable at a glance. Strips climb in one by one when the section comes into view ============ -->
 <style>
-#level{padding:clamp(10px,2vw,30px) 0 clamp(80px,10vw,130px)}
+#level{padding:clamp(80px,9vw,120px) 0 clamp(80px,10vw,130px)}
 .eyebrow{position:relative;z-index:1;margin-bottom:clamp(14px,1.6vw,22px);font:700 clamp(16px,1.5vw,20px)/1.7 var(--body);letter-spacing:.02em;color:var(--orange)}
 .lv-lead{margin-top:2px;font:500 clamp(16px,1.5vw,19px)/1.4 var(--body);color:#9b938a}
 .stair{position:relative;display:grid;gap:12px;max-width:920px;margin:clamp(44px,5vw,64px) auto 0;padding:0;list-style:none}
@@ -364,8 +378,10 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.nb:not([hidden]){animation:none}}
 
 </style>
-<section class="dark" id="level" aria-label="ทักษะที่โคตรจำเป็น">
+<section class="dark" id="level" aria-labelledby="level-title">
   <div class="wrap">
+    <div class="c"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
+    <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
     
     <div class="lvgrid"><div>
     <ol class="stair" id="stair">
@@ -421,21 +437,6 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 @media (max-width:640px){.slip{margin:36px auto 0 2%;font-size:22px}.fst.pc{width:22vw;bottom:-14%}.fst.ham{width:20vw}}
 @media (max-width:640px){.frame figcaption{flex-direction:column;gap:0;font-size:14px}}
 </style>
-<section class="dark" id="vs" aria-label="เปรียบเทียบผลงาน ไม่ใช้ AI กับใช้ AI">
-  <div class="wrap">
-    <div class="vsrow">
-      <div class="fold phset" id="fold">
-        <figure class="ph">
-          <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
-          <img loading="lazy" decoding="async" class="phimg" src="img/h/phone.webp" alt="" width="520" height="1008">
-          <img loading="lazy" decoding="async" class="pharm" src="img/h/arm-flat.webp" alt="" width="957" height="824">
-          <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
-        </figure>
-      </div>
-      <div class="vs-after"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
-    </div>
-  </div>
-</section>
 
 
 <!-- ============ TRACKS: one paper card per track. A taped polaroid plays a real clip of a senior's work, 3 small polaroids switch the clip, then 3 days as torn strips and a note of what you take home ============ -->
@@ -1068,7 +1069,7 @@ function foldFrame2(e){FOLDS.forEach((F,i)=>{const t=clamp((e-(i?.05:0))/.22),th
 /* the clip: note and sticker slap on once it is in view */
 const fold=$('#fold'),vsAfter=$('.vs-after');let lastFold=-1;
 function layoutFold(){lastFold=-1;}
-function foldFrame(){const p=RM.matches?1:clamp((innerHeight*.86-(Y.fold-scrollY))/(innerHeight*.5));const op=p>.45;if(op===(lastFold>.45))return;lastFold=p;fold.classList.toggle('open',op);vsAfter.classList.toggle('open',op);}
+function foldFrame(){return;const p=RM.matches?1:clamp((innerHeight*.86-(Y.fold-scrollY))/(innerHeight*.5));const op=p>.45;if(op===(lastFold>.45))return;lastFold=p;fold.classList.toggle('open',op);vsAfter.classList.toggle('open',op);}
 
 /* pop-up book headers (ref: pop-up castle) */
 const pops=$$('.popup');
