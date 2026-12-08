@@ -117,6 +117,15 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 @media (max-width:760px){.gs,.gs:nth-child(even){flex-basis:84vw;grid-template-columns:1fr;align-content:start;gap:14px;padding:16px;rotate:0deg}.gs img{order:-1;max-height:none}.gt b{font-size:20px}.gh{padding-right:76px}}
 @media (prefers-reduced-motion:reduce){dialog.gal[open]{animation:none}}
 </style>
+<style>.totop{position:fixed;right:clamp(14px,2.2vw,32px);bottom:clamp(14px,2.2vw,32px);z-index:61;display:grid;justify-items:center;gap:4px;padding:10px 10px 8px;background:var(--ink);color:#FFF6EA;text-decoration:none;box-shadow:4px 5px 0 #0005;rotate:-4deg;opacity:0;translate:0 30px;pointer-events:none;transition:opacity .2s steps(2),translate .25s steps(3),rotate .18s steps(3)}
+.totop.on{opacity:1;translate:0 0;pointer-events:auto}
+.totop .ar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:var(--ink)}
+.totop .ar svg{width:22px;height:22px}
+.totop b{font:800 13px/1 var(--scrap);letter-spacing:.04em}
+.totop:hover{rotate:0deg}.totop:hover .ar svg{translate:0 -3px}
+.totop:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media (max-width:760px){.totop{bottom:96px;right:12px;padding:8px 8px 6px}.totop .ar{width:34px;height:34px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a>
@@ -143,10 +152,9 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 
 <!-- ============ HERO + RIP into VS ============ -->
 <style>
-.rip{position:relative}
-.stage{position:relative}
-.stage>.layer{position:relative}
-.stage>.hero{min-height:100svh}
+.rip{position:relative;height:200svh}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.stage>.layer{position:absolute;inset:0}
 .hero{z-index:2;display:grid;place-items:center;padding:84px var(--pad) 30px;padding-bottom:calc(100lvh - 100svh + 30px);text-align:center;overflow:visible!important;will-change:transform;backface-visibility:hidden}
 .hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:clamp(40px,5vw,70px);background:inherit;-webkit-mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;filter:drop-shadow(0 8px 6px #0007);pointer-events:none}
 .hero-copy{position:relative;z-index:4;width:min(100%,900px)}
@@ -232,7 +240,8 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .under .bst.pt{left:calc(50% - min(44vw,560px));top:calc(50% + clamp(20px,4vw,60px));rotate:-14deg}
 .under .bst.mg{right:calc(50% - min(44vw,560px));top:calc(50% - clamp(150px,16vw,230px));rotate:10deg}
 @media (max-width:640px){.under .bst{width:30vw}.under .bst.pt{left:4vw;top:calc(50% + 70px)}.under .bst.mg{right:4vw;top:calc(50% - 190px)}}
-.under{z-index:1;display:grid;place-items:center;align-content:center;padding:90px var(--pad) 40px;text-align:center}
+.under{z-index:1;display:grid;place-items:center;align-content:end;padding:90px var(--pad) clamp(40px,9vh,110px);text-align:center}
+.uhead{translate:0 calc((1 - var(--sp,1)) * 30vh);opacity:var(--sp,1)}
 .strip{position:relative;padding:clamp(20px,3vw,36px) clamp(26px,5vw,70px) clamp(18px,2.6vw,30px);background:var(--paper) url(img/c/paper.webp) center/500px;color:var(--ink);translate:0 calc((1 - var(--sp,1)) * 70vh);rotate:calc((1 - var(--sp,1)) * 6deg - 1.5deg)}
 .strip::before{content:"";position:absolute;left:0;right:0;top:-30px;height:32px;transform:scaleY(-1);background:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x}
 .strip h2{font:700 clamp(36px,6.6vw,100px)/1.05 var(--tech)}
@@ -247,6 +256,11 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 </style>
 <div class="rip" id="top">
   <div class="stage">
+    <section class="layer under dark" aria-labelledby="level-title">
+      <img decoding="async" class="bst mg" src="img/h/st-mega.webp" alt="" width="420" height="360"><img decoding="async" class="bst pt" src="img/h/st-point2.webp" alt="" width="420" height="372">
+      <div class="uhead"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
+    <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
+    </section>
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="kicker" data-ransom aria-label="AI KICKSTARTER 3">AI KICKSTARTER 3</p>
@@ -284,7 +298,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 
 <!-- ============ LEVELS: a staircase of 5 paper strips, every level readable at a glance. Strips climb in one by one when the section comes into view ============ -->
 <style>
-#level{padding:clamp(100px,12vw,150px) 0 clamp(80px,10vw,130px)}
+#level{padding:clamp(10px,2vw,30px) 0 clamp(80px,10vw,130px)}
 .eyebrow{position:relative;z-index:1;margin-bottom:clamp(14px,1.6vw,22px);font:700 clamp(16px,1.5vw,20px)/1.7 var(--body);letter-spacing:.02em;color:var(--orange)}
 .lv-lead{margin-top:2px;font:500 clamp(16px,1.5vw,19px)/1.4 var(--body);color:#9b938a}
 .stair{position:relative;display:grid;gap:12px;max-width:920px;margin:clamp(44px,5vw,64px) auto 0;padding:0;list-style:none}
@@ -348,10 +362,9 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.nb:not([hidden]){animation:none}}
 
 </style>
-<section class="dark" id="level" aria-labelledby="level-title">
+<section class="dark" id="level" aria-label="ทักษะที่โคตรจำเป็น">
   <div class="wrap">
-    <div class="c"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
-    <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
+    
     <div class="lvgrid"><div>
     <ol class="stair" id="stair">
               <li><button type="button" class="lv" style="--w:66%;--d:0" data-i="0" aria-expanded="true" aria-controls="lvnote"><strong>ใช้เครื่องมือให้ตรงกับงาน</strong><span>คิดไอเดียใช้แชต AI เขียนโค้ดใช้ Agent ทำภาพใช้ AI สร้างภาพ</span></button></li>
@@ -880,6 +893,7 @@ footer a{color:var(--paper)}
 </main>
 
 <footer class="seam dark"><div class="wrap"><p>ภาพประกอบทำจากมาสคอต Hamster Hub ภาพที่สร้างด้วย AI และภาพหน้าจอผลงานจริง โลโก้ 3 พระจอมใช้เพื่ออ้างถึงเท่านั้น ค่ายไม่ได้จัดร่วมกับมหาวิทยาลัย</p><p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p></div></footer>
+<a class="totop" href="#top" aria-label="กลับขึ้นบนสุด"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><b>บนสุด</b></a>
 <div class="bar"><div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. 2569</small></div><a class="pbtn cta" href="#register">สมัคร<span class="pr">190.-</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 
 <script>
@@ -990,13 +1004,13 @@ let BX={l:0,t:0,w:1,h:1};function tickRibbon(now){if(!ROUTE.length)return;pts.le
   const d=ribPath();rib.setAttribute('d',d);fib.setAttribute('d',d);mp.setAttribute('d',d);}
 
 /* rip the hero away: the page is masked by a real torn edge, white fibres on top (ref: Niccolò Miranda) */
-const rip=$('#top'),stage=$('.stage',rip);let flT=null,flB=null,FOLDS=[],lastRip=-1,torn=false,heroB=null,fibT=null,fibB=null,shT=null,shB=null;
+const rip=$('#top'),strip=null,stage=$('.stage',rip),under=$('.under',rip);let flT=null,flB=null,FOLDS=[],lastRip=-1,torn=false,heroB=null,fibT=null,fibB=null,shT=null,shB=null;
 /* the bottom half of the torn page is a copy of the hero; each half is clipped along the same ragged line and gets a band of white fibres */
 const noID=el=>{el.removeAttribute('id');$$('[id]',el).forEach(x=>x.removeAttribute('id'));return el;};
 function fibSvg(W,H,band,top){const f=mk('svg',{class:'tearfib',viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none','aria-hidden':'true'});
   if(top)f.append(mk('defs',{})),f.firstChild.append((()=>{const fl=mk('filter',{id:'fFib',x:'-5%',y:'-50%',width:'110%',height:'200%'});fl.append(mk('feTurbulence',{type:'fractalNoise',baseFrequency:'.9 .35',numOctaves:'2',seed:'3',result:'n'}),mk('feDisplacementMap',{in:'SourceGraphic',in2:'n',scale:'11'}));return fl;})(),(()=>{const fl=mk('filter',{id:'fFib2',x:'-5%',y:'-80%',width:'110%',height:'260%'});fl.append(mk('feTurbulence',{type:'fractalNoise',baseFrequency:'1.6 .2',numOctaves:'2',seed:'9',result:'n'}),mk('feDisplacementMap',{in:'SourceGraphic',in2:'n',scale:'26'}));return fl;})());
   f.append(mk('path',{d:band,fill:'#E9E3D6',filter:'url(#fFib2)',opacity:'.75'}),mk('path',{d:band,fill:'#FBFAF6',filter:'url(#fFib)'}));return f;}
-function layoutTear(){return;fibT&&fibT.remove();heroB&&heroB.remove();
+function layoutTear(){if(RM.matches)return;fibT&&fibT.remove();heroB&&heroB.remove();
   const H=hero.getBoundingClientRect(),W=H.width,Ht=H.height,hk=$('.hook',hero).getBoundingClientRect(),hb=box.getBoundingClientRect();
   const y0=Math.min(hk.top-H.top-Math.max(24,(hk.top-hb.bottom)*.55),Ht*.8);let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
   const n=Math.max(40,Math.round(W/11)),line=[];let tongue=0;for(let i=0;i<=n;i++){const x=W*i/n,t=r(),u=r();if(tongue<=0&&t<.07)tongue=3+Math.floor(u*5);const tg=tongue>0?-Math.sin(Math.PI*tongue/6)*(8+u*10):0;tongue--;line.push([x,y0+Math.sin(i*.19+1)*7+Math.sin(i*.61)*3.5+(r()-.5)*7+tg-(i/n)*Math.min(26,Ht*.028)]);}
@@ -1027,7 +1041,7 @@ function layoutTear(){return;fibT&&fibT.remove();heroB&&heroB.remove();
   shB=mk('svg',{class:'tearsh',viewBox:`0 0 ${W} ${Ht}`,'aria-hidden':'true'});shB.append(mk('polygon',{points:`-60,${line[0][1]} ${ptsT} ${W+60},${line[n][1]} ${W+60},${Ht+400} -60,${Ht+400}`,fill:'#000',opacity:'.45',transform:'translate(0 -6)',style:'filter:blur(10px)'}));
   under.after(shT,shB);heroB.after(flT,flB);torn=false;hero.style.clipPath='';lastRip=-1;}
 function setTorn(on){if(on===torn||!heroB)return;torn=on;if(on){const c=$$('.hl-svg>path',heroB),d=rib.getAttribute('d')||'';c.forEach(x=>x.setAttribute('d',d));const m=$('.hl-svg mask path',heroB);m&&m.setAttribute('d',d);}hero.style.clipPath=on?'var(--clipT)':'';}
-function ripFrame(){return;const span=Y.ripH-innerHeight;const p=RM.matches?0:clamp((scrollY-Y.rip)/span);if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
+function ripFrame(){const span=Y.ripH-innerHeight;const p=RM.matches?0:clamp((scrollY-Y.rip)/span);if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
   const e=clamp((p-.12)/.5),s=clamp((p-.2)/.4);const ee=e*e*(3-2*e);setTorn(e>0);
   if(e<=0){hero.style.transform='none';if(heroB)heroB.style.transform='none';if(shT){shT.style.transform=shB.style.transform='none';}}
   else{const d=ee*innerHeight*.78,tT=`translate3d(${(-ee*14).toFixed(1)}px,${(-d-ee*30).toFixed(1)}px,0) rotate(${(-ee*4.2).toFixed(2)}deg)`,tB=`translate3d(${(ee*10).toFixed(1)}px,${(d+ee*innerHeight*.3).toFixed(1)}px,0) rotate(${(ee*3).toFixed(2)}deg)`;
@@ -1094,7 +1108,7 @@ const vis={top:true};const vio=new IntersectionObserver(es=>es.forEach(e=>{vis[e
 [[rip,'top'],[rd,'rd'],[$('#tracks'),'pop'],[fold,'fold']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
 if(!FINE.matches){$('#ragNoise').setAttribute('numOctaves','1');document.documentElement.classList.add('touch');}
 let ribTick=0;
-let started=false;function frame(now){if(vis.top)swapFrame(now);if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.rd)roadFrame();requestAnimationFrame(frame);}
+let started=false;function frame(now){if(vis.top){if(!torn&&lastRip<.15){swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.rd)roadFrame();requestAnimationFrame(frame);}
 /* phones: the title block sits exactly midway between the kicker and the details */
 function centerHead(){box.style.marginTop=box.style.marginBottom='';layoutHeadline();if(innerWidth>860)return;
   const k=$('.kicker',hero).getBoundingClientRect(),tp=tapeG.getBoundingClientRect(),tx=ink.getBoundingClientRect(),sw=swap.getBoundingClientRect(),hk=$('.hook',hero).getBoundingClientRect();
@@ -1209,5 +1223,9 @@ new IntersectionObserver(([e])=>{document.body.classList.toggle('reg-in',e.isInt
  });
  $$('[data-gal]').forEach(th=>{const d=document.getElementById(th.dataset.gal);$$('.gopen',th).forEach(el=>el.addEventListener('click',()=>d._open(+el.dataset.i||0)));});}
 </script>
+<script>{const t=document.querySelector('.totop'),reg=document.getElementById('register');
+const up=()=>t.classList.toggle('on',reg.getBoundingClientRect().top<innerHeight*.5);
+addEventListener('scroll',up,{passive:true});up();
+t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});}</script>
 </body>
 </html>
