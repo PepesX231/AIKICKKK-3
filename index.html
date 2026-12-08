@@ -157,11 +157,11 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .hl-svg .w{font-family:"Kanit",sans-serif;font-weight:800}
 .hl-svg .tp{font-family:"Kanit",sans-serif;font-weight:700}
 .swap{position:absolute;left:0;top:0;width:var(--cw,300px);height:var(--ch,150px);z-index:5}
-.card{position:absolute;inset:0;display:grid;place-items:center;-webkit-mask:url(img/h/sheet.webp) center/100% 100%;mask:url(img/h/sheet.webp) center/100% 100%;will-change:transform,opacity}
+.card{position:absolute;inset:0;display:grid;place-items:center;clip-path:polygon(1% 3%,12% 0,24% 2%,37% 0,49% 2.5%,62% .5%,75% 2%,87% 0,99% 2%,100% 15%,98.5% 30%,100% 46%,98.6% 62%,100% 78%,98.8% 92%,100% 99%,88% 100%,75% 98%,62% 100%,50% 98.2%,37% 100%,24% 98%,12% 100%,0 98%,1.4% 84%,0 68%,1.2% 52%,0 36%,1.5% 20%,0 8%);will-change:transform,opacity}
 .card.game{background:linear-gradient(#2a47e0,#2a47e0),url(img/h/sheet.webp) center/100% 100%;background-blend-mode:multiply}
 .card.game .cw{color:#FFF6E8}.card.game .hearts u{background:#FFF6E8}.card.game .start{color:#FFF6E8}
 .card.web{background:url(img/h/sheet.webp) center/100% 100%}
-.swap::before{content:"";position:absolute;inset:6% 2% -4% 4%;background:#1a1a1a;opacity:.22;-webkit-mask:url(img/h/sheet.webp) center/100% 100%;mask:url(img/h/sheet.webp) center/100% 100%;opacity:var(--sh,.22);rotate:var(--sr,0deg);transition:none}
+.swap::before{content:"";position:absolute;inset:6% 2% -4% 4%;background:#1a1a1a;opacity:.22;clip-path:polygon(1% 3%,12% 0,24% 2%,37% 0,49% 2.5%,62% .5%,75% 2%,87% 0,99% 2%,100% 15%,98.5% 30%,100% 46%,98.6% 62%,100% 78%,98.8% 92%,100% 99%,88% 100%,75% 98%,62% 100%,50% 98.2%,37% 100%,24% 98%,12% 100%,0 98%,1.4% 84%,0 68%,1.2% 52%,0 36%,1.5% 20%,0 8%);opacity:var(--sh,.22);rotate:var(--sr,0deg);transition:none}
 .cw{font:800 calc(var(--ch) * .56)/1.3 "Kanit",sans-serif;color:var(--ink);translate:0 2%}
 .card.web .cw{translate:0 10%;color:#E55A00}
 .swap{rotate:-3deg}
