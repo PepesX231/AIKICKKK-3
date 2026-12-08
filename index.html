@@ -1073,14 +1073,11 @@ function layoutTear(){if(RM.matches)return;fibT&&fibT.remove();heroB&&heroB.remo
   const y0=Math.min(hk.top-H.top-Math.max(24,(hk.top-hb.bottom)*.55),Ht*.8);let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
   const n=Math.max(40,Math.round(W/11)),line=[];let tongue=0;for(let i=0;i<=n;i++){const x=W*i/n,t=r(),u=r();if(tongue<=0&&t<.07)tongue=3+Math.floor(u*5);const tg=tongue>0?-Math.sin(Math.PI*tongue/6)*(8+u*10):0;tongue--;line.push([x,y0+Math.sin(i*.19+1)*7+Math.sin(i*.61)*3.5+(r()-.5)*7+tg-(i/n)*Math.min(26,Ht*.028)]);}
   const L=line.map(q=>`${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`);
-  /* folded corners: top half's left corner folds up, bottom half's right corner folds down */
-  const fw=Math.min(W*(W<700?.3:.2),300),fh=Math.min(Ht*.09,W<700?56:84);
-  let k1=line.findIndex(q=>q[0]>=fw);const A1=[0,line[0][1]-fh],B1=line[k1];
-  let k2=line.findIndex(q=>q[0]>=W-fw*.85);const A2=[W,line[n][1]+fh*.8],B2=line[k2];
-  const yAt=(A,B,x)=>A[1]+(B[1]-A[1])*(x-A[0])/(B[0]-A[0]),P=q=>`${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`;
-  hero.style.setProperty('--clipT',`polygon(-200px -3000px,${W+200}px -3000px,${W+200}px ${line[n][1].toFixed(1)}px,${line.slice(k1).reverse().map(P).join(',')},-200px ${yAt(A1,B1,-200).toFixed(1)}px)`);
-  const clipB=`polygon(-200px ${line[0][1].toFixed(1)}px,${line.slice(0,k2+1).map(P).join(',')},${W+200}px ${yAt(B2,A2,W+200).toFixed(1)}px,${W+200}px ${Ht+3000}px,-200px ${Ht+3000}px)`;
-  FOLDS=[{A:A1,B:B1,pts:[A1,...line.slice(0,k1+1)],edge:line.slice(0,k1+1),dir:1},{A:A2,B:B2,pts:[...line.slice(k2),A2],edge:line.slice(k2),dir:-1}];
+  /* Two continuous torn edges, without detached triangular corner flaps. */
+  const P=q=>`${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`;
+  hero.style.setProperty('--clipT',`polygon(-200px -3000px,${W+200}px -3000px,${W+200}px ${line[n][1].toFixed(1)}px,${line.slice().reverse().map(P).join(',')},-200px ${line[0][1].toFixed(1)}px)`);
+  const clipB=`polygon(-200px ${line[0][1].toFixed(1)}px,${line.map(P).join(',')},${W+200}px ${line[n][1].toFixed(1)}px,${W+200}px ${Ht+3000}px,-200px ${Ht+3000}px)`;
+  FOLDS=[];
   const bandT='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.slice().reverse().map(q=>`${q[0].toFixed(1)} ${(q[1]-8-r()*20).toFixed(1)}`).join(' L')+'Z';
   const bandB='M'+line.map(q=>`${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')+' L'+line.slice().reverse().map(q=>`${q[0].toFixed(1)} ${(q[1]+5+r()*10).toFixed(1)}`).join(' L')+'Z';
   heroB=noID(hero.cloneNode(true));heroB.classList.add('heroB');heroB.removeAttribute('aria-labelledby');heroB.setAttribute('aria-hidden','true');heroB.style.cssText=`--clipB:${clipB}`;
