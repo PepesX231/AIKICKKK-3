@@ -2,6 +2,10 @@
 
 ## Latest status — 9 December 2026
 
+- Latest refinement: darker blue torn-paper controls with layered edge shadows and a pressed state; enlarged plain 190 retained. Supplied Downloads/AIKick3_NoAIvsAI_Draft11.mp4 has the same SHA-256 as the project clip.
+- Comparison clip has autoplay disabled initially and starts at time 0. Playback is attempted with sound only after the hero tear reveals the phone and at least 65% of the video is within the viewport. If audible autoplay is blocked, the button says เล่นคลิปพร้อมเสียง and a click starts audible playback. Leaving the scene or hiding the tab pauses it; re-entering resumes. Reduced-motion users start explicitly.
+- Browser verified paused/time=0 on initial hero, audible click playback, advancing playback after re-entry, and pause when returning to scroll 0. Mobile had no horizontal overflow and no console errors were observed. This refinement is local only, pending a new explicit Push it.
+
 - Prior hand-clearance and supplied comparison-video changes were pushed to both main and gh-pages at 3585229. GitHub Pages deployment succeeded and the live HTML and 15,128,871-byte video returned HTTP 200.
 - New local revision: blue enrollment, gallery and detail controls with clear borders and shadows; plain contrasting 190 with no black badge; substantially larger phone; explicit sound toggle that unmutes and plays on click. Pause the comparison when it leaves view.
 - Browser checked at 1400x900, 1250x620, 862x900, 375x812 and 320x610: no horizontal overflow; phone fits within the comparison viewport. Gallery and day-detail buttons open their dialogs. Sound toggle produced muted=false, paused=false and readyState=4. No console errors observed.
