@@ -143,9 +143,10 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 
 <!-- ============ HERO + RIP into VS ============ -->
 <style>
-.rip{position:relative;height:230svh}
-.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
-.stage>.layer{position:absolute;inset:0}
+.rip{position:relative}
+.stage{position:relative}
+.stage>.layer{position:relative}
+.stage>.hero{min-height:100svh}
 .hero{z-index:2;display:grid;place-items:center;padding:84px var(--pad) 30px;padding-bottom:calc(100lvh - 100svh + 30px);text-align:center;overflow:visible!important;will-change:transform;backface-visibility:hidden}
 .hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:clamp(40px,5vw,70px);background:inherit;-webkit-mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;filter:drop-shadow(0 8px 6px #0007);pointer-events:none}
 .hero-copy{position:relative;z-index:4;width:min(100%,900px)}
@@ -246,14 +247,6 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 </style>
 <div class="rip" id="top">
   <div class="stage">
-    <section class="layer under dark" aria-labelledby="vs-title">
-      <img decoding="async" class="bst mg" src="img/h/st-mega.webp" alt="" width="420" height="360">
-      <img decoding="async" class="bst pt" src="img/h/st-point2.webp" alt="" width="420" height="372">
-      <div class="strip" id="vsStrip">
-        <h2 id="vs-title">ไม่ใช้ AI <span class="vs">vs</span> ใช้ AI</h2>
-      </div>
-      <div class="scroll-cue under-cue" aria-hidden="true"><svg viewBox="0 0 40 64"><path class="ar" d="M20 4v44M7 36l13 15 13-15"/></svg></div>
-    </section>
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="kicker" data-ransom aria-label="AI KICKSTARTER 3">AI KICKSTARTER 3</p>
@@ -289,55 +282,10 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
   </div>
 </div>
 
-<!-- ============ VS ============ -->
-<style>
-#vs{padding:clamp(40px,6vw,70px) 0 clamp(90px,12vw,160px)}
-
-.frame{position:relative;padding:10px 10px 0;background:#fff url(img/c/paper.webp) center/400px;color:var(--ink);box-shadow:4px 7px 0 #0006}
-
-.frame .clip{position:absolute;top:-24px;left:50%;width:120px;translate:-50% 0;rotate:90deg;transform-origin:center;pointer-events:none}
-.frame .clip{width:110px;rotate:0deg;top:-30px}
-.slot{position:relative;display:grid;place-items:center;align-content:center;gap:8px;aspect-ratio:16/9;background:#2b2724 radial-gradient(#ffffff12 1px,transparent 1.4px) 0 0/5px 5px;color:#D8D2C6;font-size:14px;text-align:center;overflow:hidden}
-.slot::before{content:"";width:46px;height:46px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%23FF6B00'/%3E%3C/svg%3E") center/26px no-repeat}
-.slot.has-media{display:block}.slot.has-media::before{content:none}.slot.has-media :is(video,img){width:100%;height:100%;object-fit:cover}
-.frame figcaption{display:flex;justify-content:space-between;gap:8px;padding:10px 4px 12px;font:700 16px var(--scrap)}
-.frame figcaption span{font:400 16px var(--hand);color:#6a635b}
-.frame.one{max-width:920px;margin:clamp(30px,4vw,50px) auto 0;rotate:-.8deg}
-.frame.one .clip{width:150px;top:-40px}
-.frame.one figcaption{font-size:clamp(17px,1.8vw,22px)}
-/* the comparison clip, with the note and a sticker slapped on when it comes into view */
-.fold{position:relative;max-width:940px;margin:0 auto}
-.fold .frame.one{width:calc(100% - 14px);max-width:none;margin:0 auto;rotate:-.8deg}
-.fst{position:absolute;height:auto;filter:drop-shadow(3px 6px 0 #0006);pointer-events:none;z-index:4}
-.fst.pc{width:clamp(100px,12vw,170px);right:-2%;bottom:-10%;rotate:6deg}
-.fst.ham{width:clamp(80px,9vw,130px);right:1%;top:calc(var(--tab) - 30px);rotate:8deg}
-.slip{position:relative;z-index:2;width:fit-content;max-width:92%;margin:18px auto 0 6%;padding:.4em 1em .5em;background:#F6F0E4 url(img/c/paper.webp) center/300px;color:var(--ink);font:400 clamp(22px,2.8vw,38px)/1.25 var(--hand);rotate:2.5deg;box-shadow:3px 6px 0 #0006}
-.slip::before{content:"";position:absolute;top:-14px;left:50%;width:84px;height:26px;translate:-50% 0;background:url(img/h/tape.webp) center/100% 100%;rotate:-4deg}
-.js .fold .fst,.js .vs-after .slip{opacity:0;scale:1.6;transition:opacity .2s steps(2),scale .45s steps(5,end)}
-.js .fold.open .fst,.js .vs-after.open .slip{opacity:1;scale:1}
-.js .fold.open .fst.pc{transition-delay:.1s}.js .vs-after.open .slip{transition-delay:.2s}
-@media (max-width:640px){.slip{margin:36px auto 0 2%;font-size:22px}.fst.pc{width:22vw;bottom:-14%}.fst.ham{width:20vw}}
-@media (max-width:640px){.frame figcaption{flex-direction:column;gap:0;font-size:14px}}
-</style>
-<section class="dark" id="vs" aria-label="เปรียบเทียบผลงาน ไม่ใช้ AI กับใช้ AI">
-  <div class="wrap">
-    <div class="vsrow">
-      <div class="fold phset" id="fold">
-        <figure class="ph">
-          <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
-          <img loading="lazy" decoding="async" class="phimg" src="img/h/phone.webp" alt="" width="520" height="1008">
-          <img loading="lazy" decoding="async" class="pharm" src="img/h/arm-flat.webp" alt="" width="957" height="824">
-          <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
-        </figure>
-      </div>
-      <div class="vs-after"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ LEVELS: a staircase of 5 paper strips, every level readable at a glance. Strips climb in one by one when the section comes into view ============ -->
 <style>
 #level{padding:clamp(100px,12vw,150px) 0 clamp(80px,10vw,130px)}
+.eyebrow{position:relative;z-index:1;margin-bottom:clamp(14px,1.6vw,22px);font:700 clamp(16px,1.5vw,20px)/1.7 var(--body);letter-spacing:.02em;color:var(--orange)}
 .lv-lead{margin-top:2px;font:500 clamp(16px,1.5vw,19px)/1.4 var(--body);color:#9b938a}
 .stair{position:relative;display:grid;gap:12px;max-width:920px;margin:clamp(44px,5vw,64px) auto 0;padding:0;list-style:none}
 .lv{position:relative;display:grid;grid-template-columns:1fr;align-items:center;width:var(--w);padding:14px 40px 15px 20px;background:#D8CFC0 url(img/c/paper.webp) center/400px;background-blend-mode:multiply;color:var(--ink);clip-path:polygon(0 0,100% 0,97.5% 22%,100% 45%,96.5% 66%,100% 86%,98% 100%,0 100%)}
@@ -400,9 +348,9 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.nb:not([hidden]){animation:none}}
 
 </style>
-<section class="dark seam" id="level" aria-labelledby="level-title">
+<section class="dark" id="level" aria-labelledby="level-title">
   <div class="wrap">
-    <div class="c"><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
+    <div class="c"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
     <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
     <div class="lvgrid"><div>
     <ol class="stair" id="stair">
@@ -427,6 +375,53 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
     </div></div>
   </div>
 </section>
+
+<!-- ============ VS ============ -->
+<style>
+#vs{padding:clamp(40px,6vw,70px) 0 clamp(90px,12vw,160px)}
+
+.frame{position:relative;padding:10px 10px 0;background:#fff url(img/c/paper.webp) center/400px;color:var(--ink);box-shadow:4px 7px 0 #0006}
+
+.frame .clip{position:absolute;top:-24px;left:50%;width:120px;translate:-50% 0;rotate:90deg;transform-origin:center;pointer-events:none}
+.frame .clip{width:110px;rotate:0deg;top:-30px}
+.slot{position:relative;display:grid;place-items:center;align-content:center;gap:8px;aspect-ratio:16/9;background:#2b2724 radial-gradient(#ffffff12 1px,transparent 1.4px) 0 0/5px 5px;color:#D8D2C6;font-size:14px;text-align:center;overflow:hidden}
+.slot::before{content:"";width:46px;height:46px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%23FF6B00'/%3E%3C/svg%3E") center/26px no-repeat}
+.slot.has-media{display:block}.slot.has-media::before{content:none}.slot.has-media :is(video,img){width:100%;height:100%;object-fit:cover}
+.frame figcaption{display:flex;justify-content:space-between;gap:8px;padding:10px 4px 12px;font:700 16px var(--scrap)}
+.frame figcaption span{font:400 16px var(--hand);color:#6a635b}
+.frame.one{max-width:920px;margin:clamp(30px,4vw,50px) auto 0;rotate:-.8deg}
+.frame.one .clip{width:150px;top:-40px}
+.frame.one figcaption{font-size:clamp(17px,1.8vw,22px)}
+/* the comparison clip, with the note and a sticker slapped on when it comes into view */
+.fold{position:relative;max-width:940px;margin:0 auto}
+.fold .frame.one{width:calc(100% - 14px);max-width:none;margin:0 auto;rotate:-.8deg}
+.fst{position:absolute;height:auto;filter:drop-shadow(3px 6px 0 #0006);pointer-events:none;z-index:4}
+.fst.pc{width:clamp(100px,12vw,170px);right:-2%;bottom:-10%;rotate:6deg}
+.fst.ham{width:clamp(80px,9vw,130px);right:1%;top:calc(var(--tab) - 30px);rotate:8deg}
+.slip{position:relative;z-index:2;width:fit-content;max-width:92%;margin:18px auto 0 6%;padding:.4em 1em .5em;background:#F6F0E4 url(img/c/paper.webp) center/300px;color:var(--ink);font:400 clamp(22px,2.8vw,38px)/1.25 var(--hand);rotate:2.5deg;box-shadow:3px 6px 0 #0006}
+.slip::before{content:"";position:absolute;top:-14px;left:50%;width:84px;height:26px;translate:-50% 0;background:url(img/h/tape.webp) center/100% 100%;rotate:-4deg}
+.js .fold .fst,.js .vs-after .slip{opacity:0;scale:1.6;transition:opacity .2s steps(2),scale .45s steps(5,end)}
+.js .fold.open .fst,.js .vs-after.open .slip{opacity:1;scale:1}
+.js .fold.open .fst.pc{transition-delay:.1s}.js .vs-after.open .slip{transition-delay:.2s}
+@media (max-width:640px){.slip{margin:36px auto 0 2%;font-size:22px}.fst.pc{width:22vw;bottom:-14%}.fst.ham{width:20vw}}
+@media (max-width:640px){.frame figcaption{flex-direction:column;gap:0;font-size:14px}}
+</style>
+<section class="dark" id="vs" aria-label="เปรียบเทียบผลงาน ไม่ใช้ AI กับใช้ AI">
+  <div class="wrap">
+    <div class="vsrow">
+      <div class="fold phset" id="fold">
+        <figure class="ph">
+          <div class="slot" data-video="">คลิปเปรียบเทียบจะขึ้นที่นี่</div>
+          <img loading="lazy" decoding="async" class="phimg" src="img/h/phone.webp" alt="" width="520" height="1008">
+          <img loading="lazy" decoding="async" class="pharm" src="img/h/arm-flat.webp" alt="" width="957" height="824">
+          <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
+        </figure>
+      </div>
+      <div class="vs-after"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
+    </div>
+  </div>
+</section>
+
 
 <!-- ============ TRACKS: one paper card per track. A taped polaroid plays a real clip of a senior's work, 3 small polaroids switch the clip, then 3 days as torn strips and a note of what you take home ============ -->
 <style>
@@ -995,13 +990,13 @@ let BX={l:0,t:0,w:1,h:1};function tickRibbon(now){if(!ROUTE.length)return;pts.le
   const d=ribPath();rib.setAttribute('d',d);fib.setAttribute('d',d);mp.setAttribute('d',d);}
 
 /* rip the hero away: the page is masked by a real torn edge, white fibres on top (ref: Niccolò Miranda) */
-const rip=$('#top'),strip=$('#vsStrip'),stage=$('.stage',rip),under=$('.under',rip);let flT=null,flB=null,FOLDS=[],lastRip=-1,torn=false,heroB=null,fibT=null,fibB=null,shT=null,shB=null;
+const rip=$('#top'),stage=$('.stage',rip);let flT=null,flB=null,FOLDS=[],lastRip=-1,torn=false,heroB=null,fibT=null,fibB=null,shT=null,shB=null;
 /* the bottom half of the torn page is a copy of the hero; each half is clipped along the same ragged line and gets a band of white fibres */
 const noID=el=>{el.removeAttribute('id');$$('[id]',el).forEach(x=>x.removeAttribute('id'));return el;};
 function fibSvg(W,H,band,top){const f=mk('svg',{class:'tearfib',viewBox:`0 0 ${W} ${H}`,preserveAspectRatio:'none','aria-hidden':'true'});
   if(top)f.append(mk('defs',{})),f.firstChild.append((()=>{const fl=mk('filter',{id:'fFib',x:'-5%',y:'-50%',width:'110%',height:'200%'});fl.append(mk('feTurbulence',{type:'fractalNoise',baseFrequency:'.9 .35',numOctaves:'2',seed:'3',result:'n'}),mk('feDisplacementMap',{in:'SourceGraphic',in2:'n',scale:'11'}));return fl;})(),(()=>{const fl=mk('filter',{id:'fFib2',x:'-5%',y:'-80%',width:'110%',height:'260%'});fl.append(mk('feTurbulence',{type:'fractalNoise',baseFrequency:'1.6 .2',numOctaves:'2',seed:'9',result:'n'}),mk('feDisplacementMap',{in:'SourceGraphic',in2:'n',scale:'26'}));return fl;})());
   f.append(mk('path',{d:band,fill:'#E9E3D6',filter:'url(#fFib2)',opacity:'.75'}),mk('path',{d:band,fill:'#FBFAF6',filter:'url(#fFib)'}));return f;}
-function layoutTear(){if(RM.matches)return;fibT&&fibT.remove();heroB&&heroB.remove();
+function layoutTear(){return;fibT&&fibT.remove();heroB&&heroB.remove();
   const H=hero.getBoundingClientRect(),W=H.width,Ht=H.height,hk=$('.hook',hero).getBoundingClientRect(),hb=box.getBoundingClientRect();
   const y0=Math.min(hk.top-H.top-Math.max(24,(hk.top-hb.bottom)*.55),Ht*.8);let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
   const n=Math.max(40,Math.round(W/11)),line=[];let tongue=0;for(let i=0;i<=n;i++){const x=W*i/n,t=r(),u=r();if(tongue<=0&&t<.07)tongue=3+Math.floor(u*5);const tg=tongue>0?-Math.sin(Math.PI*tongue/6)*(8+u*10):0;tongue--;line.push([x,y0+Math.sin(i*.19+1)*7+Math.sin(i*.61)*3.5+(r()-.5)*7+tg-(i/n)*Math.min(26,Ht*.028)]);}
@@ -1032,7 +1027,7 @@ function layoutTear(){if(RM.matches)return;fibT&&fibT.remove();heroB&&heroB.remo
   shB=mk('svg',{class:'tearsh',viewBox:`0 0 ${W} ${Ht}`,'aria-hidden':'true'});shB.append(mk('polygon',{points:`-60,${line[0][1]} ${ptsT} ${W+60},${line[n][1]} ${W+60},${Ht+400} -60,${Ht+400}`,fill:'#000',opacity:'.45',transform:'translate(0 -6)',style:'filter:blur(10px)'}));
   under.after(shT,shB);heroB.after(flT,flB);torn=false;hero.style.clipPath='';lastRip=-1;}
 function setTorn(on){if(on===torn||!heroB)return;torn=on;if(on){const c=$$('.hl-svg>path',heroB),d=rib.getAttribute('d')||'';c.forEach(x=>x.setAttribute('d',d));const m=$('.hl-svg mask path',heroB);m&&m.setAttribute('d',d);}hero.style.clipPath=on?'var(--clipT)':'';}
-function ripFrame(){const span=Y.ripH-innerHeight;const p=RM.matches?0:clamp((scrollY-Y.rip)/span);if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
+function ripFrame(){return;const span=Y.ripH-innerHeight;const p=RM.matches?0:clamp((scrollY-Y.rip)/span);if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
   const e=clamp((p-.12)/.5),s=clamp((p-.2)/.4);const ee=e*e*(3-2*e);setTorn(e>0);
   if(e<=0){hero.style.transform='none';if(heroB)heroB.style.transform='none';if(shT){shT.style.transform=shB.style.transform='none';}}
   else{const d=ee*innerHeight*.78,tT=`translate3d(${(-ee*14).toFixed(1)}px,${(-d-ee*30).toFixed(1)}px,0) rotate(${(-ee*4.2).toFixed(2)}deg)`,tB=`translate3d(${(ee*10).toFixed(1)}px,${(d+ee*innerHeight*.3).toFixed(1)}px,0) rotate(${(ee*3).toFixed(2)}deg)`;
@@ -1099,7 +1094,7 @@ const vis={top:true};const vio=new IntersectionObserver(es=>es.forEach(e=>{vis[e
 [[rip,'top'],[rd,'rd'],[$('#tracks'),'pop'],[fold,'fold']].forEach(([el,k])=>{if(el){el.dataset.v=k;vio.observe(el);}});
 if(!FINE.matches){$('#ragNoise').setAttribute('numOctaves','1');document.documentElement.classList.add('touch');}
 let ribTick=0;
-let started=false;function frame(now){if(vis.top){if(!torn&&lastRip<.15){swapFrame(now);}ripFrame();}if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.rd)roadFrame();requestAnimationFrame(frame);}
+let started=false;function frame(now){if(vis.top)swapFrame(now);if(vis.pop)popFrame();if(vis.fold)foldFrame();if(vis.rd)roadFrame();requestAnimationFrame(frame);}
 /* phones: the title block sits exactly midway between the kicker and the details */
 function centerHead(){box.style.marginTop=box.style.marginBottom='';layoutHeadline();if(innerWidth>860)return;
   const k=$('.kicker',hero).getBoundingClientRect(),tp=tapeG.getBoundingClientRect(),tx=ink.getBoundingClientRect(),sw=swap.getBoundingClientRect(),hk=$('.hook',hero).getBoundingClientRect();
