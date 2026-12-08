@@ -1,5 +1,12 @@
 # AI KICKSTARTER 3 — Codex handoff
 
+## Latest status — 9 December 2026
+
+- Prior hand-clearance and supplied comparison-video changes were pushed to both main and gh-pages at 3585229. GitHub Pages deployment succeeded and the live HTML and 15,128,871-byte video returned HTTP 200.
+- New local revision: blue enrollment, gallery and detail controls with clear borders and shadows; plain contrasting 190 with no black badge; substantially larger phone; explicit sound toggle that unmutes and plays on click. Pause the comparison when it leaves view.
+- Browser checked at 1400x900, 1250x620, 862x900, 375x812 and 320x610: no horizontal overflow; phone fits within the comparison viewport. Gallery and day-detail buttons open their dialogs. Sound toggle produced muted=false, paused=false and readyState=4. No console errors observed.
+- These new button/phone/audio changes are local only. The user has not issued another Push it for this revision. Earlier local-only statements below refer to the previous revision and are superseded by this status.
+
 Updated 2026-12-08 (Asia/Bangkok). Read this before editing.
 
 ## Start here

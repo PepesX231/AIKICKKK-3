@@ -149,7 +149,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 </style>
 <header class="topbar">
   <a class="brand" href="#hero"><img decoding="async" src="img/hamsterhub-logo.png" alt="" width="30" height="30">Hamster Hub</a>
-  <a class="pbtn cta topcta" id="topCta" href="#register">สมัครค่าย<span class="pr">190.-</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="pbtn cta topcta" id="topCta" href="#register">สมัครค่าย<span class="pr">190</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </header>
 
 <main id="main">
@@ -295,7 +295,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
         </div>
         <p class="hook">ได้<b>ผลงานยื่นพอร์ต</b> หรือ<b>ผลงานที่ใช้จริง</b></p>
         <p class="meta"><time datetime="2026-12-11">11–13 ธ.ค. 2569<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="scribble draw" d="M30 50 C 4 44, 2 14, 40 7 S 170 0, 194 22 S 180 58, 100 56 S 2 52, 8 28 S 60 2, 130 5"/></svg></time><span>สายเกม และ สายเว็บ</span></p>
-        <a class="pbtn cta" href="#register">สมัครค่าย<span class="pr">190.-</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="pbtn cta" href="#register">สมัครค่าย<span class="pr">190</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
       <svg class="hl-svg" id="hlSvg" aria-hidden="true">
         <defs>
@@ -894,6 +894,39 @@ footer a{color:var(--paper)}
 .tc-tx em svg{width:18px;height:18px;flex:none}
 @media (max-width:760px){.tcas-card{flex-wrap:wrap;align-items:flex-start}.tc-ph{width:150px;height:112px}.tc-seals{margin-left:0}.tc-seals img{width:min(19vw,76px)}.tc-tx{flex:1 1 100%}.tc-tx b{font-size:clamp(28px,8.5vw,40px)!important}}
 .fq .a a{font-weight:700;color:var(--ink);text-underline-offset:3px}
+/* Clear, consistent controls against the orange paper scenes. */
+.pbtn:not(.cream),.marion{color:#fff;rotate:0deg}
+.pbtn:not(.cream)::before,.marion::before{background:var(--blue);border:2px solid #142984;border-radius:10px;filter:none;box-shadow:0 5px 0 #101e65}
+.pbtn:not(.cream):hover::before,.marion:hover::before{background:#1931b8;box-shadow:0 7px 0 #101e65}
+.pbtn:focus-visible,.marion:focus-visible,.trk-more:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.pbtn::after{content:none}
+.cta .pr{padding:0;background:none;color:#ffe39c;rotate:0deg}
+.cta .ar{background:#fff;color:var(--blue)}
+.marion .mp{color:#ffe39c}
+.trk-more,.trk-zoom{background:var(--blue);color:#fff;border:2px solid #142984;border-radius:8px;box-shadow:0 4px 0 #101e65}
+.trk-more{min-height:46px;padding:11px 20px;font-size:17px}
+.trk-more:hover{background:#1931b8;translate:0 -2px}
+.trk-zoom{opacity:1;translate:0 0;padding:9px 12px;font-size:14px}
+.tc-tx em{background:var(--blue);border-radius:8px;box-shadow:0 4px 0 #101e65}
+#vs.under{padding:76px var(--pad) 20px}
+#vs.under .phset{width:min(44vw,calc((100svh - 110px) * .51587),460px);margin:0}
+.vsrow{gap:clamp(20px,4vw,64px)}
+.vsrow .vs-after{margin:0;max-width:43%}
+.vsrow .slip{white-space:normal;text-wrap:balance}
+.ph figcaption{left:50%;translate:-50% 0;top:0;font-size:clamp(15px,1.7vw,22px)}
+.clip-sound{position:absolute;z-index:4;bottom:2.6%;left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;min-height:40px;width:76%;padding:7px 10px;border:2px solid #fff;border-radius:8px;background:var(--blue);color:#fff;font:700 15px/1.2 var(--body);cursor:pointer;box-shadow:0 3px 0 #101e65}
+.clip-sound:hover{background:#1931b8}
+.clip-sound:focus-visible{outline:3px solid #ffe39c;outline-offset:3px}
+@media (max-width:760px){
+ #vs.under{padding:76px 12px 14px}
+ .vsrow{flex-direction:column-reverse;gap:14px}
+ #vs.under .phset{width:min(90vw,calc((100svh - 180px) * .51587),380px);margin:0}
+ .vsrow .vs-after{max-width:100%;margin:0}
+ .vsrow .slip{font-size:20px;padding:.3em .7em;rotate:-2deg}
+ .ph figcaption{top:1%;font-size:15px}
+ .clip-sound{font-size:14px;min-height:36px;bottom:2%}
+}
+@media (prefers-reduced-motion:reduce){#vs.under .phset{width:min(86vw,380px)}#vs.under{padding-block:80px}.vsrow{gap:24px}}
 </style>
 <section class="paper seam" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
@@ -905,7 +938,7 @@ footer a{color:var(--paper)}
 
 <footer class="seam dark"><div class="wrap"><p>ภาพประกอบทำจากมาสคอต Hamster Hub ภาพที่สร้างด้วย AI และภาพหน้าจอผลงานจริง โลโก้ 3 พระจอมใช้เพื่ออ้างถึงเท่านั้น ค่ายไม่ได้จัดร่วมกับมหาวิทยาลัย</p><p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p></div></footer>
 <a class="totop" href="#top" aria-label="กลับขึ้นบนสุด"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><b>บนสุด</b></a>
-<div class="bar"><div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. 2569</small></div><a class="pbtn cta" href="#register">สมัคร<span class="pr">190.-</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+<div class="bar"><div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. 2569</small></div><a class="pbtn cta" href="#register">สมัคร<span class="pr">190</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 
 <script>
 {
@@ -1145,7 +1178,16 @@ $$('[data-io],.meta').forEach(el=>io.observe(el));
 $$('.slot[data-video]').forEach(s=>{const src=s.dataset.video.trim();if(!src)return;
   const m=/\.(mp4|webm)$/i.test(src)?Object.assign(document.createElement('video'),{src,muted:true,loop:true,playsInline:true,autoplay:!RM.matches,controls:true,preload:'metadata'}):Object.assign(document.createElement('img'),{src,alt:'',loading:'lazy'});
   m.setAttribute('aria-label','คลิปเปรียบเทียบ ไม่ใช้ AI vs ใช้ AI');
-  s.classList.add('has-media');s.replaceChildren(m);});
+  s.classList.add('has-media');s.replaceChildren(m);
+  if(m.tagName==='VIDEO'){
+    const sound=document.createElement('button');sound.type='button';sound.className='clip-sound';
+    const syncSound=()=>{sound.textContent=m.muted?'เปิดเสียงคลิป':'ปิดเสียงคลิป';sound.setAttribute('aria-pressed',String(!m.muted));};
+    syncSound();m.addEventListener('volumechange',syncSound);
+    sound.addEventListener('click',()=>{m.muted=!m.muted;if(!m.muted){m.volume=1;m.play().catch(()=>{});}syncSound();});
+    s.parentElement.append(sound);
+    new IntersectionObserver(([e])=>{if(!e.isIntersecting)m.pause();else if(m.muted&&!RM.matches)m.play().catch(()=>{});},{threshold:.15}).observe(m);
+  }
+});
 
 /* detail sheets: a crumpled paper ball drops in, lands, then the same ball smoothly unfolds into the sheet (and crumples back on close) */
 {let opener=null;const RM=matchMedia('(prefers-reduced-motion:reduce)');const N=24,BALL=150;
