@@ -126,7 +126,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .totop:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 @media (max-width:760px){.totop{bottom:96px;right:12px;padding:8px 8px 6px}.totop .ar{width:34px;height:34px}}
 .stwrap{position:relative}
-.ptr{position:absolute;left:0;top:0;z-index:5;width:clamp(110px,11vw,160px);height:auto;transform-origin:0 0;rotate:-43deg;pointer-events:none;filter:drop-shadow(4px 7px 0 #0007);opacity:0;transition:translate .4s steps(5,end),opacity .3s}
+.ptr{position:absolute;left:0;top:0;z-index:5;width:clamp(60px,5.4vw,76px);height:auto;transform-origin:0 0;rotate:-43deg;pointer-events:none;filter:drop-shadow(3px 4px 0 #0005);opacity:0;transition:translate .4s steps(5,end),opacity .3s}
 .stwrap.aimed .ptr{opacity:1}
 @media (max-width:860px){.ptr{display:none}}
 </style>
@@ -370,7 +370,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .real-tag{margin-top:12px;font:700 13px var(--scrap);color:var(--orange)}
 .nfoot{margin-top:10px;font-size:13px;color:#8a837b;text-align:right}
 @keyframes pop{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
-.lvgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(26px,3.6vw,52px);align-items:start;max-width:1180px;margin:clamp(40px,5vw,60px) auto 0}
+.lvgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(100px,10vw,144px);align-items:start;max-width:1180px;margin:clamp(40px,5vw,60px) auto 0}
 .lvgrid .stair{margin:0;max-width:none}
 .lvgrid .lv{width:calc(var(--w) * .45 + 55%)}
 button.lv{border:0;font:inherit;text-align:left;cursor:pointer;transition:translate .18s steps(3),box-shadow .18s steps(2)}
@@ -1091,7 +1091,12 @@ function popFrame(){pops.forEach((pp,i)=>{const p=RM.matches?1:clamp((innerHeigh
 {const st=$('#stair'),btns=$$('button.lv',st),note=$('#lvnote'),nbs=$$('.nb',note),home=note.parentNode,narrow=matchMedia('(max-width:860px)');let cur=0,auto=null,user=false;
  if(st)new IntersectionObserver(([e],o)=>{if(e.isIntersecting){st.classList.add('in');setTimeout(aim,1100);o.disconnect();}},{threshold:.25}).observe(st);
  const place=()=>{if(narrow.matches)btns[cur].after(note);else if(note.parentNode!==home)home.appendChild(note);};
- const ptr=$('#ptr'),aim=()=>{if(!ptr||narrow.matches||!st.classList.contains('in'))return;const W=ptr.parentNode.getBoundingClientRect(),B=btns[cur].getBoundingClientRect();ptr.style.translate=(B.right-W.left+4).toFixed(0)+'px '+(B.top-W.top+B.height*.5).toFixed(0)+'px';ptr.parentNode.classList.add('aimed');};addEventListener('resize',aim);
+ const ptr=$('#ptr'),aim=()=>{if(!ptr||narrow.matches||!st.classList.contains('in'))return;const W=ptr.parentNode.getBoundingClientRect(),B=btns[cur].getBoundingClientRect(),N=note.getBoundingClientRect();
+  // Keep the rotated hand entirely inside the gutter, clear of both text columns.
+  const a=-43*Math.PI/180,w=ptr.offsetWidth,h=ptr.offsetHeight,maxX=w*Math.cos(a)-h*Math.sin(a),midY=(w*Math.sin(a)+h*Math.cos(a))/2;
+  const x=Math.min(B.right+8,N.left-18-maxX)-W.left,y=B.top+B.height*.5-W.top-midY;
+  ptr.style.translate=x.toFixed(1)+'px '+y.toFixed(1)+'px';ptr.parentNode.classList.add('aimed');};
+ const reAim=()=>{ptr.style.transition='none';aim();requestAnimationFrame(()=>{ptr.style.transition='';});};addEventListener('resize',reAim);ptr.addEventListener('load',reAim);
  function show(i){cur=i;btns.forEach((b,k)=>b.setAttribute('aria-expanded',k===i));nbs.forEach((n,k)=>n.hidden=k!==i);place();aim();}
  btns.forEach((b,k)=>b.addEventListener('click',()=>{user=true;clearInterval(auto);show(k);}));
  narrow.addEventListener('change',place);show(0);
