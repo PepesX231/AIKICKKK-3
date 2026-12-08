@@ -1101,8 +1101,10 @@ function layoutTear(){if(RM.matches)return;fibT&&fibT.remove();heroB&&heroB.remo
 function setTorn(on){if(on===torn||!heroB)return;torn=on;if(on){const c=$$('.hl-svg>path',heroB),d=rib.getAttribute('d')||'';c.forEach(x=>x.setAttribute('d',d));const m=$('.hl-svg mask path',heroB);m&&m.setAttribute('d',d);}hero.style.clipPath=on?'var(--clipT)':'';}
 function ripFrame(){const span=Y.ripH-stage.offsetHeight;const p=RM.matches?0:clamp((scrollY-Y.rip)/Math.max(1,span));if(Math.abs(p-lastRip)<.0005)return;lastRip=p;
   const e=clamp((p-.12)/.5),s=clamp((p-.2)/.4);const ee=e*e*(3-2*e);setTorn(e>0);
+  // Clear rotated edges, folded corners and their shadows at every aspect ratio.
+  const hidden=e>=1?'hidden':'';[hero,heroB,shT,shB,flT,flB].forEach(el=>{if(el&&el.style.visibility!==hidden)el.style.visibility=hidden;});
   if(e<=0){hero.style.transform='none';if(heroB)heroB.style.transform='none';if(shT){shT.style.transform=shB.style.transform='none';}}
-  else{const d=ee*innerHeight*.78,tT=`translate3d(${(-ee*14).toFixed(1)}px,${(-d-ee*30).toFixed(1)}px,0) rotate(${(-ee*4.2).toFixed(2)}deg)`,tB=`translate3d(${(ee*10).toFixed(1)}px,${(d+ee*innerHeight*.3).toFixed(1)}px,0) rotate(${(ee*3).toFixed(2)}deg)`;
+  else{const d=ee*(innerHeight+innerWidth*.09+160),tT=`translate3d(${(-ee*14).toFixed(1)}px,${(-d-ee*30).toFixed(1)}px,0) rotate(${(-ee*4.2).toFixed(2)}deg)`,tB=`translate3d(${(ee*10).toFixed(1)}px,${(d+ee*innerHeight*.3).toFixed(1)}px,0) rotate(${(ee*3).toFixed(2)}deg)`;
     hero.style.transform=tT;if(heroB)heroB.style.transform=tB;if(shT){shT.style.transform=tT;shB.style.transform=tB;}if(flT){flT.style.transform=tT;flB.style.transform=tB;}}
   const fo=clamp(e*25).toFixed(2);if(fibT&&fibT._o!==fo){fibT.style.opacity=fibB.style.opacity=fibT._o=fo;}if(flT){const fv=e>0?'1':'0';if(flT._v!==fv)flT.style.opacity=flB.style.opacity=flT._v=fv;}
   if(e>0)foldFrame2(e);
