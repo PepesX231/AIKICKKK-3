@@ -1377,8 +1377,12 @@ $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if
   const aim={x:hx+b.x*1.1+Math.sin(t*1.3)*10,y:hy+b.y-clamp(125-near*15,100,130)+Math.sin(t*2.1)*6};hp=hp?{x:lerp(hp.x,aim.x,.2),y:lerp(hp.y,aim.y,.2)}:aim;
   const hl=hp.x-hw*.3,ht=hp.y-hh,hr=clamp(v.x*.8,-8,8);hand.style.transform=`translate(${hl.toFixed(1)}px,${ht.toFixed(1)}px) rotate(${hr.toFixed(2)}deg)`;
   const ox=hl+hw/2,oy=ht+hh,ca=Math.cos(hr*Math.PI/180),sa=Math.sin(hr*Math.PI/180);
-  const bw=btn.offsetWidth,bh=btn.offsetHeight,cx=hx+b.x,cy=hy+b.y,ang=rot*Math.PI/180;
-  const att=[-.3,0,.3].map(f=>{const ax=f*bw,ay=-bh/2+10;return{x:cx+ax*Math.cos(ang)-ay*Math.sin(ang),y:cy+ax*Math.sin(ang)+ay*Math.cos(ang)};});
+  // Attach to the rendered sign, including CSS hover/press transforms and responsive size.
+  // The old spring coordinates could disagree with the control stylesheet and leave floating strings.
+  const B=btn.getBoundingClientRect(),bw=btn.offsetWidth,bh=btn.offsetHeight;
+  const cx=B.left-P.left+B.width/2,cy=B.top-P.top+B.height/2;
+  const matrix=new DOMMatrixReadOnly(getComputedStyle(btn).transform);
+  const att=[-.3,0,.3].map(f=>{const ax=f*bw,ay=-bh/2+12;return{x:cx+ax*matrix.a+ay*matrix.c,y:cy+ax*matrix.b+ay*matrix.d};});
   sp.forEach((p,i)=>{const lx=hl+TIPS[i][0]*hw-ox,ly=ht+TIPS[i][1]*hh-oy,fx=ox+lx*ca-ly*sa,fy=oy+lx*sa+ly*ca,a=att[i];const dist=Math.hypot(a.x-fx,a.y-fy);const sag=Math.max(0,150-dist)*.3;
     p.setAttribute('d',`M${fx.toFixed(1)} ${fy.toFixed(1)} Q${((fx+a.x)/2).toFixed(1)} ${((fy+a.y)/2+sag).toFixed(1)} ${a.x.toFixed(1)} ${a.y.toFixed(1)}`);});
   requestAnimationFrame(step);}requestAnimationFrame(step);}
