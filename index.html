@@ -1281,7 +1281,7 @@ const TABS=[['all','ทั้งหมด'],['web','สายเว็บ'],['ga
  $$('.ready>span:not(.q)').forEach(sp=>{const t=sp.textContent;const gs=sg?[...sg.segment(t)].map(x=>x.segment):[...t];sp.textContent='';gs.forEach(g=>{const i=document.createElement('i');i.dataset.t=g;i.textContent=g;i.style.cssText=`--r:${((rnd()-.5)*10).toFixed(1)}deg;--y:${((rnd()-.5)*10).toFixed(0)}px;--k:${k++}`;sp.append(i);});});}
 
 /* faq */
-const FAQ=[['AI KICKSTARTER 3 จัดวันไหน?','วันที่ 11–13 ธันวาคม 2569 ตารางเวลาละเอียดจะประกาศอีกครั้ง'],
+const FAQ=[['AI KICKSTARTER 3 จัดวันไหน?','วันที่ 11–13 ธันวาคม 2569 ดูตารางแต่ละวันได้ที่ปุ่ม “ดูรายละเอียด” ในส่วน 3 วันในค่าย เวลาอาจขยับเล็กน้อยตามหน้างาน'],
  ['มีสายอะไรให้เลือกบ้าง?','สายเว็บมี UX/UI, Web App และ Website Production ส่วนสายเกมมี Unity 3D, Unity 2D, Roblox และ Game Design รวม 7 Routes'],
  ['ไม่เคยเขียนโค้ดมาก่อน เรียนได้ไหม?','ได้ ทุก Route เริ่มจากติดตั้งเครื่องมือและตั้งค่า AI ก่อน แล้วค่อยลงมือทำผลงาน'],
  ['อยากเริ่มจากเกม 3D ดู Route ไหน?','3D Unity Beginner มีขั้นตอนตั้งแต่เตรียมเครื่องมือจนถึง Build เกมและนำเสนอ'],
@@ -1341,6 +1341,11 @@ new IntersectionObserver(([e])=>{document.body.classList.toggle('reg-in',e.isInt
 <script>{const t=document.querySelector('.totop'),reg=document.getElementById('register');
 const up=()=>t.classList.toggle('on',reg.getBoundingClientRect().top<innerHeight*.5);
 addEventListener('scroll',up,{passive:true});up();
-t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});}</script>
+const home=e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+t.addEventListener('click',home);document.querySelector('.brand').addEventListener('click',home);
+document.addEventListener('click',e=>{const link=e.target.closest('a[href="#register"]');if(!link)return;e.preventDefault();
+ const reg=document.getElementById('register');history.replaceState(null,'','#register');
+ const go=()=>scrollTo({top:reg.getBoundingClientRect().top+scrollY-80,behavior:'instant'});go();requestAnimationFrame(go);
+});}</script>
 </body>
 </html>

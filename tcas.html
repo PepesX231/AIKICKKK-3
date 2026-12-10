@@ -37,7 +37,11 @@ h1,h2,h3,p,ol,ul,figure{margin:0}
 .btn:hover{translate:-2px -3px}
 .btn svg{width:20px;height:20px}
 .btn b{font-size:1.5em;line-height:.9;color:inherit}
-.top .btn{min-height:44px;padding:6px 22px 8px;font-size:16px;rotate:2deg}
+.top .btn{min-height:44px;padding:6px 22px 8px;font-size:16px;rotate:2deg;white-space:nowrap;flex:none}
+.top{gap:8px}
+@media (max-width:480px){.top .brand{font-size:12px;gap:6px;padding-right:10px}.top .brand img{width:26px;height:26px}.top .btn{font-size:14px;padding-inline:14px}}
+.btn,.cta .btn{color:var(--paper)}
+.btn::before,.btn.ink::before,.cta .btn::before{background-image:url(img/h/strip-orange.webp);filter:hue-rotate(210deg) saturate(1.2) brightness(.68) drop-shadow(0 2px 0 #243779) drop-shadow(0 3px 0 #12204e) drop-shadow(2px 5px 2px #0006)}
 
 /* header */
 .head{padding:clamp(40px,7vw,90px) 0 clamp(30px,4vw,50px);text-align:center}
@@ -88,8 +92,7 @@ h1 .cut.o{color:#F05A00}
 .cta h2{font:800 clamp(34px,5vw,64px)/1.2 var(--scrap)}
 .cta p{margin-top:8px;font:400 clamp(18px,2vw,24px) var(--hand)}
 .cta .btn{margin-top:24px;min-height:76px;padding:14px 46px 18px;font-size:clamp(20px,2.3vw,26px)}
-.cta .btn::before{background-image:url(img/h/strip-black.webp);filter:drop-shadow(0 8px 0 #0006)}
-.cta .btn{color:var(--paper)}.cta .btn b{color:var(--orange)}
+.cta .btn{color:var(--paper)}.cta .btn b{color:#ffe39c}
 .cta .back{display:block;margin-top:18px;font-weight:700}
 
 footer{padding:40px 0 60px;background:var(--ink);color:#CFC7BA;font-size:13.5px;line-height:1.6}
@@ -159,9 +162,10 @@ footer a{color:var(--paper)}
           <figure class="ph"><img src="img/h/pj-kmutnb.webp" alt="อาคารมหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ" width="790" height="484" loading="lazy"></figure>
           <div class="body">
             <img class="lg" src="img/h/lg-kmutnb.webp" alt="โลโก้ มจพ." width="337" height="80"><h3>มจพ.<small>พระนครเหนือ</small></h3>
-            <p class="when">11 ม.ค. 2570<span>โครงการความสามารถดีเด่นด้านนวัตกรรมหรือสิ่งประดิษฐ์</span></p>
+            <p class="when">11 ม.ค. 2570<span>โครงการความสามารถดีเด่นด้านนวัตกรรมหรือสิ่งประดิษฐ์ (หุ่นยนต์)</span></p>
             <span class="after">หลังจบค่าย 29 วัน</span>
-            <p class="closed">โควตา Portfolio รอบหลักปิดไปแล้วเมื่อ 10 พ.ย. 2569</p>
+            <p>มีเกณฑ์ผลงานด้านหุ่นยนต์โดยเฉพาะ ต้องตรวจคุณสมบัติและผลงานที่โครงการรับก่อนสมัคร</p>
+            <p class="closed">โควตา Portfolio คณะบริหารธุรกิจ วิทยาเขตระยอง ปิดรับ 10 พ.ย. 2569 โครงการอื่นให้ตรวจประกาศแยกตามคณะ</p>
           </div>
         </article>
       </div>
@@ -171,10 +175,10 @@ footer a{color:var(--paper)}
   <section class="sec" aria-labelledby="flood-title" style="padding-top:0">
     <div class="wrap">
       <div class="note">
-        <h2 id="flood-title">เรื่องเลื่อนเพราะน้ำท่วม</h2>
-        <p>ปีนี้ ทปอ. เลื่อนสอบ TGAT/TPAT ไปเป็นเดือน ม.ค. 2570 ส่วนหนึ่งเพื่อลดความเสี่ยงน้ำท่วม แต่ยังไม่พบประกาศขยายวันรับสมัครรอบ Portfolio ของ 3 พระจอมเพราะน้ำท่วม</p>
-        <p>ปีก่อน (TCAS69) บางคณะเคยประกาศขยายเวลารับสมัคร ถ้าปีนี้มีประกาศขยายเพิ่ม ทีมงานจะอัปเดตที่หน้านี้</p>
-        <p>วันที่ในหน้านี้เป็นข้อมูล ณ 6 ธ.ค. 2569 ก่อนยื่นจริง เช็กประกาศของคณะที่จะสมัครอีกครั้ง</p>
+        <h2 id="flood-title">เช็กโครงการและคุณสมบัติก่อนยื่น</h2>
+        <p>วันปิดรับแตกต่างกันตามคณะและโครงการ ต้องตรวจประกาศของหลักสูตรที่ต้องการสมัครโดยตรง</p>
+        <p>ผลงานจากค่ายนำไปพัฒนาต่อได้ แต่ผู้สมัครยังต้องผ่านเกณฑ์คุณสมบัติ ประเภทผลงาน และเอกสารของแต่ละโครงการ</p>
+        <p>ตรวจทานข้อมูลและลิงก์อ้างอิง 10 ธ.ค. 2569 ก่อนยื่นจริง ให้ยึดประกาศล่าสุดของมหาวิทยาลัย</p>
       </div>
     </div>
   </section>
@@ -199,7 +203,7 @@ footer a{color:var(--paper)}
       <li><a href="https://admission.kmutnb.ac.th/apply/project_tabs/1590">มจพ.: ประกาศรับสมัคร โควตา TCAS รอบที่ 1 ปีการศึกษา 2570</a></li>
       <li><a href="https://dreamnesthub.com/kmutnb-tcas70-robot-innovation-admission">มจพ. ความสามารถดีเด่นด้านนวัตกรรม (หุ่นยนต์) สมัคร 1 ต.ค. 69 – 11 ม.ค. 70</a></li>
       <li><a href="https://www.pptvhd36.com/news/%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1/274111">PPTV: ปฏิทิน TCAS70 (ประกาศผลรอบ Portfolio 10 มี.ค. 70)</a></li>
-      <li><a href="https://www.bangkokbiznews.com/news/news-update/1231277">กรุงเทพธุรกิจ: นโยบาย TCAS70 และการเลื่อนสอบ TGAT/TPAT</a></li>
+      <li><a href="https://www.bangkokbiznews.com/news/news-update/1231277">กรุงเทพธุรกิจ: นโยบายและปฏิทิน TCAS70</a></li>
     </ul>
     <h2>ภาพถ่าย</h2>
     <ul>
