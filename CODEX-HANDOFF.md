@@ -1,5 +1,13 @@
 # AI KICKSTARTER 3 — Codex handoff
 
+## Latest revision — 10 December 2026
+
+- User supplied Downloads/final2333.mp4 and explicitly approved applying the proposed Day 1 schedule from the lower screenshot. The other screenshot reports a 20% signup rate; treat that as user-provided feedback, not a verified analytics metric or a public marketing claim.
+- Comparison video now points to img/v/comparison-final2333.mp4 (19,790,753 bytes, 1080x1920, 36.3 seconds, SHA-256 9473688947B9AB14BF39ACDCA41ED70B70D279489EAE1446969AC11113A881BF). Source and project copy hashes match. Previous draft preserved as an unused asset. Existing reveal/visibility/sound behavior retained.
+- Day 1 now has seven rows: 18.30–19.00 check-in; 19.35–20.05 icebreaking; 20.05–20.25 game tools and Antigravity IDE; 20.30–21.15 advanced AI with speaker and listed tools; 21.20–22.00 Prompt Engineering/idea/design; 22.00–22.10 idea presentation; 22.25–23.00 house games/movie/competition. Removed the opening/house-assignment row and after-23.00 work row, as absent from the approved proposed schedule. The 19.00–19.35 gap is retained exactly as supplied, not filled with invented activities.
+- Browser checked the new video on desktop and mobile: metadata readyState 4, initial paused at time 0, advancing playback with muted=false after reveal, object-fit contain, pause after leaving the scene. Revised schedule opens and displays on desktop and 375x812 mobile with no page horizontal overflow. Browser extension MetaMask logged connection errors unrelated to site code.
+- This revision is local only; no new Push authorization yet. Previous tear fixes through 730803e are already deployed.
+
 ## Latest status — 9 December 2026
 
 - Hand regression fix after b98859d deployment: enlarging the phone removed the space reserved for the arm, and the old 30–48% mask hid most of the forearm. Restore scene space based on phone width, preserve full phone size, and fade only the last 12% of the arm. At <=1000px narrow the arm to 112% and reposition it so it stays inside the screen. Keep hero at one viewport while allowing the comparison scene to scroll through the whole arm; calculate tear and video reveal timing using the sticky travel distance.
