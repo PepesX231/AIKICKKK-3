@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#1A1A1A">
 <link rel="canonical" href="https://pepesx231.github.io/AIKICKKK-3/">
 <link rel="icon" href="img/hamsterhub-logo.png">
+<link rel="preload" href="wood-controls.css" as="style">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="th_TH">
 <meta property="og:site_name" content="Hamster Hub">
@@ -986,6 +987,7 @@ footer a{color:var(--paper)}
 
 <footer class="seam dark"><div class="wrap"><p>ภาพประกอบทำจากมาสคอต Hamster Hub ภาพที่สร้างด้วย AI และภาพหน้าจอผลงานจริง โลโก้ 3 พระจอมใช้เพื่ออ้างถึงเท่านั้น ค่ายไม่ได้จัดร่วมกับมหาวิทยาลัย</p><p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p></div></footer>
 <a class="totop" href="#top" aria-label="กลับขึ้นบนสุด"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><b>บนสุด</b></a>
+<link rel="stylesheet" href="wood-controls.css">
 <div class="bar"><div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. 2569</small></div><a class="pbtn cta" href="#register">สมัคร<span class="pr">190</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 
 <script>
@@ -1396,7 +1398,7 @@ new IntersectionObserver(([e])=>{document.body.classList.toggle('reg-in',e.isInt
 /* work galleries: Apple-style carousel, autoplay with pause */
 {const RM=matchMedia('(prefers-reduced-motion:reduce)'),$=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
  $$('dialog.gal').forEach(d=>{const tr=$('.gtrack',d),sl=[...tr.children],dots=$('.gdots',d),pl=$('.gplay',d);let cur=0,timer=null,on=!RM.matches;
-  sl.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','ชิ้นที่ '+(i+1));b.onclick=()=>{go(i);stop();};dots.appendChild(b);});
+  sl.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','ชิ้นที่ '+(i+1));b.onclick=()=>{go(i);stop();};dots.appendChild(b);});
   const vids=sl.map(s2=>s2.querySelector('video'));const mark=i=>{cur=i;[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));vids.forEach((v,k)=>{if(!v)return;if(k===i&&d.open&&!RM.matches){const p=v.play();if(p)p.catch(()=>{});}else v.pause();});};
   const go=i=>{i=(i+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-sl[0].offsetLeft,behavior:RM.matches?'auto':'smooth'});mark(i);};
   const tick=()=>{clearTimeout(timer);if(on&&d.open)timer=setTimeout(()=>{go(cur+1);tick();},vids[cur]?8000:4500);};
