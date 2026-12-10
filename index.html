@@ -1194,20 +1194,33 @@ $$('.slot[data-video]').forEach(s=>{const src=s.dataset.video.trim();if(!src)ret
   s.classList.add('has-media');s.replaceChildren(m);
   if(m.tagName==='VIDEO'){
     const sound=document.createElement('button');sound.type='button';sound.className='clip-sound';
-    let inView=false,queued=false;
+    let inView=false,queued=false,needsSound=false,playAttempt=0;
     const syncSound=()=>{sound.textContent=m.paused?'เล่นคลิปพร้อมเสียง':m.muted?'เปิดเสียงคลิป':'ปิดเสียงคลิป';sound.setAttribute('aria-pressed',String(!m.muted&&!m.paused));};
-    const play=()=>{m.play().then(()=>{if(!inView)m.pause();syncSound();}).catch(syncSound);};
-    syncSound();['volumechange','play','pause'].forEach(event=>m.addEventListener(event,syncSound));
-    sound.addEventListener('click',()=>{if(m.paused){m.muted=false;m.volume=1;play();}else{m.muted=!m.muted;}syncSound();});
+    const play=async()=>{const attempt=++playAttempt;
+      try{await m.play();}
+      catch(error){
+        if(attempt!==playAttempt||!inView)return;
+        // Audible autoplay can be refused; keep the picture playing instead of freezing.
+        if(error.name==='NotAllowedError'&&!m.muted){m.muted=true;needsSound=true;try{await m.play();}catch{syncSound();return;}}
+        else{syncSound();return;}
+      }
+      if(attempt!==playAttempt)return;
+      if(!inView)m.pause();syncSound();
+    };
+    syncSound();m.addEventListener('volumechange',()=>{if(!m.muted)needsSound=false;syncSound();});['play','pause'].forEach(event=>m.addEventListener(event,syncSound));
+    sound.addEventListener('click',()=>{needsSound=false;if(m.paused){m.muted=false;m.volume=1;play();}else{m.muted=!m.muted;if(!m.muted)play();}syncSound();});
+    $('#vs').addEventListener('click',e=>{if(!e.isTrusted||!inView||!needsSound||m.paused||e.target.closest('button,a,video'))return;
+      needsSound=false;m.muted=false;play();
+    });
     s.parentElement.append(sound);
     // Geometry alone sees through the hero paper covering this sticky scene.
     // Wait for the tear to reveal the phone, with most of its video on screen.
     const checkView=()=>{queued=false;const b=m.getBoundingClientRect(),r=$('#top').getBoundingClientRect(),span=r.height-$('.stage',$('#top')).offsetHeight;
       const visible=Math.max(0,Math.min(b.bottom,innerHeight)-Math.max(b.top,0))/Math.max(1,b.height);
-      const revealed=RM.matches||span<=0||-r.top/span>=.68;
+      const revealed=RM.matches||span<=0||-r.top/span>=.4;
       const next=visible>=.65&&b.right>0&&b.left<innerWidth&&revealed&&!document.hidden;
       if(next===inView)return;inView=next;
-      if(!inView)m.pause();else if(!RM.matches)play();
+      if(!inView){playAttempt++;m.pause();}else if(!RM.matches){if(needsSound)m.muted=false;play();}
     };
     const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(checkView);}};
     addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
