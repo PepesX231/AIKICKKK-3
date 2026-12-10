@@ -162,6 +162,31 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .hero{z-index:2;display:grid;place-items:center;padding:84px var(--pad) 30px;padding-bottom:calc(100lvh - 100svh + 30px);text-align:center;overflow:visible!important;will-change:transform;backface-visibility:hidden}
 .hero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 2px);height:clamp(40px,5vw,70px);background:inherit;-webkit-mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;mask:url(img/h/edge-cream.webp) -437px top/3200px 100% repeat-x;filter:drop-shadow(0 8px 6px #0007);pointer-events:none}
 .hero-copy{position:relative;z-index:4;width:min(100%,900px)}
+/* Quiet, scattered reference marks behind the paper headline. */
+.hero-brands{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
+.hero-mark{position:absolute;display:block;opacity:var(--fade,.18);transform:perspective(800px) rotateX(var(--tilt-x,8deg)) rotateY(var(--tilt-y,-12deg)) rotateZ(var(--angle,-12deg));translate:calc(var(--mx,0) * var(--depth,12px)) calc(var(--my,0) * var(--depth,12px));transform-origin:center;filter:saturate(.65) drop-shadow(5px 10px 3px #473c291f)}
+.hero-mark>img,.hero-mark>svg{display:block;width:100%;height:auto}
+.hero-mark.claude{left:5%;top:19%;width:clamp(160px,17vw,280px);--angle:-14deg;--fade:.21;--depth:9px}
+.hero-mark.chatgpt{right:9%;top:15%;width:clamp(95px,9.5vw,150px);--angle:17deg;--tilt-y:18deg;--fade:.15;--depth:18px}
+.hero-mark.codex{left:7%;top:58%;width:clamp(90px,9vw,142px);--angle:11deg;--tilt-y:-20deg;--fade:.24;--depth:20px}
+.hero-mark.tcas{right:2.5%;top:43%;width:clamp(160px,16vw,250px);--angle:12deg;--tilt-x:15deg;--fade:.21;--depth:11px}
+.hero-mark.gta{right:15%;bottom:5%;width:clamp(150px,15vw,230px);--angle:-11deg;--tilt-y:15deg;--fade:.18;--depth:16px}
+@media (max-width:1100px){
+ .hero-mark.claude{left:1%;top:15%;width:160px}
+ .hero-mark.chatgpt{right:3%;top:16%;width:92px}
+ .hero-mark.codex{left:2%;top:auto;bottom:16%;width:88px}
+ .hero-mark.tcas{right:0;top:48%;width:150px;--fade:.14}
+ .hero-mark.gta{right:3%;bottom:4%;width:155px}
+}
+@media (max-width:860px){
+ .hero-brands{-webkit-mask-image:radial-gradient(ellipse at 50% 50%,transparent 28%,#000 78%);mask-image:radial-gradient(ellipse at 50% 50%,transparent 28%,#000 78%)}
+ .hero-mark.claude{left:-5%;top:12%;width:145px;--fade:.18;--angle:-19deg}
+ .hero-mark.chatgpt{right:-5%;top:23%;width:92px;--fade:.12}
+ .hero-mark.codex{left:-3%;bottom:28%;width:80px;--fade:.18}
+ .hero-mark.tcas{right:-5%;top:auto;bottom:17%;width:138px;--fade:.16;--angle:14deg}
+ .hero-mark.gta{left:1%;right:auto;bottom:3%;width:110px;--fade:.17;--angle:-15deg}
+}
+@media (prefers-reduced-motion:reduce){.hero-mark{translate:0 0}}
 .kicker{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 3px;margin-bottom:clamp(8px,1.6vh,18px)}
 .rn{display:inline-block;padding:.06em .2em .1em;font:800 clamp(17px,2.4vw,40px)/1.15 var(--scrap);box-shadow:1px 2px 0 #0003}
 .hero .rn{box-shadow:2px 3px 0 #0003}
@@ -283,6 +308,13 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
   </div>
     </section>
     <section class="layer hero paper" id="hero" aria-labelledby="hero-title">
+      <div class="hero-brands" aria-hidden="true">
+        <span class="hero-mark claude"><img src="img/brands/claude-cutout.png" width="2172" height="724" alt="" decoding="async"></span>
+        <span class="hero-mark chatgpt"><img src="img/brands/chatgpt-symbol.svg" alt="" width="512" height="507" decoding="async"></span>
+        <span class="hero-mark codex"><svg viewBox="330 210 580 590" aria-hidden="true"><image href="img/brands/codex-cutout.png" width="1254" height="1254"/></svg></span>
+        <span class="hero-mark tcas"><img src="img/brands/tcas70-cutout.png" width="1857" height="847" alt="" decoding="async"></span>
+        <span class="hero-mark gta"><img src="img/brands/gta-vi.svg" alt="" width="980" height="744" decoding="async"></span>
+      </div>
       <div class="hero-copy">
         <p class="kicker" data-ransom aria-label="AI KICKSTARTER 3">AI KICKSTARTER 3</p>
         <h1 class="sr" id="hero-title">ทำผลงานเกมและเว็บ ใน 3 วัน</h1>

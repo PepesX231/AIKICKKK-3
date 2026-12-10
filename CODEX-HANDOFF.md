@@ -2,6 +2,10 @@
 
 ## Latest revision — 10 December 2026
 
+- Hero background logo revision: Claude, ChatGPT, Codex, TCAS70 and GTA VI as five faint scattered marks with independent scale, angle, perspective and pointer depth. Transparent cutouts/vector sources documented in img/brands/SOURCES.md. Responsive edge placement and central mask preserve headline and CTA readability; pointer events disabled and aria-hidden. Both paper layers carry the marks, with no new IDs or cloned SVG references.
+- Visually checked desktop 1920x900 and 1280x720, mobile 375x812 and 320x610. No horizontal overflow or broken images; smallest CTA remains inside viewport. Confirmed both decorated paper layers disappear on reveal and complete phone/hand composition stays intact. Static audit: 66 local assets, 3 inline executable scripts, no findings. Browser errors observed were MetaMask extension connection errors only. Local revision only; not pushed.
+
+
 - Autoplay follow-up: user saw a fully revealed phone at 0:00. Reveal threshold .68 was later than the now-faster paper exit; lowered to .4 while retaining the 65% video viewport check. Audible playback is attempted first; NotAllowedError now falls back to muted playback so the picture starts automatically. A trusted click on a non-control area in the comparison scene retries sound, and the explicit sound button remains available. Manual mute is preserved. Stale play attempts are invalidated on leaving the scene. Browser autoplay restrictions cannot be forced away by site code (https://developer.chrome.com/blog/autoplay/).
 - Verified on a fresh localhost:5191 origin using wheel scroll without clicking: initial paused/time=0, then paused=false/muted=true/time advancing at the revealed phone. Clicking the scene produced paused=false/muted=false; explicit mute stayed muted after another scene click. Leaving the scene paused the clip. Mobile 375x812 playback and no horizontal overflow checked. This corrects the autoplay behavior missed by the prior full review.
 
