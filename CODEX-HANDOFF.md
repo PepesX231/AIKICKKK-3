@@ -2,6 +2,9 @@
 
 ## Latest revision — 10 December 2026
 
+- Logo size/clearance follow-up: increased background marks roughly 25–35%, moved TCAS above the headline to clear the rotating game/web artwork, and added short-desktop/narrow-phone placement rules. Checked 1094x902 (reported composition), 375x812, 320x610 and 1250x620; no page overflow or broken images observed. Local only; not pushed.
+
+
 - Hero background logo revision: Claude, ChatGPT, Codex, TCAS70 and GTA VI as five faint scattered marks with independent scale, angle, perspective and pointer depth. Transparent cutouts/vector sources documented in img/brands/SOURCES.md. Responsive edge placement and central mask preserve headline and CTA readability; pointer events disabled and aria-hidden. Both paper layers carry the marks, with no new IDs or cloned SVG references.
 - Visually checked desktop 1920x900 and 1280x720, mobile 375x812 and 320x610. No horizontal overflow or broken images; smallest CTA remains inside viewport. Confirmed both decorated paper layers disappear on reveal and complete phone/hand composition stays intact. Static audit: 66 local assets, 3 inline executable scripts, no findings. Browser errors observed were MetaMask extension connection errors only. Local revision only; not pushed.
 
