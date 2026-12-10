@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI KICKSTARTER 3 | สร้างเกมหรือเว็บชิ้นแรกใน 3 วัน ด้วย AI | Hamster Hub</title>
-<meta name="description" content="สร้างเกมหรือเว็บชิ้นแรกใน 3 วัน ด้วย AI · 11–13 ธ.ค. 2569 · ออนไลน์ผ่าน Discord · 190 บาท ไม่มีค่าเครื่องมือเพิ่ม">
+<title>AI KICKSTARTER 3 | ทำผลงานเกมและเว็บใน 3 วัน | Hamster Hub</title>
+<meta name="description" content="AI KICKSTARTER 3 ใช้ AI ให้แตกต่าง ทำผลงานเกมและเว็บใน 3 วัน 11–13 ธ.ค. 2569 ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub">
 <meta name="theme-color" content="#1A1A1A">
 <link rel="canonical" href="https://pepesx231.github.io/AIKICKKK-3/">
 <link rel="icon" href="img/hamsterhub-logo.png">
-<link rel="preload" href="interface.css" as="style">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="th_TH">
 <meta property="og:site_name" content="Hamster Hub">
-<meta property="og:title" content="AI KICKSTARTER 3 | สร้างเกมหรือเว็บชิ้นแรกใน 3 วัน ด้วย AI">
-<meta property="og:description" content="สร้างเกมหรือเว็บชิ้นแรกใน 3 วัน ด้วย AI · 11–13 ธ.ค. 2569 · ออนไลน์ผ่าน Discord · 190 บาท">
+<meta property="og:title" content="AI KICKSTARTER 3 | ทำผลงานเกมและเว็บใน 3 วัน">
+<meta property="og:description" content="ใช้ AI ให้แตกต่าง 11–13 ธ.ค. 2569 สายเกมและสายเว็บ ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub">
 <meta property="og:url" content="https://pepesx231.github.io/AIKICKKK-3/">
 <meta property="og:image" content="https://pepesx231.github.io/AIKICKKK-3/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -167,12 +166,28 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .hero-brands{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
 .hero-mark{position:absolute;display:block;opacity:var(--fade,.18);transform:perspective(800px) rotateX(var(--tilt-x,8deg)) rotateY(var(--tilt-y,-12deg)) rotateZ(var(--angle,-12deg));translate:calc(var(--mx,0) * var(--depth,12px)) calc(var(--my,0) * var(--depth,12px));transform-origin:center;filter:saturate(.65) drop-shadow(5px 10px 3px #473c291f)}
 .hero-mark>img,.hero-mark>svg{display:block;width:100%;height:auto}
-.hero-mark.claude{left:-1.5%;top:15%;width:clamp(125px,12vw,200px);--angle:-17deg;--fade:.17;--depth:5px}
-.hero-mark.chatgpt{right:-.5%;top:11%;width:clamp(70px,7vw,112px);--angle:18deg;--tilt-y:18deg;--fade:.12;--depth:7px}
-.hero-mark.codex{left:-1%;top:auto;bottom:12%;width:clamp(68px,6.5vw,105px);--angle:10deg;--fade:.18;--depth:7px}
-.hero-mark.tcas{right:1%;top:auto;bottom:29%;width:clamp(125px,12vw,190px);--angle:13deg;--fade:.17;--depth:5px}
-.hero-mark.gta{right:1%;bottom:2%;width:clamp(100px,10vw,160px);--angle:-12deg;--fade:.14;--depth:6px}
-@media(max-width:860px){.hero-mark.claude{left:-4%;top:12%;width:108px}.hero-mark.chatgpt{right:-4%;top:14%;width:70px}.hero-mark.codex{left:-4%;bottom:23%;width:62px}.hero-mark.tcas{right:-3%;top:auto;bottom:25%;width:108px}.hero-mark.gta{left:auto;right:-3%;bottom:2%;width:90px}}
+.hero-mark.claude{left:5%;top:19%;width:clamp(180px,18.5vw,305px);--angle:-14deg;--fade:.21;--depth:9px}
+.hero-mark.chatgpt{right:9%;top:15%;width:clamp(105px,10.5vw,165px);--angle:17deg;--tilt-y:18deg;--fade:.15;--depth:18px}
+.hero-mark.codex{left:7%;top:58%;width:clamp(100px,10vw,155px);--angle:11deg;--tilt-y:-20deg;--fade:.24;--depth:20px}
+.hero-mark.tcas{right:23%;top:7%;width:clamp(185px,17.5vw,280px);--angle:12deg;--tilt-x:15deg;--fade:.21;--depth:11px}
+.hero-mark.gta{right:15%;bottom:5%;width:clamp(165px,16.5vw,250px);--angle:-11deg;--tilt-y:15deg;--fade:.18;--depth:16px}
+@media (max-width:1100px){
+ .hero-mark.claude{left:1%;top:14%;width:180px}
+ .hero-mark.chatgpt{right:3%;top:17%;width:108px}
+ .hero-mark.codex{left:2%;top:auto;bottom:16%;width:100px}
+ .hero-mark.tcas{right:24%;top:7%;width:195px;--fade:.21}
+ .hero-mark.gta{right:3%;bottom:4%;width:175px}
+}
+@media (max-width:860px){
+ .hero-brands{-webkit-mask-image:radial-gradient(ellipse at 50% 50%,transparent 28%,#000 78%);mask-image:radial-gradient(ellipse at 50% 50%,transparent 28%,#000 78%)}
+ .hero-mark.claude{left:-5%;top:12%;width:150px;--fade:.18;--angle:-19deg}
+ .hero-mark.chatgpt{right:-7%;top:24%;width:100px;--fade:.12}
+ .hero-mark.codex{left:-4%;bottom:28%;width:88px;--fade:.18}
+ .hero-mark.tcas{right:3%;top:8%;bottom:auto;width:140px;--fade:.16;--angle:14deg}
+ .hero-mark.gta{left:1%;right:auto;bottom:2%;width:120px;--fade:.17;--angle:-15deg}
+}
+@media (min-width:861px) and (max-height:700px){.hero-mark.tcas{top:2%;width:185px}}
+@media (max-width:360px){.hero-mark.tcas{top:1%;right:3%;width:125px}}
 @media (prefers-reduced-motion:reduce){.hero-mark{translate:0 0}}
 .kicker{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 3px;margin-bottom:clamp(8px,1.6vh,18px)}
 .rn{display:inline-block;padding:.06em .2em .1em;font:800 clamp(17px,2.4vw,40px)/1.15 var(--scrap);box-shadow:1px 2px 0 #0003}
@@ -272,8 +287,8 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
 .strip p{margin-top:6px;font:400 clamp(17px,1.8vw,23px) var(--hand)}
 
 @media (max-width:860px){
-
-
+  
+  
   .hero-copy{margin-top:4vh}
 }
 </style>
@@ -290,7 +305,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
           <figcaption>ไม่ใช้ AI vs ใช้ AI</figcaption>
         </figure>
       </div>
-      <div class="vs-after open"><p class="slip">ใช้ AI ช่วยเปลี่ยนไอเดียให้เป็นงานจริง</p></div>
+      <div class="vs-after open"><p class="slip">ใช้ AI = ได้เปรียบในรอบพอร์ต</p></div>
     </div>
   </div>
     </section>
@@ -304,7 +319,7 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
       </div>
       <div class="hero-copy">
         <p class="kicker" data-ransom aria-label="AI KICKSTARTER 3">AI KICKSTARTER 3</p>
-        <h1 class="hero-title" id="hero-title"><span>สร้างเกมหรือเว็บ</span><strong>ชิ้นแรกใน 3 วัน</strong><small>ด้วย AI</small></h1>
+        <h1 class="sr" id="hero-title">ทำผลงานเกมและเว็บ ใน 3 วัน</h1>
         <div class="hl-box" id="hlBox" aria-hidden="true">
           <div class="swap" id="swap">
             <div class="card game"><i class="hearts"><u></u><u></u><u></u></i><span class="cw">เกม</span><b class="start">START</b></div>
@@ -312,8 +327,8 @@ dialog.gal[open]{display:flex;flex-direction:column;animation:galIn .3s steps(4,
             <img decoding="async" class="ball" src="img/h/ball.webp" alt="" width="420" height="460">
           </div>
         </div>
-        <p class="hook">เริ่มจากพื้นฐาน ลงมือทำ และมีผลงานไว้ต่อยอด</p>
-        <p class="meta"><time datetime="2026-12-11">11–13 ธ.ค. 2569<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="scribble draw" d="M30 50 C 4 44, 2 14, 40 7 S 170 0, 194 22 S 180 58, 100 56 S 2 52, 8 28 S 60 2, 130 5"/></svg></time><span>ออนไลน์ผ่าน Discord</span></p>
+        <p class="hook">ได้<b>ผลงานยื่นพอร์ต</b> หรือ<b>ผลงานที่ใช้จริง</b></p>
+        <p class="meta"><time datetime="2026-12-11">11–13 ธ.ค. 2569<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="scribble draw" d="M30 50 C 4 44, 2 14, 40 7 S 170 0, 194 22 S 180 58, 100 56 S 2 52, 8 28 S 60 2, 130 5"/></svg></time><span>สายเกม และ สายเว็บ</span></p>
         <a class="pbtn cta" href="#register">สมัครค่าย<span class="pr">190</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
       <svg class="hl-svg" id="hlSvg" aria-hidden="true">
@@ -402,7 +417,35 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.nb:not([hidden]){animation:none}}
 
 </style>
-
+<section class="dark" id="level" aria-labelledby="level-title">
+  <div class="wrap">
+    <div class="c"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">ทักษะที่โคตรจำเป็น</h2>
+    <p class="lv-lead">ใช้ AI เหมือนกัน แต่ไปได้ไกลไม่เท่ากัน</p></div>
+    
+    <div class="lvgrid"><div class="stwrap">
+    <img loading="lazy" decoding="async" class="ptr" id="ptr" src="img/h/hand-point.webp" alt="" width="600" height="627" aria-hidden="true">
+    <ol class="stair" id="stair">
+              <li><button type="button" class="lv" style="--w:66%;--d:0" data-i="0" aria-expanded="true" aria-controls="lvnote"><strong>ใช้เครื่องมือให้ตรงกับงาน</strong><span>คิดไอเดียใช้แชต AI เขียนโค้ดใช้ Agent ทำภาพใช้ AI สร้างภาพ</span></button></li>
+        <li><button type="button" class="lv" style="--w:73%;--d:1" data-i="1" aria-expanded="false" aria-controls="lvnote"><strong>ฝึกประหยัดเงินและ Token</strong><span>สั่งให้ครบในครั้งเดียว งานง่ายใช้โมเดลเล็ก จ่ายน้อยลงแต่ได้งานเท่าเดิม</span></button></li>
+      <li><button type="button" class="lv" style="--w:80%;--d:2" data-i="2" aria-expanded="false" aria-controls="lvnote"><strong>สร้าง Skill สำคัญ ผลิตผลงานคุณภาพ</strong><span>สอน AI วิธีทำงานครั้งเดียว ใช้ซ้ำได้ทุกชิ้น งานออกมาดีเท่ากันทุกครั้ง</span></button></li>
+      <li><button type="button" class="lv" style="--w:89%;--d:3" data-i="3" aria-expanded="false" aria-controls="lvnote"><strong>ฝึกเรียนรู้และเสริมแรงร่วมกับเพื่อนๆ <small>(+ได้เพื่อนด้วยนะ)</small></strong><span>ติดตรงไหน มีเพื่อนกับพี่ช่วย แชร์ Prompt และเทคนิคกัน</span></button></li>
+      <li><button type="button" class="lv top" style="--w:100%;--d:4" data-i="4" aria-expanded="false" aria-controls="lvnote"><strong>ทดสอบกับผู้ใช้จริง</strong><span>ปล่อยลิงก์ให้คนอื่นลองเล่น เอาผลมาปรับ แล้วใส่พอร์ต</span><em class="camp">ค่ายนี้พาไปถึงตรงนี้</em></button></li>
+    </ol></div>
+    <div class="note" id="lvnote" aria-live="polite"><i class="shd" aria-hidden="true"></i>
+        <div class="nb" data-n="0"><p class="nt"><b>งานแต่ละแบบ ใช้ AI คนละตัว</b> <span>ไม่ต้องใช้ตัวเดียวทำทุกอย่าง เลือกให้ตรงงาน ได้ผลดีกว่าและเร็วกว่า</span></p>
+          <div class="demo plan"><p class="pt">งานนี้ใช้อะไรดี</p><p class="ok">คิดไอเดีย วางแผน → แชต AI</p><p class="ok">เขียนโค้ด แก้บั๊ก → AI Agent</p><p class="ok">ทำภาพ ไอคอน → AI สร้างภาพ</p><p class="ok">สั่งงานใน Unity ตรงๆ → Agent + MCP</p></div></div>
+        <div class="nb" data-n="1" hidden><p class="nt"><b>จ่ายน้อยลง แต่ได้งานเท่าเดิม</b> <span>รู้ว่า Token หมดไปกับอะไร แล้วใช้ให้คุ้ม</span></p>
+          <div class="demo plan"><p class="pt">เคล็ดลับประหยัด</p><p class="ok">สั่งให้ครบในข้อความเดียว ไม่ถามวนหลายรอบ</p><p class="ok">งานง่ายใช้โมเดลเล็ก งานยากค่อยใช้ตัวใหญ่</p><p class="ok">เปลี่ยนเรื่องก็เริ่มแชตใหม่</p><p class="ok">ใช้ของฟรีให้เต็มก่อน แล้วค่อยจ่าย</p></div></div>
+        <div class="nb" data-n="2" hidden><p class="nt"><b>สอน AI ครั้งเดียว ใช้ซ้ำได้ทุกงาน</b> <span>เก็บวิธีทำงานที่ดีไว้เป็น Skill งานชิ้นต่อไปก็ออกมาคุณภาพเท่าเดิม</span></p>
+          <div class="demo term"><p>&gt; สร้าง Skill: ทำฉากบอส</p><p>&gt; ใช้ Skill กับด่าน 2</p><p>&gt; ใช้ Skill กับด่าน 3</p><p class="ok">ได้ครบ คุณภาพเท่ากันทุกด่าน</p><img decoding="async" src="img/h/demo-unity.webp" alt="ฉากบอสจากเกม COMMAND SELECT" width="560" height="315" loading="lazy"></div></div>
+        <div class="nb" data-n="3" hidden><p class="nt"><b>ติดตรงไหน มีเพื่อนกับพี่ช่วย</b> <span>แชร์เทคนิคกัน ทำงานไปด้วยกัน (+ได้เพื่อนด้วยนะ)</span></p>
+          <div class="demo chat"><p class="u">ใครทำให้ศัตรูเดินตามผู้เล่นได้บ้าง</p><p class="a">เราทำได้ละ เดี๋ยวส่ง prompt ให้</p><p class="u">ได้แล้ว ขอบคุณมาก!</p><p class="a">เดี๋ยวลองเล่นเกมเราด้วยนะ</p></div></div>
+        <div class="nb" data-n="4" hidden><p class="nt"><b>ให้คนอื่นลองใช้จริง แล้วเอาผลมาปรับ</b> <span>ปล่อยลิงก์ให้คนอื่นเล่น ดูว่าจุดไหนต้องแก้ แล้วเอาลิงก์นี้ใส่พอร์ต</span></p>
+          <p class="real-tag">ตัวอย่างจริง: เกม COMMAND SELECT บน itch.io</p>
+          <div class="demo web"><div class="wbar"><i></i><i></i><i></i><span>pepess1.itch.io/comand-select</span></div><img decoding="async" src="img/h/demo-itch.webp" alt="ภาพปกเกม COMMAND SELECT" width="720" height="203" loading="lazy"><div class="wrow"><div><b>COMMAND SELECT</b><small>เกมยิงบอส มุมมองบุรุษที่หนึ่ง</small></div><span class="dl">ดาวน์โหลดเล่นฟรี</span></div></div></div>
+    </div></div>
+  </div>
+</section>
 
 <!-- ============ VS ============ -->
 <style>
@@ -495,12 +538,12 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
 </style>
 <section class="paper seam" id="tracks" aria-labelledby="tracks-title">
   <div class="wrap c" style="--max:1240px">
-    <h2 class="h2" id="tracks-title">อยากสร้างเกม หรือเว็บ?</h2><p class="lead">เลือกสายที่อยากทำ แล้วดูผลงานจริงจากรุ่นก่อน</p>
+    <h2 class="h2" id="tracks-title">สายไหนเหมาะกับเรา?</h2>
     <div class="trk-grid">
       <article class="trk web" data-gal="gal-web" aria-labelledby="trk-w">
         <header class="trk-hd"><h3 id="trk-w">สายเว็บ</h3><p>สร้างเว็บที่เปิดได้จริง มีลิงก์ใส่พอร์ต</p></header>
         <figure class="trk-pol">
-          <button class="trk-open gopen" type="button" data-i="0" aria-label="ดูผลงานสายเว็บเต็มจอ"><video muted playsinline preload="none" poster="img/v/sky.jpg" src="img/v/sky.mp4" aria-hidden="true"></video><span class="trk-n" aria-hidden="true"></span><span class="trk-zoom" aria-hidden="true">เปิดดูผลงาน ⤢</span></button>
+          <button class="trk-open gopen" type="button" data-i="0" aria-label="ดูผลงานสายเว็บเต็มจอ"><video muted playsinline preload="none" poster="img/v/sky.jpg" src="img/v/sky.mp4" aria-hidden="true"></video><span class="trk-n" aria-hidden="true"></span><span class="trk-zoom" aria-hidden="true">ดูเต็มจอ ⤢</span></button>
           <figcaption class="trk-cap"><b>World Events Globe</b><i>โดย สกาย</i><span>ลูกโลก 3D กดประเทศไหน ก็เล่าประวัติศาสตร์ให้ฟัง</span></figcaption>
         </figure>
         <script type="application/json" class="trk-list">[{"v":"sky","t":"World Events Globe","by":"โดย สกาย","d":"ลูกโลก 3D กดประเทศไหน ก็เล่าประวัติศาสตร์ให้ฟัง"},{"v":"evo","t":"WORDFILL","by":"โดย ทีม Evo","d":"เกมศัพท์อังกฤษ เติมคำให้ถูก แล้วตีบอสให้ล้ม"},{"v":"fate","t":"Melody Duel","by":"โดย เฟท","d":"เว็บร้องคาราโอเกะ เล่นคนเดียวหรือดวลกับเพื่อนก็ได้"}]</script>
@@ -510,12 +553,12 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
           <li><b><small>วัน 3</small>โชว์</b><span>ขึ้นออนไลน์ แล้วพรีเซนต์บนเวที</span></li>
         </ol>
         <div class="trk-get"><b>ได้กลับบ้าน</b><p>เว็บที่เปิดได้จริง 1 ชิ้น พร้อมลิงก์และคลิปไว้ใส่พอร์ต</p></div>
-        <div class="trk-ft"><p>เว็บแอป / เว็บเกม · ทำโปรเจกต์เดี่ยว</p><button class="trk-more gopen" type="button" data-i="0">ดูผลงานสายเว็บทั้ง 3 ชิ้น →</button></div>
+        <div class="trk-ft"><p>เครื่องมือ: UX/UI, Web App, Website</p><button class="trk-more gopen" type="button" data-i="0">ดูผลงานทั้งหมด →</button></div>
       </article>
       <article class="trk game" data-gal="gal-game" aria-labelledby="trk-g">
         <header class="trk-hd"><h3 id="trk-g">สายเกม</h3><p>สร้างเกมที่เพื่อนเล่นได้จริง</p></header>
         <figure class="trk-pol">
-          <button class="trk-open gopen" type="button" data-i="0" aria-label="ดูผลงานสายเกมเต็มจอ"><video muted playsinline preload="none" poster="img/v/kaka.jpg" src="img/v/kaka.mp4" aria-hidden="true"></video><span class="trk-n" aria-hidden="true"></span><span class="trk-zoom" aria-hidden="true">เปิดดูผลงาน ⤢</span></button>
+          <button class="trk-open gopen" type="button" data-i="0" aria-label="ดูผลงานสายเกมเต็มจอ"><video muted playsinline preload="none" poster="img/v/kaka.jpg" src="img/v/kaka.mp4" aria-hidden="true"></video><span class="trk-n" aria-hidden="true"></span><span class="trk-zoom" aria-hidden="true">ดูเต็มจอ ⤢</span></button>
           <figcaption class="trk-cap"><b>ai city</b><i>โดย kaka</i><span>เมืองทั้งเมืองใน Roblox เดิน วิ่ง ปีนตึกได้</span></figcaption>
         </figure>
         <script type="application/json" class="trk-list">[{"v":"kaka","t":"ai city","by":"โดย kaka","d":"เมืองทั้งเมืองใน Roblox เดิน วิ่ง ปีนตึกได้"},{"v":"element","t":"Element Royal","by":"โดย เฟื่อง","d":"เกมเอาตัวรอดใน Roblox เลือกธาตุ ใช้สกิล หนีลาวา"},{"v":"tonnam","t":"เกาะลอยฟ้า","by":"โดย ต้นน้ำ","d":"เกม 3D ใน Unity ผจญภัยบนเกาะกลางฟ้า"}]</script>
@@ -525,7 +568,7 @@ button.lv:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
           <li><b><small>วัน 3</small>โชว์</b><span>ปรับให้มันส์ แล้วให้เพื่อนลองเล่น</span></li>
         </ol>
         <div class="trk-get"><b>ได้กลับบ้าน</b><p>เดโมเกมที่เล่นได้จริง 1 เกม พร้อมคลิปไว้ใส่พอร์ต</p></div>
-        <div class="trk-ft"><p>Unity / Roblox · ทำโปรเจกต์เป็นทีม</p><button class="trk-more gopen" type="button" data-i="0">ดูผลงานสายเกมทั้ง 3 ชิ้น →</button></div>
+        <div class="trk-ft"><p>เครื่องมือ: Unity, Roblox, Game Design</p><button class="trk-more gopen" type="button" data-i="0">ดูผลงานทั้งหมด →</button></div>
       </article>
     </div>
 <script>
@@ -543,7 +586,7 @@ document.querySelectorAll('#tracks .trk').forEach(card=>{
   document.querySelectorAll('dialog.gal').forEach(d=>d.addEventListener('close',()=>{if(seen)play();}));
 });})();
 </script>
-<dialog class="gal" id="gal-web" aria-labelledby="gal-web-t"><button class="gx" type="button" aria-label="ปิด">ปิด ×</button><header class="gh"><h3 id="gal-web-t">ผลงานจริงของรุ่นพี่ สายเว็บ</h3><p>ทำเสร็จใน 3 วัน ที่ค่าย AI Kickstarter 2</p></header><ul class="gtrack"><li class="gs"><div class="gt"><small>สายเว็บ · 3 วัน</small><b>World Events Globe</b><span>ลูกโลก 3D หมุนได้ กดประเทศไหน ก็ขึ้นไทม์ไลน์ประวัติศาสตร์ของประเทศนั้น</span><em>โดย สกาย</em></div><video muted loop playsinline preload="none" poster="img/v/sky.jpg" src="img/v/sky.mp4" aria-label="คลิป World Events Globe"></video></li><li class="gs"><div class="gt"><small>สายเว็บ · 3 วัน</small><b>WORDFILL</b><span>เกมศัพท์อังกฤษบนเว็บ เติมคำให้ถูกเพื่อโจมตีบอส มีล็อกอินและตารางคะแนน</span><em>โดย ทีม Evo</em></div><video muted loop playsinline preload="none" poster="img/v/evo.jpg" src="img/v/evo.mp4" aria-label="คลิป WORDFILL"></video></li><li class="gs"><div class="gt"><small>สายเว็บ · 3 วัน</small><b>Melody Duel</b><span>เว็บร้องคาราโอเกะ เลือกเพลง ตั้งค่าเสียง แล้วร้องคนเดียวหรือดวลกับเพื่อน</span><em>โดย เฟท</em></div><video muted loop playsinline preload="none" poster="img/v/fate.jpg" src="img/v/fate.mp4" aria-label="คลิป Melody Duel"></video></li></ul><div class="gctl"><button class="gprev" type="button">← ก่อนหน้า</button><span class="gcount" aria-live="polite"></span><div class="gdots"></div><button class="gnext" type="button">ถัดไป →</button><button class="gplay off" type="button" aria-label="เล่นสไลด์อัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog><dialog class="gal" id="gal-game" aria-labelledby="gal-game-t"><button class="gx" type="button" aria-label="ปิด">ปิด ×</button><header class="gh"><h3 id="gal-game-t">ผลงานจริงของรุ่นพี่ สายเกม</h3><p>ทำเสร็จใน 3 วัน ที่ค่าย AI Kickstarter</p></header><ul class="gtrack"><li class="gs"><div class="gt"><small>Roblox · 3 วัน</small><b>ai city</b><span>เมืองทั้งเมืองใน Roblox มีตึก ถนน รถ และน้ำพุ เดิน วิ่ง ปีนตึกได้</span><em>โดย kaka</em></div><video muted loop playsinline preload="none" poster="img/v/kaka.jpg" src="img/v/kaka.mp4" aria-label="คลิป ai city"></video></li><li class="gs"><div class="gt"><small>Roblox · 3 วัน</small><b>Element Royal</b><span>เกมเอาตัวรอด เลือกธาตุ ใช้สกิล เก็บบัฟ แล้ววิ่งหนีลาวาที่กำลังขึ้นมา</span><em>โดย เฟื่อง</em></div><video muted loop playsinline preload="none" poster="img/v/element.jpg" src="img/v/element.mp4" aria-label="คลิป Element Royal"></video></li><li class="gs"><div class="gt"><small>Unity · 3 วัน</small><b>เกาะลอยฟ้า</b><span>เกม 3D มุมมองตัวละคร สำรวจเกาะกลางฟ้า มีระบบเก็บคะแนน</span><em>โดย ต้นน้ำ</em></div><video muted loop playsinline preload="none" poster="img/v/tonnam.jpg" src="img/v/tonnam.mp4" aria-label="คลิป เกาะลอยฟ้า"></video></li></ul><div class="gctl"><button class="gprev" type="button">← ก่อนหน้า</button><span class="gcount" aria-live="polite"></span><div class="gdots"></div><button class="gnext" type="button">ถัดไป →</button><button class="gplay off" type="button" aria-label="เล่นสไลด์อัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog>
+<dialog class="gal" id="gal-web" aria-labelledby="gal-web-t"><button class="gx" type="button" aria-label="ปิด">✕</button><header class="gh"><h3 id="gal-web-t">ผลงานจริงของรุ่นพี่ สายเว็บ</h3><p>ทำเสร็จใน 3 วัน ที่ค่าย AI Kickstarter 2</p></header><ul class="gtrack"><li class="gs"><div class="gt"><small>สายเว็บ · 3 วัน</small><b>World Events Globe</b><span>ลูกโลก 3D หมุนได้ กดประเทศไหน ก็ขึ้นไทม์ไลน์ประวัติศาสตร์ของประเทศนั้น</span><em>โดย สกาย</em></div><video muted loop playsinline preload="none" poster="img/v/sky.jpg" src="img/v/sky.mp4" aria-label="คลิป World Events Globe"></video></li><li class="gs"><div class="gt"><small>สายเว็บ · 3 วัน</small><b>WORDFILL</b><span>เกมศัพท์อังกฤษบนเว็บ เติมคำให้ถูกเพื่อโจมตีบอส มีล็อกอินและตารางคะแนน</span><em>โดย ทีม Evo</em></div><video muted loop playsinline preload="none" poster="img/v/evo.jpg" src="img/v/evo.mp4" aria-label="คลิป WORDFILL"></video></li><li class="gs"><div class="gt"><small>สายเว็บ · 3 วัน</small><b>Melody Duel</b><span>เว็บร้องคาราโอเกะ เลือกเพลง ตั้งค่าเสียง แล้วร้องคนเดียวหรือดวลกับเพื่อน</span><em>โดย เฟท</em></div><video muted loop playsinline preload="none" poster="img/v/fate.jpg" src="img/v/fate.mp4" aria-label="คลิป Melody Duel"></video></li></ul><div class="gctl"><div class="gdots"></div><button class="gplay" type="button" aria-label="หยุดเล่นอัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog><dialog class="gal" id="gal-game" aria-labelledby="gal-game-t"><button class="gx" type="button" aria-label="ปิด">✕</button><header class="gh"><h3 id="gal-game-t">ผลงานจริงของรุ่นพี่ สายเกม</h3><p>ทำเสร็จใน 3 วัน ที่ค่าย AI Kickstarter</p></header><ul class="gtrack"><li class="gs"><div class="gt"><small>Roblox · 3 วัน</small><b>ai city</b><span>เมืองทั้งเมืองใน Roblox มีตึก ถนน รถ และน้ำพุ เดิน วิ่ง ปีนตึกได้</span><em>โดย kaka</em></div><video muted loop playsinline preload="none" poster="img/v/kaka.jpg" src="img/v/kaka.mp4" aria-label="คลิป ai city"></video></li><li class="gs"><div class="gt"><small>Roblox · 3 วัน</small><b>Element Royal</b><span>เกมเอาตัวรอด เลือกธาตุ ใช้สกิล เก็บบัฟ แล้ววิ่งหนีลาวาที่กำลังขึ้นมา</span><em>โดย เฟื่อง</em></div><video muted loop playsinline preload="none" poster="img/v/element.jpg" src="img/v/element.mp4" aria-label="คลิป Element Royal"></video></li><li class="gs"><div class="gt"><small>Unity · 3 วัน</small><b>เกาะลอยฟ้า</b><span>เกม 3D มุมมองตัวละคร สำรวจเกาะกลางฟ้า มีระบบเก็บคะแนน</span><em>โดย ต้นน้ำ</em></div><video muted loop playsinline preload="none" poster="img/v/tonnam.jpg" src="img/v/tonnam.mp4" aria-label="คลิป เกาะลอยฟ้า"></video></li><li class="gs"><div class="gt"><small>Unity · 3 วัน</small><b>COMMAND SELECT</b><span>เกมยิงมุมมองบุคคลที่หนึ่ง ยิง วิ่ง สไลด์ ต่อคอมโบ มีบอส ลองเล่นได้จริงบน itch.io</span><a href="https://pepess1.itch.io/comand-select" target="_blank" rel="noopener">ลองเล่นบน itch.io ↗</a></div><img src="img/w/cs0.webp" alt="ภาพจากเกม COMMAND SELECT" width="1152" height="648" loading="lazy" decoding="async"></li></ul><div class="gctl"><div class="gdots"></div><button class="gplay" type="button" aria-label="หยุดเล่นอัตโนมัติ"><svg viewBox="0 0 20 20"><path class="pz" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="py" d="M6 4l10 6-10 6z"/></svg></button></div></dialog>
   </div>
 </section>
 
@@ -603,51 +646,25 @@ document.querySelectorAll('#tracks .trk').forEach(card=>{
 </style>
 <section class="dark seam" id="incamp" aria-labelledby="road-title">
   <div class="wrap">
-    <h2 class="h2 c" id="road-title">3 วัน ทำอะไรบ้าง?</h2><p class="lead c">ดูเวลาเรียนและช่วงลงมือทำของแต่ละวัน<br>กิจกรรมเสริมท้ายวัน เข้าร่วมได้ตามสะดวก</p>
+    <h2 class="h2 c" id="road-title">3 วันในค่าย ทำอะไรบ้าง</h2>
     <div class="rd" id="rd">
       <svg class="rd-line" aria-hidden="true"><defs><pattern id="pRoad" patternUnits="userSpaceOnUse" width="300" height="70"><image href="img/h/strip-orange.webp" x="-20" y="-10" width="340" height="90" preserveAspectRatio="none"/></pattern></defs><path class="ghost" id="rdGhost"/><path class="fib" id="rdFib"/><path class="ink" id="rdPath"/></svg>
       <article class="stop" data-io>
-        <div class="pol" aria-hidden="true"><figure><div class="scene"><img loading="lazy" decoding="async" src="img/h/cork.webp" alt="" width="760" height="934" style="width:70%;left:15%;top:5%"></div><figcaption>บอร์ดไอเดียวันแรก</figcaption></figure></div>
-        <div class="tx"><p class="d"><span class="brush">11</span><small>ธ.ค.<br>วันที่ 1 ศุกร์</small></p><h3><span>เรียนใช้ AI</span> <span>แล้วคิดไอเดียงาน</span></h3><button class="pbtn" type="button" data-sheet="sh-1" aria-haspopup="dialog">เปิดตารางวันที่ 1 <span aria-hidden="true">+</span></button></div>
+        <button class="pol" type="button" data-sheet="sh-1" aria-label="วันที่ 1 ดูรายละเอียด"><figure><div class="scene"><img loading="lazy" decoding="async" src="img/h/cork.webp" alt="" width="760" height="934" style="width:70%;left:15%;top:5%"></div><figcaption>บอร์ดไอเดียวันแรก</figcaption></figure></button>
+        <div class="tx"><p class="d"><span class="brush">11</span><small>ธ.ค.<br>วันที่ 1 ศุกร์</small></p><h3><span>เรียนใช้ AI</span> <span>แล้วคิดไอเดียงาน</span></h3><button class="pbtn" type="button" data-sheet="sh-1" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
       <article class="stop" data-io>
-        <div class="pol" aria-hidden="true"><figure><div class="scene"><img loading="lazy" decoding="async" src="img/h/ham-web.webp" alt="หนูแฮมสเตอร์กำลังทำเว็บ" width="560" height="562" style="width:60%;left:2%;top:3%"><img loading="lazy" decoding="async" src="img/h/ham-game.webp" alt="หนูแฮมสเตอร์กำลังเล่นเกมที่ตัวเองทำ" width="560" height="387" style="width:70%;right:1%;bottom:4%"></div><figcaption>ลงมือสร้างจริง ทั้งเกมและเว็บ</figcaption></figure></div>
-        <div class="tx"><p class="d"><span class="brush">12</span><small>ธ.ค.<br>วันที่ 2 เสาร์</small></p><h3><span>แยกสาย</span> <span>ลงมือทำงานของตัวเอง</span></h3><button class="pbtn" type="button" data-sheet="sh-2" aria-haspopup="dialog">เปิดตารางวันที่ 2 <span aria-hidden="true">+</span></button></div>
+        <button class="pol" type="button" data-sheet="sh-2" aria-label="วันที่ 2 ดูรายละเอียด"><figure><div class="scene"><img loading="lazy" decoding="async" src="img/h/ham-web.webp" alt="หนูแฮมสเตอร์กำลังทำเว็บ" width="560" height="562" style="width:60%;left:2%;top:3%"><img loading="lazy" decoding="async" src="img/h/ham-game.webp" alt="หนูแฮมสเตอร์กำลังเล่นเกมที่ตัวเองทำ" width="560" height="387" style="width:70%;right:1%;bottom:4%"></div><figcaption>ลงมือสร้างจริง ทั้งเกมและเว็บ</figcaption></figure></button>
+        <div class="tx"><p class="d"><span class="brush">12</span><small>ธ.ค.<br>วันที่ 2 เสาร์</small></p><h3><span>แยกสาย</span> <span>ลงมือทำงานของตัวเอง</span></h3><button class="pbtn" type="button" data-sheet="sh-2" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
       <article class="stop" data-io>
-        <div class="pol" aria-hidden="true"><figure><div class="scene"><img loading="lazy" decoding="async" src="img/h/stage.webp" alt="" width="760" height="690" style="width:88%;left:6%;top:6%"><img loading="lazy" decoding="async" src="img/h/st-point.webp" alt="" width="307" height="517" style="width:30%;right:32%;bottom:8%"></div><figcaption>โชว์ผลงานบนเวที</figcaption></figure></div>
-        <div class="tx"><p class="d"><span class="brush">13</span><small>ธ.ค.<br>วันที่ 3 อาทิตย์</small></p><h3><span>ทำงานให้เสร็จ</span> <span>แล้วโชว์บนเวที</span></h3><button class="pbtn" type="button" data-sheet="sh-3" aria-haspopup="dialog">เปิดตารางวันที่ 3 <span aria-hidden="true">+</span></button></div>
+        <button class="pol" type="button" data-sheet="sh-3" aria-label="วันที่ 3 ดูรายละเอียด"><figure><div class="scene"><img loading="lazy" decoding="async" src="img/h/stage.webp" alt="" width="760" height="690" style="width:88%;left:6%;top:6%"><img loading="lazy" decoding="async" src="img/h/st-point.webp" alt="" width="307" height="517" style="width:30%;right:32%;bottom:8%"></div><figcaption>โชว์ผลงานบนเวที</figcaption></figure></button>
+        <div class="tx"><p class="d"><span class="brush">13</span><small>ธ.ค.<br>วันที่ 3 อาทิตย์</small></p><h3><span>ทำงานให้เสร็จ</span> <span>แล้วโชว์บนเวที</span></h3><button class="pbtn" type="button" data-sheet="sh-3" aria-haspopup="dialog">ดูรายละเอียด</button></div>
       </article>
       <p class="goal"><img decoding="async" class="gstamp" src="img/h/bd-stamp.webp" alt="" width="305" height="337" loading="lazy"><img decoding="async" src="img/h/st-group.webp" alt="" width="562" height="380" loading="lazy">จบ 3 วัน มีผลงานจริง</p>
     </div>
   </div>
 </section>
-<section class="dark seam" id="level" aria-labelledby="level-title">
-  <div class="wrap">
-    <div class="c"><p class="eyebrow">สิ่งที่จะได้จากค่ายนี้</p><h2 class="h2" id="level-title">จบค่าย ได้อะไรกลับไป?</h2><p class="lv-lead">ทั้งผลงานของตัวเอง และทักษะที่ใช้สร้างชิ้นต่อไป</p></div>
-
-    <div class="takeaways"><article><span>01</span><h3>ผลงานของเรา</h3><p>เกมหรือเว็บที่ลงมือสร้าง พร้อมคลิปสาธิตไว้เล่าต่อ</p></article><article><span>02</span><h3>เกียรติบัตร</h3><p>หลักฐานการเข้าร่วมค่าย เก็บคู่กับผลงานของตัวเอง</p></article><article><span>03</span><h3>ต่อยอดใส่พอร์ต</h3><p>เล่าโจทย์ สิ่งที่ทำ และวิธีแก้ปัญหา ให้เห็นทักษะผ่านงานจริง</p></article></div><h3 class="skills-title">ทักษะที่โคตรจำเป็น</h3><p class="c">เลือกหัวข้อเพื่อดูสิ่งที่จะได้ฝึก</p><div class="lvgrid"><div class="stwrap">
-    <img loading="lazy" decoding="async" class="ptr" id="ptr" src="img/h/hand-point.webp" alt="" width="600" height="627" aria-hidden="true">
-    <ol class="stair" id="stair">
-              <li><button type="button" class="lv" style="--w:66%;--d:0" data-i="0" aria-expanded="true" aria-controls="lvnote"><strong>ใช้เครื่องมือให้ตรงกับงาน</strong><span>คิดไอเดียใช้แชต AI เขียนโค้ดใช้ Agent ทำภาพใช้ AI สร้างภาพ</span></button></li>
-        <li><button type="button" class="lv" style="--w:73%;--d:1" data-i="1" aria-expanded="false" aria-controls="lvnote"><strong>ใช้เอนจินสร้างงานจริง</strong><span>เรียนรู้ Unity / Roblox หรือเครื่องมือสร้างเว็บ ตามสายที่เลือก</span></button></li>
-      <li><button type="button" class="lv" style="--w:80%;--d:2" data-i="2" aria-expanded="false" aria-controls="lvnote"><strong>ออกแบบก่อนลงมือทำ</strong><span>กำหนดคนใช้ เลือกฟีเจอร์หลัก แล้ววางหน้าจอหรือฉาก</span></button></li>
-      <li><button type="button" class="lv" style="--w:89%;--d:3" data-i="3" aria-expanded="false" aria-controls="lvnote"><strong>ฝึกเรียนรู้และเสริมแรงร่วมกับเพื่อนๆ <small>(+ได้เพื่อนด้วยนะ)</small></strong><span>ติดตรงไหน มีเพื่อนกับพี่ช่วย แชร์ Prompt และเทคนิคกัน</span></button></li>
-      <li><button type="button" class="lv top" style="--w:100%;--d:4" data-i="4" aria-expanded="false" aria-controls="lvnote"><strong>ทดสอบงาน แล้วเตรียมใส่พอร์ต</strong><span>ปล่อยลิงก์ให้คนอื่นลองเล่น เอาผลมาปรับ แล้วใส่พอร์ต</span><em class="camp">ค่ายนี้พาไปถึงตรงนี้</em></button></li>
-    </ol></div>
-    <div class="note" id="lvnote" aria-live="polite"><i class="shd" aria-hidden="true"></i>
-        <div class="nb" data-n="0"><p class="nt"><b>งานแต่ละแบบ ใช้ AI คนละตัว</b> <span>ไม่ต้องใช้ตัวเดียวทำทุกอย่าง เลือกให้ตรงงาน ได้ผลดีกว่าและเร็วกว่า</span></p>
-          <div class="demo plan"><p class="pt">งานนี้ใช้อะไรดี</p><p class="ok">คิดไอเดีย วางแผน → แชต AI</p><p class="ok">เขียนโค้ด แก้บั๊ก → AI Agent</p><p class="ok">ทำภาพ ไอคอน → AI สร้างภาพ</p><p class="ok">สั่งงานใน Unity ตรงๆ → Agent + MCP</p></div></div>
-        <div class="nb" data-n="1" hidden><p class="nt"><b>รู้จักเครื่องมือ แล้วสร้างต้นแบบ</b><span>สายเกมใช้ Unity / Roblox สายเว็บฝึก UX/UI และระบบเว็บ</span></p><div class="demo plan"><p class="ok">เตรียมเครื่องมือให้พร้อม</p><p class="ok">สร้างระบบหลักของโปรเจกต์</p><p class="ok">ทดสอบ แก้ปัญหา แล้วเก็บรายละเอียด</p></div></div><div class="nb" data-n="2" hidden><p class="nt"><b>เริ่มจากโจทย์ แล้ววางแผนให้ทำทัน</b><span>ฝึกหลักการออกแบบก่อนให้ AI ช่วยสร้าง</span></p><div class="demo plan"><p class="ok">งานนี้ทำให้ใครใช้</p><p class="ok">เลือกฟีเจอร์ที่ต้องมีก่อน</p><p class="ok">วางหน้าจอ ฉาก หรือวงจรการเล่น</p><p class="ok">สร้างต้นแบบ แล้วทดสอบ</p></div></div><div class="nb" data-n="3" hidden><p class="nt"><b>ติดตรงไหน มีเพื่อนกับพี่ช่วย</b> <span>แชร์เทคนิคกัน ทำงานไปด้วยกัน (+ได้เพื่อนด้วยนะ)</span></p>
-          <div class="demo chat"><p class="u">ใครทำให้ศัตรูเดินตามผู้เล่นได้บ้าง</p><p class="a">เราทำได้ละ เดี๋ยวส่ง prompt ให้</p><p class="u">ได้แล้ว ขอบคุณมาก!</p><p class="a">เดี๋ยวลองเล่นเกมเราด้วยนะ</p></div></div>
-        <div class="nb" data-n="4" hidden><p class="nt"><b>ให้คนอื่นลองใช้จริง แล้วเอาผลมาปรับ</b> <span>ปล่อยลิงก์ให้คนอื่นเล่น ดูว่าจุดไหนต้องแก้ แล้วเอาลิงก์นี้ใส่พอร์ต</span></p>
-          <p class="real-tag">ตัวอย่างจริง: เกม COMMAND SELECT บน itch.io</p>
-          <div class="demo web"><div class="wbar"><i></i><i></i><i></i><span>pepess1.itch.io/comand-select</span></div><img decoding="async" src="img/h/demo-itch.webp" alt="ภาพปกเกม COMMAND SELECT" width="720" height="203" loading="lazy"><div class="wrow"><div><b>COMMAND SELECT</b><small>เกมยิงบอส มุมมองบุรุษที่หนึ่ง</small></div><span class="dl">ดาวน์โหลดเล่นฟรี</span></div></div></div>
-    </div></div><div class="portfolio-note"><h3>ให้ผลงานเล่าว่าเราทำอะไรเป็น</h3><p>ใส่เดโมหรือคลิป พร้อมอธิบายหน้าที่ของเราและวิธีแก้ปัญหา น้ำหนักของงานขึ้นอยู่กับคุณภาพ ความเกี่ยวข้องกับสาขา และเกณฑ์ของแต่ละโครงการ</p></div><a class="tcas-card" href="tcas.html">
-      <span class="tc-ph" aria-hidden="true"><img decoding="async" src="img/h/pj-kmitl.webp" alt="" width="790" height="615" loading="lazy"><img decoding="async" src="img/h/pj-kmutt.webp" alt="" width="790" height="615" loading="lazy"><img decoding="async" src="img/h/pj-kmutnb.webp" alt="" width="790" height="484" loading="lazy"></span>
-      <span class="tc-tx"><small class="tc-when">วางแผนยื่นต่อหลังจบค่าย</small><b>ต่อยอดสู่<mark>พอร์ต</mark></b><em>ดูข้อมูลยื่น 3 พระจอม<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
-      <span class="tc-seals" aria-hidden="true"><img src="img/h/seal-kmitl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="img/h/seal-kmutt.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="img/h/seal-kmutnb.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
-    </a><p class="next-step">อยากพัฒนาต่อ? <a href="https://www.hamsterhub.co/">ดูผลงานและกิจกรรมของ Hamster Hub ↗</a></p></div></section>
 <style>
 html,*{scrollbar-width:none}::-webkit-scrollbar{display:none}
 dialog.sheet{border:0;padding:0;margin:auto;width:min(700px,calc(100% - 24px));max-height:90vh;background:none;color:var(--ink);overflow:visible}
@@ -688,9 +705,9 @@ dialog.sheet .crb{position:absolute;left:50%;top:50%;width:150px;height:auto;mar
 @media (max-width:560px){.sheet ol.steps{grid-template-columns:1fr}.sheet .in{padding:28px 16px 22px}}
 @media (prefers-reduced-motion:reduce){.sheet[open] ol.steps li{animation:none}}
 </style>
-<dialog class="sheet wide" id="sh-1" aria-labelledby="sh-1-t"><img class="crb" src="img/h/crball.webp" alt="" width="360" height="385"><div class="in"><button class="x" type="button" aria-label="ปิด">ปิด ×</button><header class="sh-top"><span class="sh-n">11</span><span class="sh-d">ธ.ค.<br>วันที่ 1 ศุกร์</span></header><h3 class="sh-t" id="sh-1-t">ใช้ AI วางไอเดีย</h3><p class="schedule-label">ช่วงเรียนและลงมือทำ</p><ol class="sh-list"><li><time>18.30–19.00</time><div><b>เช็กอิน</b></div></li><li><time>19.35–20.05</time><div><b>รู้จักเพื่อนร่วมค่าย</b></div></li><li><time>20.05–20.25</time><div><b>ติดตั้งเครื่องมือและ Antigravity IDE</b></div></li><li><time>20.30–21.15</time><div><b>เลือกใช้ AI · Codex, Claude, Skill.md, Agent และ MCP</b></div></li><li><time>21.20–22.00</time><div><b>ฝึก Prompt หาไอเดียและออกแบบ</b></div></li><li><time>22.00–22.10</time><div><b>พรีเซนต์ไอเดีย</b></div></li></ol><details class="extra-schedule"><summary>กิจกรรมเสริม · เข้าร่วมตามสะดวก <span aria-hidden="true">+</span></summary><ol class="sh-list"><li><time>22.25–23.00</time><div><b>เล่นเกม ดูหนังกับพี่บ้าน</b></div></li></ol></details><h4 class="rt-h" id="routes-title">เลือก Route ที่อยากทำ</h4><p style="margin-top:4px">กดเปิดแต่ละ Route เพื่อดูขั้นตอนและผลงานที่ได้</p><div class="folder"><div class="tabs" role="tablist" aria-label="เลือกสาย" id="tabs"></div><div class="folder-body" role="tabpanel" id="panel"></div></div><small>เวลาอาจขยับเล็กน้อยตามหน้างาน</small></div></dialog>
-<dialog class="sheet" id="sh-2" aria-labelledby="sh-2-t"><img class="crb" src="img/h/crball.webp" alt="" width="360" height="385"><div class="in"><button class="x" type="button" aria-label="ปิด">ปิด ×</button><header class="sh-top"><span class="sh-n">12</span><span class="sh-d">ธ.ค.<br>วันที่ 2 เสาร์</span></header><h3 class="sh-t" id="sh-2-t">ลงมือสร้างต้นแบบ</h3><p class="schedule-label">ช่วงเรียนและลงมือทำ</p><ol class="sh-list"><li><time>13.00–14.00</time><div><b>พื้นฐานเครื่องมือ Components, Tile Map และ Lighting</b></div></li><li><time>14.10–14.30</time><div><b>แข่งจัดแมพ</b></div></li><li><time>15.00–16.00</time><div><b>แยกสาย: UX/UI · 2D/3D/Roblox · System Design</b></div></li><li><time>16.00–18.00</time><div><b>ทำต้นแบบ เติมภาพ เสียง แสง และ Asset</b></div></li><li><time>19.30–20.30</time><div><b>ทำเควสต์กับพี่</b></div></li><li><time>20.35–21.00</time><div><b>พัฒนาโปรเจกต์ พร้อมรับคำปรึกษา</b></div></li></ol><details class="extra-schedule"><summary>กิจกรรมเสริม · เข้าร่วมตามสะดวก <span aria-hidden="true">+</span></summary><ol class="sh-list"><li><time>18.00–18.30</time><div><b>โชว์ความคืบหน้า รับแต้มแลก Asset</b></div></li><li><time>19.00–19.25</time><div><b>ตีบอส ลุ้นตั๋วแลก Asset</b></div></li><li><time>21.00–21.30</time><div><b>แต่งเรื่องครอสโอเวอร์ข้ามกลุ่ม</b></div></li><li><time>21.35–23.00</time><div><b>เล่นเกม คุยกับพี่บ้าน</b></div></li></ol></details><small>เวลาอาจขยับเล็กน้อยตามหน้างาน</small></div></dialog>
-<dialog class="sheet" id="sh-3" aria-labelledby="sh-3-t"><img class="crb" src="img/h/crball.webp" alt="" width="360" height="385"><div class="in"><button class="x" type="button" aria-label="ปิด">ปิด ×</button><header class="sh-top"><span class="sh-n">13</span><span class="sh-d">ธ.ค.<br>วันที่ 3 อาทิตย์</span></header><h3 class="sh-t" id="sh-3-t">เก็บงาน พร้อมโชว์</h3><p class="schedule-label">ช่วงเรียนและลงมือทำ</p><ol class="sh-list"><li><time>14.00–17.00</time><div><b>เก็บงาน เช็กความคืบหน้ากับสตาฟ</b></div></li><li><time>17.00–17.30</time><div><b>ฝึกเล่าผลงาน</b></div></li><li><time>17.30–18.00</time><div><b>เช็กความพร้อม แก้บั๊กกับ Mentor</b></div></li><li><time>18.00–19.55</time><div><b>อัดคลิปและซ้อมพรีเซนต์</b></div></li><li><time>20.00–20.30</time><div><b>ตัวแทนบ้านโชว์ผลงาน รับฟีดแบ็ก</b></div></li><li><time>20.40–21.00</time><div><b>สรุปผลงานเด่น ปิดค่าย</b></div></li></ol><details class="extra-schedule"><summary>กิจกรรมเสริม · เข้าร่วมตามสะดวก <span aria-hidden="true">+</span></summary><ol class="sh-list"><li><time>15.00–15.10</time><div><b>ตีบอส แลก Asset รอบสุดท้าย</b></div></li><li><time>21.00 เป็นต้นไป</time><div><b>เส้นทางต่อไป · เรียนต่อและเผยแพร่ผลงาน</b></div></li><li><time>22.00</time><div><b>After Party</b></div></li></ol></details><small>เวลาอาจขยับเล็กน้อยตามหน้างาน</small></div></dialog>
+<dialog class="sheet wide" id="sh-1" aria-labelledby="sh-1-t"><img class="crb" src="img/h/crball.webp" alt="" width="360" height="385"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><header class="sh-top"><span class="sh-n">11</span><span class="sh-d">ธ.ค.<br>วันที่ 1 ศุกร์</span></header><h3 class="sh-t" id="sh-1-t">เรียนใช้ AI แล้วคิดไอเดียงาน</h3><ol class="sh-list"><li><time>18.30–19.00</time><div><b>เช็กอิน</b></div></li><li><time>19.35–20.05</time><div><b>กิจกรรมละลายพฤติกรรม</b></div></li><li><time>20.05–20.25</time><div><b>ติดตั้งเครื่องมือ</b><span>เครื่องมือทำเกม และ Antigravity IDE</span></div></li><li><time>20.30–21.15</time><div><b>เรียนใช้ AI ขั้นสูง</b><span>รวมห้องใหญ่กับวิทยากร: เลือก AI ให้ถูกงาน, Skill.md, Prompt, Sub-agent, Multi-agent, MCP และ AI ตัวอื่นอย่าง Codex, Claude</span></div></li><li><time>21.20–22.00</time><div><b>Prompt Engineering</b><span>หาไอเดีย ออกแบบ</span></div></li><li><time>22.00–22.10</time><div><b>พรีเซนต์ไอเดีย</b></div></li><li><time>22.25–23.00</time><div><b>เล่นกับพี่บ้าน</b><span>เล่นเกม ดูหนัง แข่งเกม</span></div></li></ol><h4 class="rt-h" id="routes-title">เลือก Route ที่อยากทำ</h4><p style="margin-top:4px">กดเปิดแต่ละ Route เพื่อดูขั้นตอนและผลงานที่ได้</p><div class="folder"><div class="tabs" role="tablist" aria-label="เลือกสาย" id="tabs"></div><div class="folder-body" role="tabpanel" id="panel"></div></div><small>เวลาอาจขยับเล็กน้อยตามหน้างาน</small></div></dialog>
+<dialog class="sheet" id="sh-2" aria-labelledby="sh-2-t"><img class="crb" src="img/h/crball.webp" alt="" width="360" height="385"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><header class="sh-top"><span class="sh-n">12</span><span class="sh-d">ธ.ค.<br>วันที่ 2 เสาร์</span></header><h3 class="sh-t" id="sh-2-t">แยกสาย ลงมือทำงานของตัวเอง</h3><ol class="sh-list"><li><time>13.00–14.00</time><div><b>เรียนพื้นฐานเพิ่ม</b><span>Interface, Tools, Components, Tile Map และ Lighting</span></div></li><li><time>14.10–14.30</time><div><b>ประกวดแมพ</b><span>แข่งจัดแมพกับเพื่อน ๆ</span></div></li><li><time>15.00–16.00</time><div><b>เรียนแยกสาย</b><span>UX/UI, จัดแมพ 2D/3D/Roblox หรือ System Design</span></div></li><li><time>16.00–18.00</time><div><b>ลงมือทำต้นแบบ</b><span>ทำ MVP ของตัวเอง เก็บงานเสียงและแสง ใช้ Asset Store</span></div></li><li><time>18.00–18.30</time><div><b>พรีเซนต์ความคืบหน้า</b><span>ไม่บังคับ ได้แต้มไว้แลก Asset</span></div></li><li><time>19.00–19.25</time><div><b>อีเวนต์ประจำวัน</b><span>ร่วมกันตีบอส ลุ้นตั๋วแลก Asset</span></div></li><li><time>19.30–20.30</time><div><b>ทำเควสต์</b><span>มีพี่คอยสอนใกล้ ๆ</span></div></li><li><time>20.35–21.00</time><div><b>ทำงานของตัวเอง</b><span>กลับเข้าห้อง รุ่นพี่คอยให้คำปรึกษา</span></div></li><li><time>21.00–21.30</time><div><b>กิจกรรมพิเศษ</b><span>แต่งเรื่องราวครอสโอเวอร์กับอีกกลุ่ม แล้วเล่าให้เพื่อนฟัง</span></div></li><li><time>21.35–23.00</time><div><b>เล่นกับพี่บ้าน</b><span>เล่นเกม คุยเล่น พักสบาย ๆ</span></div></li></ol><small>เวลาอาจขยับเล็กน้อยตามหน้างาน</small></div></dialog>
+<dialog class="sheet" id="sh-3" aria-labelledby="sh-3-t"><img class="crb" src="img/h/crball.webp" alt="" width="360" height="385"><div class="in"><button class="x" type="button" aria-label="ปิด">✕</button><header class="sh-top"><span class="sh-n">13</span><span class="sh-d">ธ.ค.<br>วันที่ 3 อาทิตย์</span></header><h3 class="sh-t" id="sh-3-t">ทำงานให้เสร็จ แล้วโชว์บนเวที</h3><ol class="sh-list"><li><time>14.00–17.00</time><div><b>ทำงานให้เสร็จ</b><span>ทยอยเข้ามาพรีเซนต์ความคืบหน้าให้พี่สตาฟ</span></div></li><li><time>15.00–15.10</time><div><b>ตีบอสครั้งสุดท้าย</b><span>ลุ้นตั๋วแลก Asset รอบสุดท้าย</span></div></li><li><time>17.00–17.30</time><div><b>เรียนวิธีพรีเซนต์</b><span>พี่บ้านสอนเล่าผลงานให้น่าสนใจ</span></div></li><li><time>17.30–18.00</time><div><b>เช็กความพร้อม</b><span>Mentor ช่วยงานที่ยังติดบั๊กหรือยังเล่นไม่ได้</span></div></li><li><time>18.00–19.55</time><div><b>อัดคลิปผลงาน</b><span>อัดคลิปเก็บไว้ และซ้อมพรีเซนต์กับบ้าน</span></div></li><li><time>20.00–20.30</time><div><b>โชว์ผลงานบนเวที</b><span>ตัวแทนบ้านละ 2 ทีม คนละไม่เกิน 2 นาที เพื่อน ๆ ได้ลองเล่น และรับคำแนะนำจาก Mentor</span></div></li><li><time>20.40–21.00</time><div><b>ปิดค่าย</b><span>รุ่นพี่ให้แรงบันดาลใจ และสรุปผลงานเด่น</span></div></li><li><time>21.00 เป็นต้นไป</time><div><b>คุยเรื่องเรียนต่อ</b><span>ถามรุ่นพี่เรื่องทำเกม ผลงาน และเส้นทางเรียนต่อ ใครพร้อมอัปเกมขึ้น itch.io ได้เลย</span></div></li><li><time>22.00</time><div><b>After party</b><span>ปาร์ตี้ปิดท้ายค่าย</span></div></li></ol><small>เวลาอาจขยับเล็กน้อยตามหน้างาน</small></div></dialog>
 
 <!-- ============ ROUTES ============ -->
 <style>
@@ -772,7 +789,24 @@ dialog.sheet .crb{position:absolute;left:50%;top:50%;width:150px;height:auto;mar
 @media (max-width:720px){.rd{margin-top:80px}}
 </style>
 <div class="aurora-tear" aria-hidden="true"><div class="glow"></div><i class="sp" style="left:14%;animation-delay:0s"></i><i class="sp" style="left:27%;animation-delay:1.6s"></i><i class="sp" style="left:41%;animation-delay:0.7s"></i><i class="sp" style="left:58%;animation-delay:2.3s"></i><i class="sp" style="left:72%;animation-delay:1.1s"></i><i class="sp" style="left:86%;animation-delay:2.8s"></i></div>
-
+<section class="hot" id="register" aria-labelledby="reg-title">
+  <div class="wrap">
+    <h2 class="ready" id="reg-title" aria-label="พร้อมหรือยัง?"><span aria-hidden="true">พร้อม</span><span aria-hidden="true">หรือยัง</span><span class="q" aria-hidden="true">?</span></h2>
+    <p class="reg-when">3 วัน 11–13 ธ.ค. 2569 สายเกมและสายเว็บ</p>
+    <div class="puppet" id="puppet">
+      <svg class="strings" aria-hidden="true"><path/><path/><path/></svg>
+      <img loading="lazy" decoding="async" class="handimg" id="handImg" src="img/c/hand3.webp" alt="" width="620" height="444" aria-hidden="true">
+      <div class="home" id="home">
+        <a class="marion" id="marion" href="https://page.line.me/jkm4247u?openQrModal=true" aria-label="สมัครเลย 190 บาท ทัก LINE ทีมงาน"><span class="mt">สมัครเลย</span><b class="mp">190</b><span class="mu">บาท</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+        <a class="tcas-card" href="tcas.html">
+      <span class="tc-ph" aria-hidden="true"><img decoding="async" src="img/h/pj-kmitl.webp" alt="" width="790" height="615" loading="lazy"><img decoding="async" src="img/h/pj-kmutt.webp" alt="" width="790" height="615" loading="lazy"><img decoding="async" src="img/h/pj-kmutnb.webp" alt="" width="790" height="484" loading="lazy"></span>
+      <span class="tc-tx"><small class="tc-when">จบค่าย 13 ธ.ค.</small><b>ยื่น 3 พระจอม<mark>ทัน</mark></b><em>ดูวันปิดรับของ สจล. มจธ. มจพ.<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span>
+      <span class="tc-seals" aria-hidden="true"><img src="img/h/seal-kmitl.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="img/h/seal-kmutt.webp" alt="" width="240" height="240" loading="lazy" decoding="async"><img src="img/h/seal-kmutnb.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+    </a>
+  </div>
+</section>
 
 <!-- ============ FAQ ============ -->
 <style>
@@ -948,27 +982,12 @@ footer a{color:var(--paper)}
     <div class="faq" id="faqList"></div>
   </div>
 </section>
-<section class="hot" id="register" aria-labelledby="reg-title">
-  <div class="wrap">
-    <h2 class="ready" id="reg-title" aria-label="พร้อมหรือยัง?"><span aria-hidden="true">พร้อม</span><span aria-hidden="true">หรือยัง</span><span class="q" aria-hidden="true">?</span></h2>
-    <p class="reg-when">11–13 ธ.ค. 2569 · ออนไลน์ผ่าน Discord · ไม่มีค่าเครื่องมือเพิ่ม</p>
-    <div class="puppet" id="puppet">
-      <svg class="strings" aria-hidden="true"><path/><path/><path/></svg>
-      <img loading="lazy" decoding="async" class="handimg" id="handImg" src="img/c/hand3.webp" alt="" width="620" height="444" aria-hidden="true">
-      <div class="home" id="home">
-        <a class="marion" id="marion" href="https://page.line.me/jkm4247u?openQrModal=true" aria-label="สมัครเลย 190 บาท ทัก LINE ทีมงาน"><span class="mt">สมัครเลย</span><b class="mp">190</b><span class="mu">บาท</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-
-  </div>
-</section>
 </main>
 
 <footer class="seam dark"><div class="wrap"><p>ภาพประกอบทำจากมาสคอต Hamster Hub ภาพที่สร้างด้วย AI และภาพหน้าจอผลงานจริง โลโก้ 3 พระจอมใช้เพื่ออ้างถึงเท่านั้น ค่ายไม่ได้จัดร่วมกับมหาวิทยาลัย</p><p><a href="https://www.hamsterhub.co/">เว็บไซต์ Hamster Hub</a> &nbsp; <a href="https://page.line.me/jkm4247u?openQrModal=true">ติดต่อทีมงานทาง LINE</a></p></div></footer>
 <a class="totop" href="#top" aria-label="กลับขึ้นบนสุด"><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><b>บนสุด</b></a>
 <div class="bar"><div><b>AI KICKSTARTER 3</b><small>11–13 ธ.ค. 2569</small></div><a class="pbtn cta" href="#register">สมัคร<span class="pr">190</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
 
-<link rel="stylesheet" href="interface.css">
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1309,7 +1328,12 @@ const TABS=[['all','ทั้งหมด'],['web','สายเว็บ'],['ga
  $$('.ready>span:not(.q)').forEach(sp=>{const t=sp.textContent;const gs=sg?[...sg.segment(t)].map(x=>x.segment):[...t];sp.textContent='';gs.forEach(g=>{const i=document.createElement('i');i.dataset.t=g;i.textContent=g;i.style.cssText=`--r:${((rnd()-.5)*10).toFixed(1)}deg;--y:${((rnd()-.5)*10).toFixed(0)}px;--k:${k++}`;sp.append(i);});});}
 
 /* faq */
-const FAQ=[["ไม่มีพื้นฐานเขียนโค้ดเลย เรียนได้ไหม?","ได้ครับ เริ่มจากเตรียมเครื่องมือและพื้นฐาน ก่อนลงมือสร้างโปรเจกต์ มีพี่ ๆ ช่วยระหว่างค่าย เลือกสายให้เหมาะกับอุปกรณ์และสิ่งที่อยากทำได้"],["ยังไม่รู้ว่าจะเลือกเกมหรือเว็บดี?","เริ่มจากดูตัวอย่างผลงานของทั้งสองสาย สายเกมใช้ Unity / Roblox ทำงานเป็นทีม ส่วนสายเว็บทำเว็บแอปหรือเว็บเกมเป็นโปรเจกต์เดี่ยว ถ้ายังลังเล ทักทีมงานให้ช่วยเลือกก่อนสมัครได้"],["ไม่มีคอมพิวเตอร์ เข้าร่วมได้ไหม?","เข้าร่วมได้ทั้งมีและไม่มีคอมพิวเตอร์ แต่ถ้าเลือกทำเกมด้วย Unity หรือ Roblox ต้องมีคอมพิวเตอร์ แจ้งอุปกรณ์ที่ใช้กับทีมงานก่อนสมัคร เพื่อช่วยเลือกแนวทางที่ทำได้จริง"],["190 บาท มีค่าเครื่องมือเพิ่มไหม?","ไม่มีค่าเครื่องมือเพิ่มสำหรับการเรียนในค่าย ราคาเข้าร่วม 190 บาท"],["ไม่ว่างบางช่วง หรือตามไม่ทัน ทำอย่างไร?","แจ้งพี่ ๆ ได้ มีทีมคอยช่วยทบทวนและพากลับมาตามเนื้อหา กิจกรรมเสริมท้ายวันเข้าร่วมได้ตามสะดวก ถ้าทราบว่าจะพลาดช่วงเรียน แจ้งวันและเวลากับทีมงานก่อนสมัคร"],["ผลงานจากค่ายนี้ ช่วยให้พอร์ตมีน้ำหนักแค่ไหน?","ผลงานช่วยแสดงว่าลงมือทำอะไรได้จริง ควรมีเดโมหรือคลิป พร้อมอธิบายส่วนที่ทำเองและวิธีแก้ปัญหา น้ำหนักขึ้นอยู่กับคุณภาพงาน ความเกี่ยวข้องกับสาขา และเกณฑ์รับสมัครของแต่ละโครงการ"],["อยากเรียนต่อกับ Hamster Hub มีคอร์สอะไรบ้าง?","ทักทีมงานพร้อมบอกว่าอยากทำเกมหรือเว็บ และเป้าหมายของเรา เพื่อให้ช่วยแนะนำคอร์สหรือกิจกรรมที่เหมาะ <a href=\"https://page.line.me/jkm4247u?openQrModal=true\">สอบถามทีมงานทาง LINE ↗</a>"]];
+const FAQ=[['AI KICKSTARTER 3 จัดวันไหน?','วันที่ 11–13 ธันวาคม 2569 ดูตารางแต่ละวันได้ที่ปุ่ม “ดูรายละเอียด” ในส่วน 3 วันในค่าย เวลาอาจขยับเล็กน้อยตามหน้างาน'],
+ ['มีสายอะไรให้เลือกบ้าง?','สายเว็บมี UX/UI, Web App และ Website Production ส่วนสายเกมมี Unity 3D, Unity 2D, Roblox และ Game Design รวม 7 Routes'],
+ ['ไม่เคยเขียนโค้ดมาก่อน เรียนได้ไหม?','ได้ ทุก Route เริ่มจากติดตั้งเครื่องมือและตั้งค่า AI ก่อน แล้วค่อยลงมือทำผลงาน'],
+ ['อยากเริ่มจากเกม 3D ดู Route ไหน?','3D Unity Beginner มีขั้นตอนตั้งแต่เตรียมเครื่องมือจนถึง Build เกมและนำเสนอ'],
+ ['อยากทำเว็บแอปที่มีฐานข้อมูล ดู Route ไหน?','Ragnarok ฝั่งมนุษย์ (Project to the World) มีหัวข้อ Auth, Database และ Deploy'],
+ ['ผลงานท็อปได้อะไร?','ผลงานท็อปได้โอกาสทำงานกับ Hamster Hub'],['ค่าสมัครเท่าไหร่ สมัครที่ไหน?','190 บาท สมัครโดยทัก LINE ทีมงาน'],['จบค่ายแล้วยื่นพอร์ตทันไหม?','ทันหลายโครงการ ค่ายจบ 13 ธ.ค. 2569 แล้วมีเวลาเกลาผลงานต่ออีกราว 1 เดือน <a href="tcas.html">ดูวันปิดรับของ 3 พระจอม</a>']];
 $('#faqList').innerHTML=FAQ.map(([q,a],i)=>`<div class="fq"><h3><button aria-expanded="false" aria-controls="fa${i}" id="fq${i}"><span>${q}</span><i aria-hidden="true">+</i></button></h3><div class="a" id="fa${i}" role="region" aria-labelledby="fq${i}" hidden>${a}</div></div>`).join('');
 $('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);document.getElementById(b.getAttribute('aria-controls')).hidden=o;});
 
@@ -1346,11 +1370,10 @@ new IntersectionObserver(([e])=>{document.body.classList.toggle('reg-in',e.isInt
 
 /* work galleries: Apple-style carousel, autoplay with pause */
 {const RM=matchMedia('(prefers-reduced-motion:reduce)'),$=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
- $$('dialog.gal').forEach(d=>{const tr=$('.gtrack',d),sl=[...tr.children],dots=$('.gdots',d),pl=$('.gplay',d);let cur=0,timer=null,on=false;
-  sl.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','ดูผลงานชิ้นที่ '+(i+1));b.onclick=()=>{go(i);stop();};dots.appendChild(b);});
-  const vids=sl.map(s2=>s2.querySelector('video'));const mark=i=>{cur=i;$('.gcount',d).textContent=`${i+1} / ${sl.length} ชิ้น`;[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));vids.forEach((v,k)=>{if(!v)return;if(k===i&&d.open&&!RM.matches){const p=v.play();if(p)p.catch(()=>{});}else v.pause();});};
+ $$('dialog.gal').forEach(d=>{const tr=$('.gtrack',d),sl=[...tr.children],dots=$('.gdots',d),pl=$('.gplay',d);let cur=0,timer=null,on=!RM.matches;
+  sl.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','ชิ้นที่ '+(i+1));b.onclick=()=>{go(i);stop();};dots.appendChild(b);});
+  const vids=sl.map(s2=>s2.querySelector('video'));const mark=i=>{cur=i;[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));vids.forEach((v,k)=>{if(!v)return;if(k===i&&d.open&&!RM.matches){const p=v.play();if(p)p.catch(()=>{});}else v.pause();});};
   const go=i=>{i=(i+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-sl[0].offsetLeft,behavior:RM.matches?'auto':'smooth'});mark(i);};
-  $('.gprev',d).onclick=()=>{go(cur-1);stop();};$('.gnext',d).onclick=()=>{go(cur+1);stop();};
   const tick=()=>{clearTimeout(timer);if(on&&d.open)timer=setTimeout(()=>{go(cur+1);tick();},vids[cur]?8000:4500);};
   const stop=()=>{on=false;pl.classList.add('off');pl.setAttribute('aria-label','เล่นอัตโนมัติ');clearTimeout(timer);};
   pl.onclick=()=>{if(on)stop();else{on=true;pl.classList.remove('off');pl.setAttribute('aria-label','หยุดเล่นอัตโนมัติ');go(cur+1);tick();}};
@@ -1358,14 +1381,14 @@ new IntersectionObserver(([e])=>{document.body.classList.toggle('reg-in',e.isInt
   tr.addEventListener('pointerdown',()=>{if(on)stop();});
   d.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);stop();}if(e.key==='ArrowLeft'){go(cur-1);stop();}});
   $('.gx',d).onclick=()=>d.close();d.addEventListener('close',()=>{clearTimeout(timer);vids.forEach(v=>v&&v.pause());document.documentElement.style.overflow='';});
-  d._open=(i=0)=>{d.showModal();document.documentElement.style.overflow='hidden';tr.scrollLeft=sl[i].offsetLeft-sl[0].offsetLeft;mark(i);on=false;pl.classList.toggle('off',!on);tick();$('.gx',d).focus({preventScroll:true});};
+  d._open=(i=0)=>{d.showModal();document.documentElement.style.overflow='hidden';tr.scrollLeft=sl[i].offsetLeft-sl[0].offsetLeft;mark(i);on=!RM.matches;pl.classList.toggle('off',!on);tick();$('.gx',d).focus({preventScroll:true});};
  });
  $$('[data-gal]').forEach(th=>{const d=document.getElementById(th.dataset.gal);$$('.gopen',th).forEach(el=>el.addEventListener('click',()=>d._open(+el.dataset.i||0)));});}
 </script>
 <script>{const t=document.querySelector('.totop'),reg=document.getElementById('register');
 const up=()=>t.classList.toggle('on',reg.getBoundingClientRect().top<innerHeight*.5);
 addEventListener('scroll',up,{passive:true});up();
-const home=e=>{e.preventDefault();history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'instant'});};
+const home=e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
 t.addEventListener('click',home);document.querySelector('.brand').addEventListener('click',home);
 document.addEventListener('click',e=>{const link=e.target.closest('a[href="#register"]');if(!link)return;e.preventDefault();
  const reg=document.getElementById('register');history.replaceState(null,'','#register');
